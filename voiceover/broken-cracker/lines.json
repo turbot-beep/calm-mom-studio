@@ -1,0 +1,11 @@
+[
+ {"id": "01_hook",      "start": 0,  "voice": "narrator", "text": "It started with a broken cracker. But what happened next had nothing to do with the cracker."},
+ {"id": "02_backstory", "start": 5,  "voice": "narrator", "text": "She'd tried explaining. She'd tried distracting. She'd tried saying, \"You're fine.\""},
+ {"id": "03_wall",      "start": 12, "voice": "narrator", "text": "But the more she tried to silence the tears, the louder they became."},
+ {"id": "04_shift",     "start": 20, "voice": "narrator", "text": "What if the problem wasn't the size of the cracker, but the size of the feeling?"},
+ {"id": "05_opportunity","start": 28, "voice": "narrator", "text": "So instead of raising her voice, she lowered herself. Instead of correcting, she connected."},
+ {"id": "06_mom",       "start": 33.5, "voice": "mother", "text": "You wanted it whole. That's disappointing. I'm right here."},
+ {"id": "07_transform", "start": 39, "voice": "narrator", "text": "The cracker was still broken. The disappointment was still there. But now, her child wasn't facing it alone."},
+ {"id": "08_payoff",    "start": 48, "voice": "narrator", "text": "Not every tear needs to be stopped. Sometimes, it just needs somewhere safe to fall."},
+ {"id": "09_cta",       "start": 55, "voice": "narrator", "text": "Little words. Lasting impact. Discover The Calm Mom Cheat Code."}
+]

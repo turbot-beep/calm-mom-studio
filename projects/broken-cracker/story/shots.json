@@ -1,0 +1,358 @@
+{
+ "title": "The Broken Cracker",
+ "duration": 61.4,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 2.07,
+   "line": "It started with a broken cracker.",
+   "scene": "insert: toddler hands hold a cracker, it snaps in two, crumbs fly, slow push; freeze on the snap",
+   "set": "kitchen",
+   "in": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 1.0,
+     "name": "hit",
+     "gain": -8,
+     "pitch": 2.2
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s02",
+   "start": 2.07,
+   "end": 3.6,
+   "line": "But what happened next",
+   "scene": "bigFace daughter: smile drains to a wobbling frown, frozen, cool tint; title text IT WAS NEVER JUST THE CRACKER",
+   "set": "kitchen",
+   "bars": "scope",
+   "in": {
+    "type": "flash",
+    "dur": 0.3
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "freeze",
+     "gain": -10
+    }
+   ],
+   "captions": false
+  },
+  {
+   "id": "s03",
+   "start": 3.6,
+   "end": 5.13,
+   "line": "had nothing to do with the cracker.",
+   "scene": "bigFace mom: exhausted, heavy lids, slow push; title text stays",
+   "set": "kitchen",
+   "bars": "scope",
+   "captions": false
+  },
+  {
+   "id": "s04",
+   "start": 5.13,
+   "end": 6.17,
+   "line": "She'd tried explaining.",
+   "scene": "medium two-shot: mom (left) explains with hands, daughter (right) crying, frustration scribble pops over mom",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "kick",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s05",
+   "start": 6.17,
+   "end": 7.77,
+   "line": "She'd tried distracting.",
+   "scene": "match cut, same framing: mom waves a toy duck, daughter still crying, second scribble",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "kick",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 7.77,
+   "end": 11.7,
+   "line": "She'd tried saying, \"You're fine.\"",
+   "scene": "match cut: mom shrugs, YOU'RE FINE bubble, daughter wails louder, third scribble",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "kick",
+     "gain": -12
+    },
+    {
+     "at": 1.2,
+     "name": "pop",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 11.7,
+   "end": 14.15,
+   "line": "But the more she tried to silence the tears,",
+   "scene": "wide, cool light: mom standing holding two cracker halves, daughter crying at the table edge, slow pull back widening the gap",
+   "set": "kitchen",
+   "in": {
+    "type": "dip",
+    "dur": 0.3
+   },
+   "amb": {
+    "name": "hum",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s08",
+   "start": 14.15,
+   "end": 15.9,
+   "line": "the louder they became.",
+   "scene": "insert: mother's hands holding the two halves apart, slow push",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "heartbeat",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 15.9,
+   "end": 19.85,
+   "line": "(crying)",
+   "scene": "bigFace daughter wailing, sound rings expanding bigger and bigger, slight shake (fills the pause after the line)",
+   "set": "kitchen",
+   "bars": "scope",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "riser",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 19.85,
+   "end": 22.45,
+   "line": "What if the problem wasn't the size of the cracker,",
+   "scene": "camera drops to toddler eye level over the table: the broken cracker grows to fill the frame",
+   "set": "kitchen",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -28
+   }
+  },
+  {
+   "id": "s11",
+   "start": 22.45,
+   "end": 27.7,
+   "line": "but the size of the feeling?",
+   "scene": "storybook world: tiny daughter at the edge of a giant cracker canyon, a huge crayon storm-cloud of feeling rising behind",
+   "set": "bigworld",
+   "bars": "scope",
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "whoosh",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 27.7,
+   "end": 30.75,
+   "line": "So instead of raising her voice, she lowered herself.",
+   "scene": "medium: mom standing tall over the crying daughter, then slowly kneels to her level",
+   "set": "kitchen",
+   "in": {
+    "type": "cut"
+   },
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s13",
+   "start": 30.75,
+   "end": 33.2,
+   "line": "Instead of correcting, she connected.",
+   "scene": "close two-shot at eye level: their eye-lines meet, a warm crayon thread links them",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.9,
+     "name": "ding",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "start": 33.2,
+   "end": 36.9,
+   "line": "\"You wanted it whole. That's disappointing.\"",
+   "scene": "bigFace mom kneeling, gentle, talking (lip sync), soft rings, warm rim",
+   "set": "kitchen",
+   "bars": "scope"
+  },
+  {
+   "id": "s15",
+   "start": 36.9,
+   "end": 38.75,
+   "line": "\"I'm right here.\"",
+   "scene": "medium: mom kneeling opens her arms, daughter looks up, warm lamp",
+   "set": "kitchen"
+  },
+  {
+   "id": "s16",
+   "start": 38.75,
+   "end": 40.75,
+   "line": "The cracker was still broken.",
+   "scene": "insert: the two halves on the plate on the table, lamp light, slow push",
+   "set": "kitchen",
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "s17",
+   "start": 40.75,
+   "end": 42.9,
+   "line": "The disappointment was still there.",
+   "scene": "bigFace daughter: sad but calmer, tear drying, looking toward mom",
+   "set": "kitchen",
+   "bars": "scope"
+  },
+  {
+   "id": "s18",
+   "start": 42.9,
+   "end": 47.75,
+   "line": "But now, her child wasn't facing it alone.",
+   "scene": "two-shot: daughter leans into mom's hug, shoulders relax, warm crayon highlights bloom across the background, camera moves closer",
+   "set": "kitchen",
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "shimmer",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "start": 47.75,
+   "end": 54.9,
+   "line": "Not every tear needs to be stopped. Sometimes, it just needs somewhere safe to fall.",
+   "scene": "close-up hug, minimal movement, a hand-drawn heart draws itself beside them, CONNECTION BEFORE CORRECTION",
+   "set": "kitchen",
+   "bars": "scope",
+   "in": {
+    "type": "fade",
+    "dur": 0.5
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 2.0,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": 54.9,
+   "end": 61.4,
+   "line": "Little words. Lasting impact. Discover The Calm Mom Cheat Code.",
+   "scene": "end card: warm window silhouette of mom + daughter, title THE CALM MOM CHEAT CODE, SAVE THIS FOR THE NEXT HARD MOMENT, link in bio",
+   "set": "kitchen",
+   "in": {
+    "type": "dip",
+    "dur": 0.4
+   },
+   "captions": false,
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "pop",
+     "gain": -14
+    }
+   ]
+  }
+ ],
+ "music": [
+  {
+   "start": 0,
+   "end": 5.13,
+   "mood": "sad",
+   "intensity": 0.2
+  },
+  {
+   "start": 5.13,
+   "end": 19.85,
+   "mood": "tension",
+   "intensity": 0.35
+  },
+  {
+   "start": 19.85,
+   "end": 27.7,
+   "mood": "calm",
+   "intensity": 0.2
+  },
+  {
+   "start": 27.7,
+   "end": 47.75,
+   "mood": "hopeful",
+   "intensity": 0.4
+  },
+  {
+   "start": 47.75,
+   "end": 61.4,
+   "mood": "calm",
+   "intensity": 0.3
+  }
+ ],
+ "sfx": []
+}

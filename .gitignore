@@ -6,3 +6,4 @@ examples/*/build/
 voiceover/*/placeholder.wav
 voices/*.log
 voiceover/*/*.log
+build_render.log
