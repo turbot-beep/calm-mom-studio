@@ -1,0 +1,23 @@
+{
+  "_note": "Series cast. Each voice is designed once with Qwen3-TTS-1.7B-VoiceDesign, then cloned with 1.7B-Base for every line so it stays consistent across videos.",
+  "narrator": {
+    "instruct": "Female, mid 40s, warm low-alto storyteller voice. Calm, intimate and unhurried, like a gentle documentary narrator speaking close to the microphone. Soft breathy warmth, clear diction, reassuring.",
+    "ref_text": "Every family has its hard moments. The small ones matter most, because that is where children learn they are safe. Let me tell you about one of those moments."
+  },
+  "mother": {
+    "instruct": "Female, early 30s, soft mezzo-soprano. A loving young mother, a little tired, speaking gently and tenderly to her small child. Warm, patient, slightly hushed, sincere.",
+    "ref_text": "Hey, sweetheart. I know, I know. That was really hard, wasn't it? Come here. Let's take a big breath together, okay? I'm not going anywhere."
+  },
+  "father": {
+    "instruct": "Male, mid 30s, warm relaxed baritone. A kind, playful young dad with an easy smile in his voice. Grounded, friendly, a little goofy but steady.",
+    "ref_text": "Alright, buddy, shoes on, jackets on. Who wants pancakes after the park? Me too. Okay, last one to the car is a sleepy turtle!"
+  },
+  "son": {
+    "instruct": "Boy, about 7 years old, bright high child voice. Energetic, curious and a little cheeky, speaks fast when excited, clear young American accent.",
+    "ref_text": "Mom! Mom, look! I built the tallest tower ever! It's even taller than the couch. Can I show Dad? Please? Can I?"
+  },
+  "daughter": {
+    "instruct": "Girl, about 3 years old, a tiny toddler voice. Very high pitched, sweet, simple words, slightly unclear little-kid pronunciation, a bit wobbly and emotional.",
+    "ref_text": "Mommy, my cracker! I want my cracker. It's broken. I want it whole. Mommy, hug?"
+  }
+}
