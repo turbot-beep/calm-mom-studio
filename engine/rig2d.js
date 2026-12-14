@@ -81,6 +81,12 @@ export const EXPR = {
   scared: { eyes: 'ring', brows: 'worried', mouth: 'wavy' }, worried: { eyes: 'dot', brows: 'worried', mouth: 'wavy' }, nervous: { eyes: 'dot', brows: 'worried', mouth: 'flat', sweat: true },
   angry: { eyes: 'dot', brows: 'angry', mouth: 'flat' }, determined: { eyes: 'dot', brows: 'angry', mouth: 'smallFlat' }, sad: { eyes: 'dot', brows: 'worried', mouth: 'frown' },
   cry: { eyes: 'closed', brows: 'worried', mouth: 'frown', tears: true }, smirk: { eyes: 'dot', brows: null, mouth: 'smirk' }, sleepy: { eyes: 'closed', brows: null, mouth: 'flat' },
+  // emotional-acting set (added for parenting stories): heavy lids, soft closed eyes, small exhale mouth
+  exhausted: { eyes: 'half', brows: 'worried', mouth: 'flat' }, overwhelmed: { eyes: 'ring', brows: 'worried', mouth: 'wavy', sweat: true },
+  frustrated: { eyes: 'half', brows: 'angry', mouth: 'flat' }, hesitant: { eyes: 'dot', brows: 'worried', mouth: 'smallFlat', look: [0.2, 0.7] },
+  uncertain: { eyes: 'dot', brows: 'confused', mouth: 'smallFlat', look: [-0.4, -0.3] }, exhale: { eyes: 'closed', brows: 'worried', mouth: 'smallO' },
+  tender: { eyes: 'soft', brows: null, mouth: 'smallSmile' }, content: { eyes: 'soft', brows: null, mouth: 'smile' },
+  sniffle: { eyes: 'half', brows: 'worried', mouth: 'frown', tears: true },
   thinking: { eyes: 'dot', brows: 'raised', mouth: 'smallFlat', look: [0.5, -0.6] }, confused: { eyes: 'dot', brows: 'confused', mouth: 'wavy' }, awe: { eyes: 'wide', brows: 'raised', mouth: 'o' },
 };
 // face(g, headX, headY, r, {expr, talk, blink, look:[x,y], front, color, facing})  — also used for giant close-ups
@@ -98,6 +104,8 @@ export function face(g, hx, hy, r, o = {}) {
     switch (ex.eyes) {
       case 'happy': g.strokeStyle = col; g.lineWidth = r * 0.09; g.beginPath(); g.arc(x, ey + r * 0.05, r * 0.13 * s, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); break;
       case 'ring': ring(g, x, ey, r * 0.2 * s, r * 0.085, col); circle(g, x + look[0] * r * 0.06, ey + look[1] * r * 0.06, r * 0.075 * s, col); break;
+      case 'half': { const er = r * 0.125 * s, cx = x + look[0] * r * 0.04, cy = ey + look[1] * r * 0.04 + er * 0.25; g.save(); g.beginPath(); g.rect(x - er * 2, cy - er * 0.15, er * 4, er * 3); g.clip(); circle(g, cx, cy, er, col); g.restore(); seg(g, [[x - er * 1.25, cy - er * 0.2], [x + er * 1.25, cy - er * 0.2]], r * 0.06, col); break; }
+      case 'soft': g.strokeStyle = col; g.lineWidth = r * 0.08; g.beginPath(); g.arc(x, ey - r * 0.06, r * 0.13 * s, Math.PI * 0.15, Math.PI * 0.85); g.stroke(); break;
       case 'wide': circle(g, x, ey, r * 0.2 * s, col); circle(g, x + look[0] * r * 0.08, ey + look[1] * r * 0.08, r * 0.085 * s, ink); break;
       default: circle(g, x + look[0] * r * 0.05, ey + look[1] * r * 0.05, r * 0.125 * s, col);
     }
@@ -116,6 +124,7 @@ export function face(g, hx, hy, r, o = {}) {
     case 'smile': g.strokeStyle = col; g.lineWidth = r * 0.09; g.beginPath(); g.arc(mx, my - r * 0.2, r * 0.27, 0.35, Math.PI - 0.35); g.stroke(); break;
     case 'smallSmile': g.strokeStyle = col; g.lineWidth = r * 0.085; g.beginPath(); g.arc(mx, my - r * 0.14, r * 0.18, 0.4, Math.PI - 0.4); g.stroke(); break;
     case 'o': g.fillStyle = col; g.beginPath(); g.ellipse(mx, my, r * 0.11, r * 0.15, 0, 0, Math.PI * 2); g.fill(); break;
+    case 'smallO': g.fillStyle = col; g.beginPath(); g.ellipse(mx, my, r * 0.07, r * 0.08, 0, 0, Math.PI * 2); g.fill(); break;
     case 'oBig': ring(g, mx, my + r * 0.04, r * 0.15, r * 0.08, col); break;
     case 'flat': seg(g, [[mx - r * 0.2, my], [mx + r * 0.2, my]], r * 0.085, col); break;
     case 'smallFlat': seg(g, [[mx - r * 0.12, my], [mx + r * 0.12, my]], r * 0.085, col); break;

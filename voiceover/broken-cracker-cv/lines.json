@@ -1,0 +1,12 @@
+[
+ {"id": "01_hook",        "start": 0,    "voice": "narrator", "text": "It wasn't the broken cracker that nearly broke her patience."},
+ {"id": "02_identify",    "start": 5,    "voice": "narrator", "text": "It was the fifth meltdown that morning. The cold coffee. The unfinished laundry. And the feeling that nothing she said was getting through."},
+ {"id": "03_conflict",    "start": 13,   "voice": "narrator", "text": "She loved being a mom. She just didn't love the way she sounded when she was overwhelmed."},
+ {"id": "04_disrupt",     "start": 21,   "voice": "narrator", "text": "But what if her toddler didn't need another explanation? What if she simply needed to feel understood?"},
+ {"id": "05_epiphany",    "start": 29,   "voice": "narrator", "text": "Instead of raising her voice, she lowered herself."},
+ {"id": "06_mom",         "start": 32,   "voice": "mother",   "text": "You wanted it whole. That's disappointing. I'm right here."},
+ {"id": "07_transform",   "start": 38,   "voice": "narrator", "text": "Same cracker. Same disappointment. Different connection."},
+ {"id": "08_desire",      "start": 46,   "voice": "narrator", "text": "But what about bedtime? Bath time? The next meltdown? What do you say when you don't know what to say?"},
+ {"id": "09_reveal",      "start": 53,   "voice": "narrator", "text": "That's why we created The Calm Mom Cheat Code. Seventy-three phrase swaps for those moments when words fail you."},
+ {"id": "10_cta",         "start": 60,   "voice": "narrator", "text": "Grab yours through the link in our bio."}
+]

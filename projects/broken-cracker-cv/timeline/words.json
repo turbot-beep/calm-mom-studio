@@ -1,0 +1,690 @@
+{
+ "source": "whisper:small.en+script",
+ "words": [
+  {
+   "word": "It",
+   "start": 0.0,
+   "end": 0.14
+  },
+  {
+   "word": "wasn't",
+   "start": 0.14,
+   "end": 0.38
+  },
+  {
+   "word": "the",
+   "start": 0.38,
+   "end": 0.54
+  },
+  {
+   "word": "broken",
+   "start": 0.54,
+   "end": 0.9
+  },
+  {
+   "word": "cracker",
+   "start": 0.9,
+   "end": 1.44
+  },
+  {
+   "word": "that",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "word": "nearly",
+   "start": 1.6,
+   "end": 1.9
+  },
+  {
+   "word": "broke",
+   "start": 1.9,
+   "end": 2.22
+  },
+  {
+   "word": "her",
+   "start": 2.22,
+   "end": 2.38
+  },
+  {
+   "word": "patience.",
+   "start": 2.38,
+   "end": 2.82
+  },
+  {
+   "word": "It",
+   "start": 4.94,
+   "end": 5.16
+  },
+  {
+   "word": "was",
+   "start": 5.16,
+   "end": 5.32
+  },
+  {
+   "word": "the",
+   "start": 5.32,
+   "end": 5.54
+  },
+  {
+   "word": "fifth",
+   "start": 5.54,
+   "end": 5.84
+  },
+  {
+   "word": "meltdown",
+   "start": 5.84,
+   "end": 6.3
+  },
+  {
+   "word": "that",
+   "start": 6.3,
+   "end": 6.7
+  },
+  {
+   "word": "morning.",
+   "start": 6.7,
+   "end": 7.1
+  },
+  {
+   "word": "The",
+   "start": 7.68,
+   "end": 7.9
+  },
+  {
+   "word": "cold",
+   "start": 7.9,
+   "end": 8.2
+  },
+  {
+   "word": "coffee.",
+   "start": 8.2,
+   "end": 8.72
+  },
+  {
+   "word": "The",
+   "start": 9.28,
+   "end": 9.38
+  },
+  {
+   "word": "unfinished",
+   "start": 9.38,
+   "end": 9.94
+  },
+  {
+   "word": "laundry.",
+   "start": 9.94,
+   "end": 10.5
+  },
+  {
+   "word": "And",
+   "start": 11.0,
+   "end": 11.18
+  },
+  {
+   "word": "the",
+   "start": 11.18,
+   "end": 11.3
+  },
+  {
+   "word": "feeling",
+   "start": 11.3,
+   "end": 11.64
+  },
+  {
+   "word": "that",
+   "start": 11.64,
+   "end": 11.86
+  },
+  {
+   "word": "nothing",
+   "start": 11.86,
+   "end": 12.1
+  },
+  {
+   "word": "she",
+   "start": 12.1,
+   "end": 12.36
+  },
+  {
+   "word": "said",
+   "start": 12.36,
+   "end": 12.56
+  },
+  {
+   "word": "was",
+   "start": 12.56,
+   "end": 12.78
+  },
+  {
+   "word": "getting",
+   "start": 12.78,
+   "end": 13.0
+  },
+  {
+   "word": "through.",
+   "start": 13.0,
+   "end": 13.44
+  },
+  {
+   "word": "She",
+   "start": 13.98,
+   "end": 14.2
+  },
+  {
+   "word": "loved",
+   "start": 14.2,
+   "end": 14.52
+  },
+  {
+   "word": "being",
+   "start": 14.52,
+   "end": 14.86
+  },
+  {
+   "word": "a",
+   "start": 14.86,
+   "end": 15.04
+  },
+  {
+   "word": "mom.",
+   "start": 15.04,
+   "end": 15.3
+  },
+  {
+   "word": "She",
+   "start": 15.5,
+   "end": 15.62
+  },
+  {
+   "word": "just",
+   "start": 15.62,
+   "end": 15.84
+  },
+  {
+   "word": "didn't",
+   "start": 15.84,
+   "end": 16.22
+  },
+  {
+   "word": "love",
+   "start": 16.22,
+   "end": 16.38
+  },
+  {
+   "word": "the",
+   "start": 16.38,
+   "end": 16.56
+  },
+  {
+   "word": "way",
+   "start": 16.56,
+   "end": 16.72
+  },
+  {
+   "word": "she",
+   "start": 16.72,
+   "end": 16.88
+  },
+  {
+   "word": "sounded",
+   "start": 16.88,
+   "end": 17.26
+  },
+  {
+   "word": "when",
+   "start": 17.26,
+   "end": 17.54
+  },
+  {
+   "word": "she",
+   "start": 17.54,
+   "end": 17.7
+  },
+  {
+   "word": "was",
+   "start": 17.7,
+   "end": 17.82
+  },
+  {
+   "word": "overwhelmed.",
+   "start": 17.82,
+   "end": 18.38
+  },
+  {
+   "word": "But",
+   "start": 20.92,
+   "end": 21.12
+  },
+  {
+   "word": "what",
+   "start": 21.12,
+   "end": 21.3
+  },
+  {
+   "word": "if",
+   "start": 21.3,
+   "end": 21.48
+  },
+  {
+   "word": "her",
+   "start": 21.48,
+   "end": 21.66
+  },
+  {
+   "word": "toddler",
+   "start": 21.66,
+   "end": 22.08
+  },
+  {
+   "word": "didn't",
+   "start": 22.08,
+   "end": 22.6
+  },
+  {
+   "word": "need",
+   "start": 22.6,
+   "end": 22.94
+  },
+  {
+   "word": "another",
+   "start": 22.94,
+   "end": 23.3
+  },
+  {
+   "word": "explanation?",
+   "start": 23.3,
+   "end": 24.0
+  },
+  {
+   "word": "What",
+   "start": 24.74,
+   "end": 24.96
+  },
+  {
+   "word": "if",
+   "start": 24.96,
+   "end": 25.08
+  },
+  {
+   "word": "she",
+   "start": 25.08,
+   "end": 25.26
+  },
+  {
+   "word": "simply",
+   "start": 25.26,
+   "end": 25.62
+  },
+  {
+   "word": "needed",
+   "start": 25.62,
+   "end": 25.98
+  },
+  {
+   "word": "to",
+   "start": 25.98,
+   "end": 26.24
+  },
+  {
+   "word": "feel",
+   "start": 26.24,
+   "end": 26.44
+  },
+  {
+   "word": "understood?",
+   "start": 26.44,
+   "end": 27.04
+  },
+  {
+   "word": "Instead",
+   "start": 28.54,
+   "end": 29.1
+  },
+  {
+   "word": "of",
+   "start": 29.1,
+   "end": 29.48
+  },
+  {
+   "word": "raising",
+   "start": 29.48,
+   "end": 29.76
+  },
+  {
+   "word": "her",
+   "start": 29.76,
+   "end": 30.04
+  },
+  {
+   "word": "voice,",
+   "start": 30.04,
+   "end": 30.42
+  },
+  {
+   "word": "she",
+   "start": 30.62,
+   "end": 30.8
+  },
+  {
+   "word": "lowered",
+   "start": 30.8,
+   "end": 31.04
+  },
+  {
+   "word": "herself.",
+   "start": 31.04,
+   "end": 31.58
+  },
+  {
+   "word": "You",
+   "start": 32.12,
+   "end": 32.3
+  },
+  {
+   "word": "wanted",
+   "start": 32.3,
+   "end": 32.48
+  },
+  {
+   "word": "it",
+   "start": 32.48,
+   "end": 32.64
+  },
+  {
+   "word": "whole.",
+   "start": 32.64,
+   "end": 32.94
+  },
+  {
+   "word": "That's",
+   "start": 33.72,
+   "end": 34.06
+  },
+  {
+   "word": "disappointing.",
+   "start": 34.06,
+   "end": 34.46
+  },
+  {
+   "word": "I'm",
+   "start": 35.16,
+   "end": 35.3
+  },
+  {
+   "word": "right",
+   "start": 35.3,
+   "end": 35.44
+  },
+  {
+   "word": "here.",
+   "start": 35.44,
+   "end": 35.8
+  },
+  {
+   "word": "Same",
+   "start": 38.15,
+   "end": 38.27
+  },
+  {
+   "word": "cracker.",
+   "start": 38.27,
+   "end": 38.81
+  },
+  {
+   "word": "Same",
+   "start": 39.05,
+   "end": 39.27
+  },
+  {
+   "word": "disappointment.",
+   "start": 39.27,
+   "end": 39.87
+  },
+  {
+   "word": "Different",
+   "start": 40.37,
+   "end": 40.61
+  },
+  {
+   "word": "connection.",
+   "start": 40.61,
+   "end": 41.13
+  },
+  {
+   "word": "But",
+   "start": 46.01,
+   "end": 46.13
+  },
+  {
+   "word": "what",
+   "start": 46.13,
+   "end": 46.23
+  },
+  {
+   "word": "about",
+   "start": 46.23,
+   "end": 46.45
+  },
+  {
+   "word": "bedtime?",
+   "start": 46.45,
+   "end": 46.97
+  },
+  {
+   "word": "Bath",
+   "start": 47.77,
+   "end": 47.77
+  },
+  {
+   "word": "time?",
+   "start": 47.77,
+   "end": 48.13
+  },
+  {
+   "word": "The",
+   "start": 48.47,
+   "end": 48.59
+  },
+  {
+   "word": "next",
+   "start": 48.59,
+   "end": 48.83
+  },
+  {
+   "word": "meltdown?",
+   "start": 48.83,
+   "end": 49.19
+  },
+  {
+   "word": "What",
+   "start": 49.87,
+   "end": 50.01
+  },
+  {
+   "word": "do",
+   "start": 50.01,
+   "end": 50.11
+  },
+  {
+   "word": "you",
+   "start": 50.11,
+   "end": 50.23
+  },
+  {
+   "word": "say",
+   "start": 50.23,
+   "end": 50.43
+  },
+  {
+   "word": "when",
+   "start": 50.43,
+   "end": 50.61
+  },
+  {
+   "word": "you",
+   "start": 50.61,
+   "end": 50.75
+  },
+  {
+   "word": "don't",
+   "start": 50.75,
+   "end": 50.93
+  },
+  {
+   "word": "know",
+   "start": 50.93,
+   "end": 51.09
+  },
+  {
+   "word": "what",
+   "start": 51.09,
+   "end": 51.21
+  },
+  {
+   "word": "to",
+   "start": 51.21,
+   "end": 51.33
+  },
+  {
+   "word": "say?",
+   "start": 51.33,
+   "end": 51.61
+  },
+  {
+   "word": "That's",
+   "start": 52.87,
+   "end": 53.25
+  },
+  {
+   "word": "why",
+   "start": 53.25,
+   "end": 53.37
+  },
+  {
+   "word": "we",
+   "start": 53.37,
+   "end": 53.57
+  },
+  {
+   "word": "created",
+   "start": 53.57,
+   "end": 53.97
+  },
+  {
+   "word": "The",
+   "start": 53.97,
+   "end": 54.17
+  },
+  {
+   "word": "Calm",
+   "start": 54.17,
+   "end": 54.45
+  },
+  {
+   "word": "Mom",
+   "start": 54.45,
+   "end": 54.71
+  },
+  {
+   "word": "Cheat",
+   "start": 54.71,
+   "end": 54.99
+  },
+  {
+   "word": "Code.",
+   "start": 54.99,
+   "end": 55.39
+  },
+  {
+   "word": "Seventy-three",
+   "start": 55.39,
+   "end": 56.53
+  },
+  {
+   "word": "phrase",
+   "start": 56.53,
+   "end": 56.91
+  },
+  {
+   "word": "swaps",
+   "start": 56.91,
+   "end": 57.29
+  },
+  {
+   "word": "for",
+   "start": 57.29,
+   "end": 57.53
+  },
+  {
+   "word": "those",
+   "start": 57.53,
+   "end": 57.73
+  },
+  {
+   "word": "moments",
+   "start": 57.73,
+   "end": 58.07
+  },
+  {
+   "word": "when",
+   "start": 58.07,
+   "end": 58.33
+  },
+  {
+   "word": "words",
+   "start": 58.33,
+   "end": 58.63
+  },
+  {
+   "word": "fail",
+   "start": 58.63,
+   "end": 58.93
+  },
+  {
+   "word": "you.",
+   "start": 58.93,
+   "end": 59.25
+  },
+  {
+   "word": "Grab",
+   "start": 59.25,
+   "end": 60.23
+  },
+  {
+   "word": "yours",
+   "start": 60.23,
+   "end": 60.53
+  },
+  {
+   "word": "through",
+   "start": 60.53,
+   "end": 60.91
+  },
+  {
+   "word": "the",
+   "start": 60.91,
+   "end": 61.07
+  },
+  {
+   "word": "link",
+   "start": 61.07,
+   "end": 61.27
+  },
+  {
+   "word": "in",
+   "start": 61.27,
+   "end": 61.49
+  },
+  {
+   "word": "our",
+   "start": 61.49,
+   "end": 61.63
+  },
+  {
+   "word": "bio.",
+   "start": 61.63,
+   "end": 62.01
+  }
+ ]
+}

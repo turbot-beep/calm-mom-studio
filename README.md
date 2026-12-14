@@ -4,6 +4,7 @@ Production repo for **The Calm Mom Cheat Code** short videos.
 
 - `voices/`: the **locked** series cast voices (narrator, mother, father, son, daughter) made with Qwen3-TTS 1.7B, plus the speak and assemble scripts. See `voices/README.md`.
 - `voiceover/<episode>/`: each episode's `lines.json`, its generated clips and the assembled `voiceover.wav`.
+- `library/`: shared, reusable scenes and presets (cast looks, colour psychology, sets, stress props, acting, product, text). Read `PRODUCTION.md`.
 - `projects/<episode>/`: the 2D animation project (story, shot list, scenes) built with the aiTrends 2D Studio (`render.mjs`, `engine/`, `tools/`, `audio/`).
 
 ## Per-episode pipeline
