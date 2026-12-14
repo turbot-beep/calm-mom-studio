@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "title": "Gallery: profiles tone 5",
+ "sequence": 1,
+ "duration": 3,
+ "aspect": "16:9",
+ "resolution": "720p",
+ "fps": 24,
+ "cast": {
+  "p0": "caregiver-06",
+  "p1": "caregiver-10",
+  "p2": "child-05",
+  "p3": "child-10"
+ },
+ "shots": [
+  {
+   "id": "tone5_neutral",
+   "start": 0,
+   "end": 1,
+   "line": "",
+   "beat": "hook",
+   "set": "living_room",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "p0",
+     "x": 0.14,
+     "y": 0.9,
+     "action": "relaxed",
+     "expression": "neutral"
+    },
+    {
+     "id": "p1",
+     "x": 0.38,
+     "y": 0.9,
+     "action": "glance_down",
+     "expression": "worried"
+    },
+    {
+     "id": "p2",
+     "x": 0.62,
+     "y": 0.9,
+     "action": "smile_onset",
+     "expression": "content"
+    },
+    {
+     "id": "p3",
+     "x": 0.86,
+     "y": 0.9,
+     "action": "listen",
+     "expression": "tender"
+    }
+   ]
+  },
+  {
+   "id": "tone5_tension",
+   "start": 1,
+   "end": 2,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "p0",
+     "x": 0.14,
+     "y": 0.9,
+     "action": "relaxed",
+     "expression": "neutral"
+    },
+    {
+     "id": "p1",
+     "x": 0.38,
+     "y": 0.9,
+     "action": "glance_down",
+     "expression": "worried"
+    },
+    {
+     "id": "p2",
+     "x": 0.62,
+     "y": 0.9,
+     "action": "smile_onset",
+     "expression": "content"
+    },
+    {
+     "id": "p3",
+     "x": 0.86,
+     "y": 0.9,
+     "action": "listen",
+     "expression": "tender"
+    }
+   ]
+  },
+  {
+   "id": "tone5_connection",
+   "start": 2,
+   "end": 3,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "p0",
+     "x": 0.14,
+     "y": 0.9,
+     "action": "relaxed",
+     "expression": "neutral"
+    },
+    {
+     "id": "p1",
+     "x": 0.38,
+     "y": 0.9,
+     "action": "glance_down",
+     "expression": "worried"
+    },
+    {
+     "id": "p2",
+     "x": 0.62,
+     "y": 0.9,
+     "action": "smile_onset",
+     "expression": "content"
+    },
+    {
+     "id": "p3",
+     "x": 0.86,
+     "y": 0.9,
+     "action": "listen",
+     "expression": "tender"
+    }
+   ]
+  }
+ ],
+ "captions": false
+}

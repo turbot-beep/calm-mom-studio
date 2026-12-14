@@ -31,8 +31,9 @@ export function tablet(g, cx, cy, w, a = 1, t = 0) {
 export function samplePage(g, x, y, w, o = {}) {
   const h = w * 1.3; rr(g, x, y, w, h, 12); g.fillStyle = C.paper; g.fill(); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(x, y, 10, h);
   text(g, o.heading || 'WHEN THEY MELT DOWN', x + w / 2, y + h * 0.08, { size: w * 0.06, color: C.coral, font: FONTS.title, weight: 700, align: 'center' });
-  const rows = 4, rh = (h * 0.82) / rows;
-  for (let i = 0; i < rows; i++) { const ry = y + h * 0.15 + i * rh;
+  // o.tall: the legible first row gets double height so its five text lines never overlap (parenting runtime)
+  const rows = 4, unitH = (h * 0.82) / (o.tall ? rows + 1 : rows);
+  for (let i = 0; i < rows; i++) { const tall = o.tall && i === 0, rh = tall ? unitH * 2 : unitH, ry = y + h * 0.15 + (i && o.tall ? i + 1 : i) * unitH;
     rr(g, x + w * 0.06, ry, w * 0.88, rh * 0.86, 10); g.fillStyle = i === 0 ? '#fff' : alpha('#ffffff', 0.6); g.fill();
     if (i === 0 && o.legible !== false) { text(g, 'INSTEAD OF', x + w * 0.1, ry + rh * 0.16, { size: w * 0.042, color: '#9a8a8a', font: FONTS.ui, weight: 900, align: 'left' });
       text(g, `"${PRODUCT.swap.from}"`, x + w * 0.1, ry + rh * 0.32, { size: w * 0.068, color: '#b0505a', font: FONTS.ui, weight: 900, align: 'left' });

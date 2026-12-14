@@ -3,6 +3,7 @@
 //   node render.mjs --project P --from 30 --to 45 --scale 0.5         preview a range
 //   node render.mjs --project P --sheet                               one still per shot -> build/sheets/*.png
 //   node render.mjs --project P --stills 3.5,12,40                    stills at times -> build/stills
+//   add --probe N to --sheet/--stills: draw N extra frames per shot (unsaved) to collect runtime warnings
 //   node render.mjs --project P --styles dusk,midnight,golden,neon --at 3.5,12,40   style comparison grid
 // Options: --workers N  --scale K  --style ID  --debug  --format png|jpeg  --crf 18  --gl auto|gpu|swiftshader  --out FILE
 import http from 'node:http';
@@ -24,10 +25,12 @@ function listScenes(dir, base) { let out = []; if (!fs.existsSync(dir)) return o
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   if (url === '/__manifest') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); return res.end(JSON.stringify(listScenes(path.join(PROJECT, 'scenes'), '/project/scenes'))); }
-  const p = url.startsWith('/project/') ? path.join(PROJECT, url.slice(9)) : path.join(ROOT, url);
-  if (!(p.startsWith(ROOT) || p.startsWith(PROJECT)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  const root = url.startsWith('/project/') ? PROJECT : ROOT;
+  const p = path.resolve(root, url.startsWith('/project/') ? url.slice(9) : '.'+url);
+  if (!(p.startsWith(root + path.sep)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(p).pipe(res);
-}).listen(0);
+});
+await new Promise((resolve,reject) => { server.once('error',reject); server.listen(0,'127.0.0.1',resolve); });
 const PORT = server.address().port;
 const gl = args.gl || (process.platform === 'linux' ? 'swiftshader' : 'auto');
 const LAUNCH = { ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage', ...(gl === 'swiftshader' ? ['--use-angle=swiftshader'] : []), ...(gl === 'gpu' ? ['--enable-gpu', '--use-angle=default'] : [])] };
@@ -40,7 +43,7 @@ async function openPlayer(browser, style) {
   const page = await browser.newPage({ viewport: { width: 640, height: 360 } });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
   page.on('console', m => { const t = m.text(); if (/ERROR|missing/i.test(t)) console.log('[page]', t); });
-  await page.goto(`http://localhost:${PORT}/player.html?${qs}`);
+  await page.goto(`http://127.0.0.1:${PORT}/player.html?${qs}`);
   await page.waitForFunction('window.READY === true || !!window.BOOT_ERROR', null, { timeout: 120000 });
   const boot = await page.evaluate('window.BOOT_ERROR'); if (boot) throw new Error('Player failed to boot: ' + boot);
   const [w, h] = await page.evaluate('window.OUT'); await page.setViewportSize({ width: w, height: h });
@@ -53,11 +56,13 @@ async function renderVideo() {
   const b0 = await chromium.launch(LAUNCH); const p0 = await openPlayer(b0);
   const total = await p0.evaluate('window.TOTAL_FRAMES'), fps = FPS;
   const missing = (await p0.evaluate('window.SHOT_LIST')).filter(s => !s.ok); if (missing.length) console.log(`WARNING: ${missing.length} shots have no scene file yet: ${missing.slice(0, 12).map(s => s.id).join(', ')}${missing.length > 12 ? ' …' : ''}`);
+  const bootErrors = await p0.evaluate('window.ERRORS');
   await b0.close();
+  if (missing.length || bootErrors.length) throw new Error('Missing shots or import failures: '+JSON.stringify([...missing,...bootErrors]));
   const f0 = Math.max(0, Math.round((+args.from || 0) * fps)), f1 = Math.min(total, args.to ? Math.round(+args.to * fps) : total);
   const W = Math.max(1, Math.min(+(args.workers || Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)))), Math.ceil((f1 - f0) / 24)));
   const partsDir = path.join(BUILD, 'parts'); fs.rmSync(partsDir, { recursive: true, force: true }); fs.mkdirSync(partsDir, { recursive: true });
-  const chunk = Math.ceil((f1 - f0) / W); let done = 0; const t0 = Date.now(); const errs = new Set();
+  const chunk = Math.ceil((f1 - f0) / W); let done = 0; const t0 = Date.now(); const errs = new Set(), warns = new Set();
   console.log(`Rendering frames ${f0}-${f1} (${((f1 - f0) / fps).toFixed(1)} s) with ${W} worker(s)…`);
   const work = async (k) => {
     const a = f0 + k * chunk, b = Math.min(f1, a + chunk); if (a >= b) return null;
@@ -69,13 +74,16 @@ async function renderVideo() {
       if (done % 48 === 0) { const el = (Date.now() - t0) / 1000, eta = (el / done) * (f1 - f0 - done); process.stdout.write(`  ${done}/${f1 - f0} frames  ${(done / el).toFixed(2)} fps  elapsed ${fmtT(el)}  eta ${fmtT(eta)}\n`); }
     }
     (await page.evaluate('window.ERRORS')).forEach(e => errs.add(e));
-    ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close(); return out;
+    (await page.evaluate('window.WARNINGS || []')).forEach(e => warns.add(e));
+    ff.stdin.end(); const code = await new Promise(r => ff.on('close', r)); await browser.close(); if (code !== 0) throw new Error('ffmpeg part failed: '+code); return out;
   };
   const parts = (await Promise.all([...Array(W)].map((_, k) => work(k)))).filter(Boolean);
+  if (errs.size) throw new Error('Shot rendering failed: '+[...errs].slice(0,10).join('; '));
   const list = path.join(partsDir, 'list.txt'); fs.writeFileSync(list, parts.map(p => `file '${p.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`).join('\n'));
   const out = path.resolve(args.out || path.join(BUILD, args.from || args.to ? 'preview.mp4' : 'video_silent.mp4'));
   await new Promise((res, rej) => spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', out], { stdio: 'inherit' }).on('close', c => (c ? rej(new Error('concat failed')) : res())));
   if (errs.size) { console.log(`\n${errs.size} shot error(s):`); [...errs].slice(0, 40).forEach(e => console.log('  ' + e)); }
+  if (warns.size) { console.log(`\n${warns.size} layout warning(s):`); [...warns].slice(0, 30).forEach(e => console.log('  WARN ' + e)); fs.writeFileSync(path.join(BUILD, 'warnings.json'), JSON.stringify([...warns], null, 1)); } else fs.rmSync(path.join(BUILD, 'warnings.json'), { force: true });
   console.log(`\nDone: ${out}  (${fmtT((Date.now() - t0) / 1000)})`);
 }
 // grid of labelled images, laid out by the browser (works on every OS)
@@ -87,17 +95,21 @@ async function contactSheet(browser, items, outFile, cols = 4, cellW = 480) {
 async function renderStills() {
   const browser = await chromium.launch(LAUNCH); const styles = args.styles ? String(args.styles).split(',') : [args.style || null];
   const dir = path.join(BUILD, args.styles ? 'styles' : args.sheet ? 'sheets' : 'stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const all = [];
+  const all = [], warns = new Set();
   for (const st of styles) {
     const page = await openPlayer(browser, st); const fps = FPS;
     let targets;
     if (args.sheet) targets = (await page.evaluate('window.SHOT_LIST')).map(s => ({ t: s.start + (s.end - s.start) * 0.45, label: `${s.id}  ${s.start.toFixed(1)}s${s.ok ? '' : '  (MISSING)'}` }));
     else targets = String(args.stills || args.at || '1').split(',').map(Number).map(t => ({ t, label: `${t}s` }));
     for (const tg of targets) { const img = await shot(page, Math.round(tg.t * fps)); const name = `${st ? st + '_' : ''}${tg.label.split(' ')[0].replace(/[^\w.]/g, '')}_${tg.t.toFixed(2)}.${FORMAT}`; fs.writeFileSync(path.join(dir, name), img); all.push({ img, label: `${st ? `[${st}] ` : ''}${tg.label}`, st }); }
-    (await page.evaluate('window.ERRORS')).forEach(e => console.log('  shot error:', e)); await page.close();
+    // --probe N: also draw N evenly spaced frames per shot (not saved) so runtime warnings cover whole shots
+    if (args.probe) for (const s of await page.evaluate('window.SHOT_LIST')) for (let k = 1; k <= +args.probe; k++) await shot(page, Math.round((s.start + (s.end - s.start) * k / (+args.probe + 1)) * fps));
+    (await page.evaluate('window.WARNINGS || []')).forEach(e => warns.add(e));
+    const failures = await page.evaluate('window.ERRORS'); const missing = (await page.evaluate('window.SHOT_LIST')).filter(s => !s.ok); await page.close(); if (failures.length || missing.length) { await browser.close(); throw new Error('Still validation failed: '+JSON.stringify([...failures,...missing])); }
   }
   if (args.styles) { const n = all.length / styles.length; await contactSheet(browser, all, path.join(dir, 'style_grid.png'), n, 420); }
   else { const per = 24; for (let i = 0; i < all.length; i += per) await contactSheet(browser, all.slice(i, i + per), path.join(dir, `sheet_${String(i / per + 1).padStart(2, '0')}.png`), 4, 440); }
+  if (warns.size) { console.log(`${warns.size} layout warning(s):`); [...warns].slice(0, 30).forEach(e => console.log('  WARN ' + e)); fs.writeFileSync(path.join(BUILD, 'warnings.json'), JSON.stringify([...warns], null, 1)); } else fs.rmSync(path.join(BUILD, 'warnings.json'), { force: true });
   await browser.close(); console.log(`Wrote ${all.length} stills + contact sheet(s) to ${dir}`);
 }
 try { if (args.sheet || args.stills || args.styles) await renderStills(); else await renderVideo(); }

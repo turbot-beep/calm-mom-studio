@@ -1,0 +1,17 @@
+{"version": 2, "title": "Mealtime (compact example)", "sequence": 9, "template": "boundary_with_empathy", "needs": {"parent": "grandparent", "child": "child"},
+ "duration": 18, "aspect": "9:16", "resolution": "720p", "fps": 24, "captions": false,
+ "notes": "Compact planning example: no narration yet.",
+ "music": [{"start": 0, "end": 8, "mood": "tension", "intensity": 0.2}, {"start": 8, "end": 18, "mood": "calm", "intensity": 0.25}],
+ "shots": [
+  {"id": "m01", "start": 0, "end": 3, "line": "The red cup. Not the blue cup.", "beat": "hook", "set": "mealtime", "emotion": "tension", "camera": "insert", "camera_prop": 0,
+   "props": [{"id": "blue_cup", "x": 0.5, "y": 0.6, "size": 0.12}], "sfx": [{"at": 0.2, "name": "stinger", "gain": -14}]},
+  {"id": "m02", "start": 3, "end": 7, "line": "Dinner was getting cold.", "beat": "wall", "set": "mealtime", "emotion": "tension", "camera": "two_shot",
+   "actors": [{"id": "parent", "anchor": "left", "action": "explain"}, {"id": "child", "x": 0.68, "y": 0.86, "facing": -1, "action": "refuse"}]},
+  {"id": "m03", "start": 7, "end": 11, "line": "You really wanted the red one. That's hard.", "beat": "demonstration", "set": "mealtime", "emotion": "connection", "camera": "two_shot", "warmth": 0.4,
+   "actors": [{"id": "parent", "x": 0.36, "y": 0.86}, {"id": "child", "x": 0.64, "y": 0.86}], "interactions": [{"id": "parent_kneels_child_looks", "a": "parent", "b": "child"}]},
+  {"id": "m04", "start": 11, "end": 15, "line": "Same cup. Calmer dinner.", "beat": "transformation", "set": "mealtime", "emotion": "joy", "camera": "two_shot", "warmth": 0.8,
+   "actors": [{"id": "parent", "x": 0.38, "y": 0.86}, {"id": "child", "x": 0.62, "y": 0.86}], "interactions": [{"id": "hand_over_cup", "a": "parent", "b": "child"}],
+   "texts": [{"text": "SAME CUP.", "style": "stamp", "y": 0.2}]},
+  {"id": "m05", "start": 15, "end": 18, "line": "Grab yours through the link in our bio.", "beat": "cta", "set": "product_stage", "emotion": "joy", "camera": "still",
+   "product": {"kind": "cta", "title": "The Calm Mom Cheat Code", "cta": "LINK IN BIO"}}
+ ]}

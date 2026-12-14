@@ -1,0 +1,52 @@
+# Creative standard: story, acting, rhetoric, conversion
+
+Every video's job is to help a tired parent feel seen, show ONE better phrase working, and make *The Calm Mom
+Cheat Code* the natural next step. No shame, no fear, no fake urgency, no invented results.
+
+## The 8 beats (`beat` on every shot; template `anticipation_to_reframe` for ~60 s)
+| beat | ~time | job | screen grammar |
+|---|---|---|---|
+| hook | 0–5 s | open a loop in < 3 s; a concrete object + a reversal ("It wasn't the cracker…") | insert / push_in, `crack` or `clock_tick`, one SFX hit |
+| identification | 5–13 | 3 concrete frustrations she recognises (cold coffee, laundry, buzzing phone) | quick cuts 1–2 s, clutter 2–3, `tally` |
+| wall | 13–21 | love vs. how she sounds when overwhelmed; what she already tried (anaphora) | tension palette, `overwhelm`, `fading_words` |
+| epiphany | 21–29 | "What if they don't need X? What if they need Y?" (the Big Domino) | `giant_world`/child POV, `stillness`, realization palette |
+| demonstration | 29–38 | the exact phrase said on screen by the parent voice | kneel to eye level, two_shot, interaction, warmth rising |
+| transformation | 38–46 | "Same X. Same Y. Different Z." — hold the payoff | stamps, `warm_bloom`, joy palette, captions off |
+| product_bridge | 46–53 | the problem recurs: bedtime? bath? the next meltdown? | whip transitions, 1–1.5 s each, stamp questions |
+| cta | 53–end | reveal on the name, count up 73, show one asset, "link in bio" | product_stage, `dipWhite`, `soft_reveal`, `counter`, `pop` |
+
+## Story templates (10) — `catalog_slice --group story_templates`
+anticipation_to_reframe · external_internal_conflict · wrong_right_demo · repair_after_frustration ·
+two_choice_transition · bedtime_resistance · recurring_daily_struggle · caregiver_perspective_shift ·
+boundary_with_empathy · before_after_callback. Each lists its beats and when to use it (`--describe story_templates ID`).
+
+## Emotional acting
+- Use **emotional sequences** (`actor.sequence`) for arcs inside one shot, e.g. `frustration_to_calm`
+  (frustrated_freeze → eyes_close_open → kneel_open), `sadness_to_comfort`, `tired_to_snuggle`, `refusal_to_choice` (15 total).
+- Tension = quick cuts, clutter, cool palette. Always follow chaos with a **stillness** beat (`stillness` effect, locked camera, 2–5 s).
+- Expressions land on the word: split a shot at the word (the aligner snaps cuts to word starts) or use `expressions: [[t, id]]`.
+- Lower the parent to the child's eye level before the phrase (`kneel_down`, `kneel_open`, `parent_kneels_child_looks`).
+- Child feelings are real: cry → sniffle → settle; never mock or punish the child on screen.
+
+## Rhetoric checklist (one or more per script)
+| device | example |
+|---|---|
+| antithesis | "She just didn't love the way she sounded." |
+| anaphora | "She'd tried reasoning. She'd tried bargaining. She'd tried the stern voice…" |
+| parallelism / tricolon | "Same bedtime. Same tired toddler. Different ending." |
+| reframe question | "What if one more didn't mean I'm not tired?" |
+| concrete detail | cold coffee, the dragon book three times, the big slide |
+| callback | open and close on the same object (cracker, bedtime, the slide) |
+Repeat the memorable line as an on-screen `stamp`, and set `captions: false` on that shot.
+
+## Conversion rules (Brunson-style, honest)
+Hook → backstory/identification → wall → epiphany (Big Domino: "they need to feel understood") → new vehicle (the
+phrase) → result → offer. The offer is the product as the shortcut to more moments like the one just shown.
+- Facts only from `assets/product/product.json` (73 phrase swaps, cheat sheet, repair guide, 18 fridge cards).
+- CTA: "link in bio". Backup comment keyword: SCRIPTS. No pricing changes, no new funnel, no countdowns,
+  no testimonials, no "guaranteed", no claims about child outcomes.
+- Product art: real files only for finals. Mockups are labelled "ILLUSTRATIVE MOCKUP — NOT FINAL PRODUCT ART".
+
+## Casting and variety
+Rotate families by `sequence` (all six skin tones across any six videos), **one skin tone per family, always**.
+Vary sets, children's ages/genders and the caregiver (mother, father, grandparent) across a series.

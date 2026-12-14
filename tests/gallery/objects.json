@@ -1,0 +1,1011 @@
+{
+ "version": 2,
+ "title": "Gallery: objects",
+ "sequence": 1,
+ "duration": 14,
+ "aspect": "16:9",
+ "resolution": "720p",
+ "fps": 24,
+ "cast": {
+  "p": "caregiver-01"
+ },
+ "shots": [
+  {
+   "id": "obj_1_cracker",
+   "start": 0,
+   "end": 1,
+   "line": "",
+   "beat": "hook",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "cracker",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "broken_cracker",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "crumbs",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "cracker_box",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "cookie",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "apple",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "banana",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "orange",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "pear",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "sandwich",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_2_toast",
+   "start": 1,
+   "end": 2,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "toast",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "pizza",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "carrot",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "broccoli",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "egg",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "bread",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "cereal",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "pasta",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "soup",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "yogurt",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_3_plate",
+   "start": 2,
+   "end": 3,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "plate",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "bowl",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "spoon",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "fork",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "napkin",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "spill",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "milk",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "juice",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "juice_box",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "water_bottle",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_4_baby_bottle",
+   "start": 3,
+   "end": 4,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "baby_bottle",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "sippy_cup",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "red_cup",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "blue_cup",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "coffee",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "coffee_cold",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "coffee_hot",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "tea",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "teddy",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "bunny",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_5_doll",
+   "start": 4,
+   "end": 5,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "doll",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "toy_car",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "toy_train",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "truck",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "blocks",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "lego",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "puzzle",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "ball",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "balloon",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "kite",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_6_book",
+   "start": 5,
+   "end": 6,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "book",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "picture_book",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "dragon_book",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "crayon",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "crayons",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "pencil",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "paper",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "scribble_paper",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "toy_scatter",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "toy_bin",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_7_shirt",
+   "start": 6,
+   "end": 7,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "shirt",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "pants",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "socks",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "shoes",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "slippers",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "jacket",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "pajamas",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "hat",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "backpack",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "lunchbox",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_8_laundry",
+   "start": 7,
+   "end": 8,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "laundry",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "laundry_basket",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "laundry_pile",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "towel",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "blanket",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "pillow",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "diaper",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "toothbrush",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "toothpaste",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "soap",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_9_shampoo",
+   "start": 8,
+   "end": 9,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "shampoo",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "rubber_duck",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "potty",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "tissue",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "tissue_box",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "clock",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "phone",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "tablet",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "remote",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "keys",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_10_wallet",
+   "start": 9,
+   "end": 10,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "wallet",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "shopping_bag",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "grocery_cart",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "shopping_list",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "plant",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "flower",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "candle",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "lamp",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "night_light",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "chair",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_11_high_chair",
+   "start": 10,
+   "end": 11,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "high_chair",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "table",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "sofa",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "bed",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "kid_bed",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "crib",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "counter",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "shelf",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "door",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "window",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_12_mirror",
+   "start": 11,
+   "end": 12,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "mirror",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "sink",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "bathtub",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "rug",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "trash_can",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "fridge",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "dishes",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "picture_frame",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "nightstand",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "car_seat",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_13_checkout",
+   "start": 12,
+   "end": 13,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "checkout",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "suitcase",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "slide",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "swing",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "tree",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "grass",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "bench",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "car",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "stroller",
+     "x": 0.7000000000000001,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "umbrella",
+     "x": 0.9,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  },
+  {
+   "id": "obj_14_sandbox",
+   "start": 13,
+   "end": 14,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "props": [
+    {
+     "id": "sandbox",
+     "x": 0.1,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "fence",
+     "x": 0.30000000000000004,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "bush",
+     "x": 0.5,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "product_cover",
+     "x": 0.7000000000000001,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "cheat_sheet",
+     "x": 0.9,
+     "y": 0.45,
+     "size": 0.17
+    },
+    {
+     "id": "repair_guide",
+     "x": 0.1,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "fridge_cards",
+     "x": 0.30000000000000004,
+     "y": 0.88,
+     "size": 0.17
+    },
+    {
+     "id": "sample_page",
+     "x": 0.5,
+     "y": 0.88,
+     "size": 0.17
+    }
+   ]
+  }
+ ],
+ "captions": false
+}

@@ -1,5 +1,9 @@
 # Production playbook: every Calm Mom Cheat Code video
 
+> **Current system:** new videos are `plan.json` files rendered by the parenting runtime (see `CLAUDE.md`,
+> `docs/plan-schema.md`, `docs/creative-standard.md`). Sections 2 and 4–5 below describe the legacy `library/*.js`
+> workflow used by `projects/broken-cracker*`; the script architecture (1) and visual rules (3) still apply.
+
 The goal of every video is to **convert viewers into buyers** of *The Calm Mom Cheat Code*. Entertainment and education serve that goal.
 
 ## 1. Script architecture (check the script against this before animating)

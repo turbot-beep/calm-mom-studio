@@ -1,0 +1,79 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0,
+  "voice": "narrator",
+  "text": "Every night, two little words turned bedtime into a battle.",
+  "actual": 0
+ },
+ {
+  "id": "02_kid",
+  "start": 3.6,
+  "voice": "daughter",
+  "text": "One more!",
+  "actual": 4.186
+ },
+ {
+  "id": "03_identify",
+  "start": 5.5,
+  "voice": "narrator",
+  "text": "The dishes were still in the sink. Her phone kept buzzing. And she had already read the dragon book three times.",
+  "actual": 5.5
+ },
+ {
+  "id": "04_wall",
+  "start": 13,
+  "voice": "narrator",
+  "text": "She'd tried reasoning. She'd tried bargaining. She'd tried the stern voice she promised herself she'd never use.",
+  "actual": 12.676
+ },
+ {
+  "id": "05_epiphany",
+  "start": 21,
+  "voice": "narrator",
+  "text": "But what if one more didn't mean I'm not tired? What if it meant, I'm not ready to let go of you?",
+  "actual": 20.478
+ },
+ {
+  "id": "06_shift",
+  "start": 29,
+  "voice": "narrator",
+  "text": "So she stopped arguing with the clock, and answered the feeling.",
+  "actual": 26.513
+ },
+ {
+  "id": "07_mom",
+  "start": 33,
+  "voice": "mother",
+  "text": "You love our time together. Me too. One last snuggle, then lights out.",
+  "actual": 31.075
+ },
+ {
+  "id": "08_transform",
+  "start": 39,
+  "voice": "narrator",
+  "text": "Same bedtime. Same tired toddler. Different ending.",
+  "actual": 36.8
+ },
+ {
+  "id": "09_bridge",
+  "start": 45,
+  "voice": "narrator",
+  "text": "But what about the morning shoes? The grocery store? The next no? What do you say when you're too tired to think?",
+  "actual": 41.424
+ },
+ {
+  "id": "10_reveal",
+  "start": 53,
+  "voice": "narrator",
+  "text": "That's why we created The Calm Mom Cheat Code. Seventy-three phrase swaps for the moments that test you most.",
+  "actual": 48.432
+ },
+ {
+  "id": "11_cta",
+  "start": 60,
+  "voice": "narrator",
+  "text": "Grab yours through the link in our bio.",
+  "actual": 55.944
+ }
+]

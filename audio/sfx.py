@@ -287,6 +287,72 @@ def buzz(dur=1.5, seed=35, **_):
     return normalize(np.stack([x * l, x * r], 1).astype(np.float32), -6)
 
 
+# ---- household / parenting library (procedural, original) ----
+@sfx("cracker / biscuit snap: dry crisp break", 0.4)
+def cracker_snap(dur=0.4, seed=40, **_):
+    n = secs(dur); r = rng(seed); x = np.zeros(n, np.float32)
+    for k in range(7):
+        a = int(r.integers(0, secs(0.05))); m = secs(0.03); seg = hp(noise(m, seed + k), 2500) * expdec(m, 0.006) * (1.0 - k * 0.1)
+        x[a:a + m] += seg[: n - a]
+    x += bp(noise(n, seed + 9), 1500, 5000) * expdec(n, 0.02) * 0.4
+    return normalize(reverb(stereo(x, 0.05), 0.4, 0.08, seed), -2)
+
+@sfx("plastic toy dropped on the floor (clack + small bounce)", 0.7)
+def toy_drop(dur=0.7, seed=41, **_):
+    n = secs(dur); x = np.zeros(n, np.float32)
+    for i, (at, a) in enumerate([(0, 1.0), (0.16, 0.45), (0.27, 0.2)]):
+        k = secs(at); m = n - k; x[k:] += (bp(noise(m, seed + i), 1200, 4500) * expdec(m, 0.012) + sine(np.full(m, 900.0 + i * 140), m) * expdec(m, 0.03) * 0.4) * a
+    return normalize(reverb(stereo(x, 0.1), 0.6, 0.12, seed), -3)
+
+@sfx("cupboard door open and soft close (wood creak + thud)", 1.2)
+def cupboard(dur=1.2, seed=42, **_):
+    n = secs(dur); t = t_axis(n); u = np.linspace(0, 1, n)
+    creak = bp(osc("saw", 180 + 60 * np.sin(2 * np.pi * 1.5 * t), n), 400, 2200) * np.clip(1 - u * 1.6, 0, 1) * 0.25
+    thud = np.zeros(n, np.float32); k = secs(0.85); thud[k:] = _thump(n - k, 140, 60, 0.08, 0.3, seed)
+    return normalize(reverb(stereo(creak + thud, 0.1), 0.7, 0.15, seed), -4)
+
+@sfx("fabric rustle (clothes, blanket, laundry, hug)", 0.8)
+def fabric_rustle(dur=0.8, seed=43, **_):
+    n = secs(dur); u = np.linspace(0, 1, n); x = bp(noise(n, seed, "pink"), 700, 5000) * (np.sin(np.pi * u) ** 1.2) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 5 * t_axis(n))))
+    return normalize(stereo(x, 0.2, 0.4), -10)
+
+@sfx("bath water: gentle splashes and running water (loopable)", 4.0)
+def bath_water(dur=4.0, seed=44, **_):
+    n = secs(dur); r = rng(seed); x = bp(noise(n, seed), 600, 6000) * 0.25
+    for k in range(int(dur * 3)):
+        a = int(r.integers(0, n - secs(0.2))); m = secs(0.2); x[a:a + m] += bp(noise(m, seed + k + 1), 300, 3000) * expdec(m, 0.05) * float(r.uniform(0.3, 0.8))
+    return normalize(stereo(x, 0, 1.0), -10)
+
+@sfx("interior door close (soft latch)", 0.8)
+def door_close(dur=0.8, seed=45, **_):
+    n = secs(dur); x = _thump(n, 110, 50, 0.12, 0.4, seed) + hp(noise(n, seed), 3000) * expdec(n, 0.01) * 0.3
+    return normalize(reverb(stereo(x, 0.05), 0.9, 0.2, seed), -4)
+
+@sfx("book page turn", 0.5)
+def page_turn(dur=0.5, seed=46, **_):
+    n = secs(dur); u = np.linspace(0, 1, n); x = sweep_filter(noise(n, seed), 2500, 7000, q=1.0) * np.sin(np.pi * u ** 0.6) ** 2
+    return normalize(stereo(x, 0.1, 0.5), -8)
+
+@sfx("soft warm chime for a product reveal (modest, not hype)", 2.0)
+def soft_reveal(dur=2.0, seed=47, **_):
+    n = secs(dur); x = sum(sine(np.full(n, midi_hz(m)), n) * expdec(n, 0.9) * a for m, a in [(72, 0.5), (76, 0.35), (79, 0.3)])
+    return normalize(reverb(fade(stereo(x, 0, 0.6), 0.01, 0.4), 2.0, 0.35, seed), -6)
+
+@sfx("daytime birds, distant (loopable outdoor bed)", 6.0)
+def birds(dur=6.0, seed=48, **_):
+    n = secs(dur); r = rng(seed); x = lp(noise(n, seed, "pink"), 1800) * 0.05
+    for k in range(int(dur * 2.5)):
+        a = int(r.integers(0, n - secs(0.3))); m = secs(float(r.uniform(0.08, 0.2))); f0 = float(r.uniform(2500, 4500))
+        x[a:a + m] += sine(f0 + 900 * np.sin(np.linspace(0, np.pi * float(r.uniform(2, 6)), m)), m) * np.sin(np.pi * np.linspace(0, 1, m)) * float(r.uniform(0.1, 0.3))
+    return normalize(stereo(x, 0, 1.0), -14)
+
+@sfx("distant playground ambience: children, open air (loopable)", 6.0)
+def playground(dur=6.0, seed=49, **_):
+    n = secs(dur); t = t_axis(n); x = bp(noise(n, seed, "pink"), 500, 3500) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 0.7 * t + np.sin(2 * np.pi * 0.23 * t)))) * 0.6
+    x += lp(noise(n, seed + 1, "brown"), 300) * 0.4
+    return normalize(stereo(x, 0, 1.0), -14)
+
+
 def make(name, **kw):
     if name not in LIB: raise KeyError(f"unknown sfx '{name}'. Available: {', '.join(LIB)}")
     k = {"dur": LIB[name]["dur"], **{a: b for a, b in kw.items() if b is not None}}

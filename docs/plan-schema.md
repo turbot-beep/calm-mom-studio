@@ -1,0 +1,57 @@
+# plan.json schema (version 2; version 1 still accepted)
+
+The validator (`node tools/compile_parenting.mjs --validate PLAN`) is the source of truth: unknown fields and
+unknown IDs are errors, with the exact path (`shots[5](b06).effects[0].duration: expected number 0.05..1.42`).
+Times inside a shot are **seconds from the shot start**. Positions are **fractions of the frame** (0..1).
+
+## Root
+| field | required | notes |
+|---|---|---|
+| `version` | yes | `2` (`1` = legacy fixture format) |
+| `title` | yes | output file name: `<title> - preview 480p.mp4` |
+| `sequence` | yes | integer; picks the family via `familyFor(sequence, needs)` (stable, same-tone) |
+| `needs` | no | `{parent: mother\|father\|grandparent\|caregiver, child: girl\|boy\|child}` |
+| `cast` | no | explicit `{parent: caregiver-NN, child: child-NN}`; **must be one skin tone** (validator enforces) |
+| `template` | no | a `story_templates` id (documentation of intent) |
+| `duration`, `aspect` (`9:16`/`16:9`), `resolution` (`720p`), `fps` (24) | yes | `align_plan.py` rewrites `duration` to the VO length |
+| `captions` | no | burned-in word captions (needs `words`, written by `align_plan.py`) |
+| `music` | no | `[{start, end, mood, intensity}]`, non-overlapping; moods from `music_moods`. Default 3-section plan otherwise |
+| `sfx` | no | global cues `[{at, name, gain, dur?, seed?, pitch?}]` |
+| `words` | no | `[{word, start, end}]` in order (from `align_plan.py`) |
+| `voiceover`, `notes` | no | informational |
+| `shots` | yes | contiguous: `shots[i].start == shots[i-1].end`, first starts at 0, last ends at `duration` |
+
+## Shot
+| field | notes |
+|---|---|
+| `id`, `start`, `end`, `line` | `line` = the exact spoken words (used for alignment + captions) |
+| `speaker` | `narrator` (default) \| `mother` \| `father` \| `son` \| `daughter` — the locked voice for `plan_voice.py` |
+| `beat` | `hook, identification, wall, epiphany, demonstration, transformation, product_bridge, cta` |
+| `set`, `set_options` | set id; `{time: morning\|day\|evening\|night, clutter: 0-3, hide: [ids], clock: seconds}` |
+| `emotion` | palette: `tension, exhaustion, realization, connection, joy, neutral` |
+| `camera`, `camera_prop`, `focus` | 13 cameras; `insert` frames `props[camera_prop]`; `close_up/reaction` frame `focus` actor |
+| `actors` | see below; ids are cast keys (`parent`, `child`) |
+| `props` | see below |
+| `interactions` | `[{id, a, b, at?, duration?, side?, place?}]` — paired acting with hand contacts (IK), approach, transfer |
+| `effects` | `[{id, at?, duration?, x?, y?, actor?, to?, count?, intensity?, seed?}]` |
+| `texts` | `[{text, style: title\|pill\|stamp\|caption_card\|speech, y?, at?, until?, size?, actor?}]` — must avoid the caption band (0.70–0.88) when captions are on; stamps auto-fit the width |
+| `product` | `{kind: cover\|stack\|sample_page\|cheat_sheet\|fridge_cards\|repair_guide\|count_up\|cta, title?, detail?, cta?, heading?, image?}` |
+| `transition` | `{type, dur, dir?, x?, y?}` — 12 transitions (cut, match_cut, fade, dissolve, dip, dipWhite, flash, whip, zoom, push, wipe, iris) |
+| `warmth` | 0..1 warm grade on top of the emotion palette |
+| `sfx`, `amb` | shot-relative cues; `amb: {name, gain}` |
+| `captions` | `false` on shots whose on-screen text repeats the narration |
+
+## Actor
+`{id, x, y | anchor, to?, move_at?, move_duration?, action | track | sequence, expression?, expressions?, scale?, facing?, intensity?, speed?, at?, duration?, breathing?, look?: [x,y], look_at?, held?, speaking?, speak_from?, speak_to?}`
+- `action`: one catalog action. `track`: `[{action, at, duration?, expression?}]`. `sequence`: an `emotional_sequences` id.
+- `anchor`: a named spot of the set (`left`, `right`, `bed`, `slide`, …: `catalog_slice --describe sets bedroom`).
+- `expression` overrides the action's (and an interaction preset's) expression; `expressions: [[t, id], …]` for timed changes.
+
+## Prop
+`{id, x, y, size, color?, rotation?, state?, layer?: back|front, flip?, to?, at?, duration?, from?, until?, attach?: {actor, hand, dy}, grow?, image?}`
+- `state`: per-object states (`mug: hot|cold`, `laundry_basket: full|overflowing`, `phone: buzzing`, `lamp: on|off`, `bed: made|messy` …).
+- `image`: a real PNG/JPEG/WEBP next to the plan (no `..`, no symlinks out of the folder; magic bytes checked).
+
+## Final mode (`--final`)
+Requires `assets/product/product.json` with `verified: true`, a real image for every product kind used (except
+`count_up`), a CTA shot, and caption `words`. Anything else fails closed.

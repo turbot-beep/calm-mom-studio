@@ -1,0 +1,16 @@
+{"version": 2, "title": "Getting Dressed (compact example)", "sequence": 1, "template": "repair_after_frustration", "needs": {"parent": "mother", "child": "girl"},
+ "duration": 18, "aspect": "9:16", "resolution": "720p", "fps": 24, "captions": false,
+ "notes": "Compact planning example: no narration yet.",
+ "music": [{"start": 0, "end": 9, "mood": "tension", "intensity": 0.25}, {"start": 9, "end": 18, "mood": "hopeful", "intensity": 0.3}],
+ "shots": [
+  {"id": "d01", "start": 0, "end": 3, "line": "Seven forty-two. Shoes still off.", "beat": "hook", "set": "entryway", "set_options": {"time": "morning", "clock": 27720}, "emotion": "tension", "camera": "insert", "camera_prop": 0,
+   "props": [{"id": "shoes", "x": 0.5, "y": 0.82, "size": 0.14}], "effects": [{"id": "clock_tick", "at": 0.2, "duration": 2.5, "x": 0.8, "y": 0.2}], "sfx": [{"at": 0.1, "name": "tick", "gain": -16}]},
+  {"id": "d02", "start": 3, "end": 7, "line": "She snapped. Then she stopped.", "beat": "wall", "set": "dressing_area", "set_options": {"time": "morning"}, "emotion": "tension", "camera": "close_up", "focus": "parent",
+   "actors": [{"id": "parent", "anchor": "left", "sequence": "anger_to_repair"}]},
+  {"id": "d03", "start": 7, "end": 11, "line": "I used a big voice. I'm sorry. Let's try again.", "speaker": "mother", "beat": "demonstration", "set": "dressing_area", "set_options": {"time": "morning"}, "emotion": "connection", "camera": "two_shot", "warmth": 0.4,
+   "actors": [{"id": "parent", "x": 0.36, "y": 0.86, "speaking": true}, {"id": "child", "x": 0.64, "y": 0.86}], "interactions": [{"id": "model_slow_breathing", "a": "parent", "b": "child"}]},
+  {"id": "d04", "start": 11, "end": 15, "line": "Same shoes. Same morning. A repair.", "beat": "transformation", "set": "entryway", "set_options": {"time": "morning"}, "emotion": "joy", "camera": "two_shot", "warmth": 0.8,
+   "actors": [{"id": "parent", "x": 0.38, "y": 0.86}, {"id": "child", "x": 0.62, "y": 0.86}], "interactions": [{"id": "guide_to_shoes", "a": "parent", "b": "child"}]},
+  {"id": "d05", "start": 15, "end": 18, "line": "Grab yours through the link in our bio.", "beat": "cta", "set": "product_stage", "emotion": "joy", "camera": "still",
+   "product": {"kind": "repair_guide"}}
+ ]}

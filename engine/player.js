@@ -98,6 +98,10 @@ window.renderFrame = function (f) {
     else if (tr.type === 'flash') { mg.drawImage(bufA, 0, 0); mg.filter = 'none'; mg.globalAlpha = (1 - lt / tdur) ** 2; mg.fillStyle = '#fff'; mg.fillRect(0, 0, W, H); }
     else if (tr.type === 'whip') { const dir = tr.dir || 1; for (let s = 0; s < 4; s++) { mg.globalAlpha = 0.3; mg.drawImage(bufB, -dir * k * W * 1.1 - dir * s * W * 0.02, 0); mg.drawImage(bufA, dir * (1 - k) * W * 1.1 + dir * s * W * 0.02, 0); } }
     else if (tr.type === 'zoom') { mg.drawImage(bufB, 0, 0); const s = 1.15 - 0.15 * k; mg.globalAlpha = k; mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufA, -W / 2, -H / 2); mg.setTransform(1, 0, 0, 1, 0, 0); }
+    else if (tr.type === 'dissolve') { mg.drawImage(bufB, 0, 0); mg.globalAlpha = ease.inOut(k); mg.drawImage(bufA, 0, 0); }
+    else if (tr.type === 'push') { const d = tr.dir || 1; mg.drawImage(bufB, -d * k * W, 0); mg.drawImage(bufA, d * (1 - k) * W, 0); }
+    else if (tr.type === 'wipe') { const d = tr.dir || 1, x = d > 0 ? k * W * 1.2 - W * 0.1 : W * 1.1 - k * W * 1.2; mg.drawImage(bufB, 0, 0); mg.save(); mg.beginPath(); if (d > 0) mg.rect(0, 0, x, H); else mg.rect(x, 0, W - x, H); mg.clip(); mg.drawImage(bufA, 0, 0); mg.restore(); const gr = mg.createLinearGradient(x - W * 0.04, 0, x + W * 0.04, 0); gr.addColorStop(0, 'rgba(255,248,236,0)'); gr.addColorStop(0.5, 'rgba(255,248,236,.35)'); gr.addColorStop(1, 'rgba(255,248,236,0)'); mg.fillStyle = gr; mg.fillRect(x - W * 0.04, 0, W * 0.08, H); }
+    else if (tr.type === 'iris') { const cx = (tr.x ?? 0.5) * W, cy = (tr.y ?? 0.5) * H, r = Math.hypot(W, H) * ease.inOut(k); mg.drawImage(bufB, 0, 0); mg.save(); mg.beginPath(); mg.arc(cx, cy, Math.max(1, r), 0, Math.PI * 2); mg.clip(); mg.drawImage(bufA, 0, 0); mg.restore(); }
     else mg.drawImage(bufA, 0, 0);
   } else mg.drawImage(bufA, 0, 0);
   mg.globalAlpha = 1; mg.filter = 'none'; mg.setTransform(1, 0, 0, 1, 0, 0);

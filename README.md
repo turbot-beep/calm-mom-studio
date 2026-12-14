@@ -7,7 +7,17 @@ Production repo for **The Calm Mom Cheat Code** short videos.
 - `library/`: shared, reusable scenes and presets (cast looks, colour psychology, sets, stress props, acting, product, text). Read `PRODUCTION.md`.
 - `projects/<episode>/`: the 2D animation project (story, shot list, scenes) built with the aiTrends 2D Studio (`render.mjs`, `engine/`, `tools/`, `audio/`).
 
-## Per-episode pipeline
+## New videos: script + plan, no code (read `CLAUDE.md`)
+```bash
+node tools/compile_parenting.mjs --validate examples/<slug>/plan.json
+python3 tools/plan_voice.py --plan examples/<slug>/plan.json --out voiceover/<slug>
+python3 tools/align_plan.py --plan examples/<slug>/plan.json --voice voiceover/<slug>/voiceover.wav
+python3 tools/produce.py --plan examples/<slug>/plan.json --name <slug> --voice voiceover/<slug>/voiceover.wav --mode preview
+```
+Examples: `examples/broken-cracker` (mother + daughter, kitchen), `examples/bedtime-one-more` (mother + daughter,
+bedtime), `examples/park-goodbye` (father + son, playground). Catalog evidence: `docs/gallery/`. Status: `HANDOFF_STATUS.md`.
+
+## Legacy hand-coded episode pipeline (projects/broken-cracker, projects/broken-cracker-cv)
 1. Voices: write `voiceover/<ep>/lines.json`, run `voices/speak.py`, then `voices/assemble.py` (see `voices/README.md`).
 2. Project: `python3 tools/new_project.py --name <ep> --voice voiceover/<ep>/voiceover.wav --aspect 9:16 --resolution 720p --captions`, then `tools/transcribe.py` for word timings.
 3. Scenes: `projects/<ep>/scenes/` and `story/shots.json`. Shared cast outfits are in `scenes/cast.js`.

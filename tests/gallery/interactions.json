@@ -1,0 +1,596 @@
+{
+ "version": 2,
+ "title": "Gallery: interactions",
+ "sequence": 1,
+ "duration": 60,
+ "aspect": "16:9",
+ "resolution": "720p",
+ "fps": 24,
+ "cast": {
+  "parent": "caregiver-05",
+  "child": "child-06"
+ },
+ "shots": [
+  {
+   "id": "int_offer_accept_object",
+   "start": 0,
+   "end": 3,
+   "line": "",
+   "beat": "hook",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "offer_accept_object",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_offer_refuse_object",
+   "start": 3,
+   "end": 6,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "offer_refuse_object",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_hand_hold",
+   "start": 6,
+   "end": 9,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hand_hold",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_hug_offer_accept",
+   "start": 9,
+   "end": 12,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hug_offer_accept",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_gentle_touch",
+   "start": 12,
+   "end": 15,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "gentle_touch",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_sit_together",
+   "start": 15,
+   "end": 18,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "sit_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_read_together",
+   "start": 18,
+   "end": 21,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "read_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_point_show",
+   "start": 21,
+   "end": 24,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "point_show",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_offer_two_choices",
+   "start": 24,
+   "end": 27,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "offer_two_choices",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_child_points_parent_responds",
+   "start": 27,
+   "end": 30,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "child_points_parent_responds",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_parent_kneels_child_looks",
+   "start": 30,
+   "end": 33,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "parent_kneels_child_looks",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_walk_together",
+   "start": 33,
+   "end": 36,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "walk_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_comfort_during_crying",
+   "start": 36,
+   "end": 39,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "comfort_during_crying",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_guide_to_shoes",
+   "start": 39,
+   "end": 42,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "guide_to_shoes",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_hand_over_cup",
+   "start": 42,
+   "end": 45,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hand_over_cup",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_pick_up_toy_together",
+   "start": 45,
+   "end": 48,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "pick_up_toy_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_goodbye",
+   "start": 48,
+   "end": 51,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "goodbye",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_high_five",
+   "start": 51,
+   "end": 54,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "high_five",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_model_slow_breathing",
+   "start": 54,
+   "end": 57,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "model_slow_breathing",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "int_child_opts_out",
+   "start": 57,
+   "end": 60,
+   "line": "",
+   "beat": "identification",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.88
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.88
+    }
+   ],
+   "interactions": [
+    {
+     "id": "child_opts_out",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  }
+ ],
+ "captions": false
+}

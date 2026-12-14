@@ -1,0 +1,14 @@
+[
+ {"id": "01_hook",      "start": 0,    "voice": "narrator", "text": "The playground was never the problem. Leaving it was."},
+ {"id": "02_identify",  "start": 4,    "voice": "narrator", "text": "The sun was setting. Dinner wasn't started. And his son had just discovered the big slide."},
+ {"id": "03_kid",       "start": 10,   "voice": "son",      "text": "No! I'm not going!"},
+ {"id": "04_wall",      "start": 12.5, "voice": "narrator", "text": "He'd tried counting to three. He'd tried, last time. He'd tried walking away and hoping he would follow."},
+ {"id": "05_epiphany",  "start": 20,   "voice": "narrator", "text": "But what if his son wasn't defying him? What if he just needed a way to say goodbye?"},
+ {"id": "06_shift",     "start": 27,   "voice": "narrator", "text": "So instead of a countdown, he offered a choice."},
+ {"id": "07_dad",       "start": 30,   "voice": "father",   "text": "It's hard to leave when you're having fun. Slide or swing? Which one gets the last turn?"},
+ {"id": "08_kid",       "start": 36,   "voice": "son",      "text": "The slide!"},
+ {"id": "09_transform", "start": 38.5, "voice": "narrator", "text": "Same park. Same sunset. A goodbye instead of a battle."},
+ {"id": "10_bridge",    "start": 45,   "voice": "narrator", "text": "But what about bath time? Screen time? The next meltdown? What do you say when you don't know what to say?"},
+ {"id": "11_reveal",    "start": 53,   "voice": "narrator", "text": "That's why we created The Calm Mom Cheat Code. Seventy-three phrase swaps for those moments when words fail you."},
+ {"id": "12_cta",       "start": 60,   "voice": "narrator", "text": "Grab yours through the link in our bio."}
+]

@@ -1,0 +1,9 @@
+{
+  "name": "The Calm Mom Cheat Code",
+  "verified": false,
+  "verify_note": "Facts copied from the carousel project. Set verified:true only after checking them against the real product files, and add real artwork paths under images.",
+  "facts": { "phrase_swaps": 73, "cheat_sheet": "one-page cheat sheet", "repair_guide": true, "fridge_cards": 18 },
+  "cta": "Link in bio",
+  "comment_keyword": "SCRIPTS",
+  "images": { "cover": null, "stack": null, "sample_page": null, "cheat_sheet": null, "fridge_cards": null, "repair_guide": null, "cta": null }
+}

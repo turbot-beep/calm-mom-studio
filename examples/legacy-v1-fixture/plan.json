@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "title": "The Broken Cracker",
+  "sequence": 2,
+  "duration": 60,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "cast": {
+    "parent": "caregiver-01",
+    "child": "child-01"
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 3,
+      "line": "It wasn't the broken cracker that nearly broke her patience.",
+      "beat": "hook",
+      "set": "kitchen",
+      "emotion": "tension",
+      "camera": "insert",
+      "actors": [],
+      "props": [
+        {
+          "id": "broken_cracker",
+          "x": 0.5,
+          "y": 0.5,
+          "size": 0.23
+        }
+      ],
+      "headline": "It wasn\u2019t just the cracker."
+    },
+    {
+      "id": "s02",
+      "start": 3,
+      "end": 7,
+      "line": "It was the fifth meltdown that morning.",
+      "beat": "identification",
+      "set": "kitchen",
+      "emotion": "exhaustion",
+      "camera": "reaction",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "exhausted_sigh"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "cry",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "focus": "parent"
+    },
+    {
+      "id": "s03",
+      "start": 7,
+      "end": 10,
+      "line": "The cold coffee. The unfinished laundry.",
+      "beat": "identification",
+      "set": "laundry_room",
+      "emotion": "exhaustion",
+      "camera": "insert",
+      "actors": [],
+      "props": [
+        {
+          "id": "coffee",
+          "x": 0.48,
+          "y": 0.49,
+          "size": 0.12
+        },
+        {
+          "id": "laundry_basket",
+          "x": 0.5,
+          "y": 0.75,
+          "size": 0.25
+        }
+      ],
+      "headline": "The little things pile up."
+    },
+    {
+      "id": "s04",
+      "start": 10,
+      "end": 14,
+      "line": "And the feeling that nothing she said was getting through.",
+      "beat": "wall",
+      "set": "kitchen",
+      "emotion": "tension",
+      "camera": "two_shot",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "overwhelmed"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "cry",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "effect": "overwhelm"
+    },
+    {
+      "id": "s05",
+      "start": 14,
+      "end": 20,
+      "line": "She loved being a mom. She just didn't love the way she sounded when she was overwhelmed.",
+      "beat": "wall",
+      "set": "kitchen",
+      "emotion": "exhaustion",
+      "camera": "reaction",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "hesitate"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "cry",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "focus": "parent"
+    },
+    {
+      "id": "s06",
+      "start": 20,
+      "end": 25,
+      "line": "But what if her toddler didn't need another explanation?",
+      "beat": "epiphany",
+      "set": "kitchen",
+      "emotion": "realization",
+      "camera": "reaction",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "think"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "sad",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "focus": "parent"
+    },
+    {
+      "id": "s07",
+      "start": 25,
+      "end": 29,
+      "line": "What if she simply needed to feel understood?",
+      "beat": "epiphany",
+      "set": "void",
+      "emotion": "realization",
+      "camera": "child_pov",
+      "actors": [],
+      "props": [
+        {
+          "id": "broken_cracker",
+          "x": 0.5,
+          "y": 0.6,
+          "size": 0.42
+        }
+      ],
+      "effect": "emotional_scale",
+      "transition": {
+        "type": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "id": "s08",
+      "start": 29,
+      "end": 33,
+      "line": "Instead of raising her voice, she lowered herself.",
+      "beat": "demonstration",
+      "set": "kitchen",
+      "emotion": "realization",
+      "camera": "two_shot",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "kneel_down"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "sad",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "headline": "Connection before correction."
+    },
+    {
+      "id": "s09",
+      "start": 33,
+      "end": 38,
+      "line": "You wanted it whole. That's disappointing. I'm right here.",
+      "beat": "demonstration",
+      "set": "kitchen",
+      "emotion": "connection",
+      "camera": "two_shot",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "open_arms",
+          "speaking": true
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "sad",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "headline": "\u201cI\u2019m right here.\u201d"
+    },
+    {
+      "id": "s10",
+      "start": 38,
+      "end": 42,
+      "line": "Same cracker. Same disappointment.",
+      "beat": "transformation",
+      "set": "kitchen",
+      "emotion": "connection",
+      "camera": "medium",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.39,
+          "y": 0.74,
+          "action": "comfort"
+        },
+        {
+          "id": "child",
+          "x": 0.62,
+          "y": 0.74,
+          "action": "settle",
+          "facing": -1
+        }
+      ],
+      "props": [
+        {
+          "id": "broken_cracker",
+          "x": 0.5,
+          "y": 0.81,
+          "size": 0.1
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "start": 42,
+      "end": 46,
+      "line": "Different connection.",
+      "beat": "transformation",
+      "set": "kitchen",
+      "emotion": "connection",
+      "camera": "push_in",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.43,
+          "y": 0.74,
+          "action": "gentle_touch"
+        },
+        {
+          "id": "child",
+          "x": 0.57,
+          "y": 0.74,
+          "action": "hug_lean",
+          "facing": -1
+        }
+      ],
+      "props": [],
+      "headline": "Different connection."
+    },
+    {
+      "id": "s12",
+      "start": 46,
+      "end": 48.3,
+      "line": "But what about bedtime?",
+      "beat": "product_bridge",
+      "set": "bedroom",
+      "emotion": "neutral",
+      "camera": "wide",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "explain_gently"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "refuse",
+          "facing": -1
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s13",
+      "start": 48.3,
+      "end": 50.6,
+      "line": "Bath time? The next meltdown?",
+      "beat": "product_bridge",
+      "set": "bathroom",
+      "emotion": "neutral",
+      "camera": "wide",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "offer_choices"
+        },
+        {
+          "id": "child",
+          "x": 0.68,
+          "y": 0.74,
+          "action": "pout",
+          "facing": -1
+        }
+      ],
+      "props": []
+    },
+    {
+      "id": "s14",
+      "start": 50.6,
+      "end": 54,
+      "line": "What do you say when you don\u2019t know what to say?",
+      "beat": "product_bridge",
+      "set": "kitchen",
+      "emotion": "realization",
+      "camera": "reaction",
+      "actors": [
+        {
+          "id": "parent",
+          "x": 0.31,
+          "y": 0.74,
+          "action": "think"
+        }
+      ],
+      "props": [],
+      "focus": "parent",
+      "headline": "When words fail you."
+    },
+    {
+      "id": "s15",
+      "start": 54,
+      "end": 60,
+      "line": "That's why we created The Calm Mom Cheat Code. Seventy-three phrase swaps for hard moments. Grab yours through the link in our bio.",
+      "beat": "cta",
+      "set": "product_stage",
+      "emotion": "connection",
+      "camera": "still",
+      "actors": [],
+      "props": [],
+      "product": {
+        "kind": "stack",
+        "title": "The Calm Mom Cheat Code",
+        "detail": "73 phrase swaps \u2022 cheat sheet \u2022 repair guide \u2022 fridge cards",
+        "cta": "Get yours \u2014 link in bio"
+      },
+      "captions": false
+    }
+  ],
+  "music": [
+    {
+      "start": 0,
+      "end": 20,
+      "mood": "sad",
+      "intensity": 0.3
+    },
+    {
+      "start": 20,
+      "end": 38,
+      "mood": "calm",
+      "intensity": 0.35
+    },
+    {
+      "start": 38,
+      "end": 60,
+      "mood": "hopeful",
+      "intensity": 0.32
+    }
+  ],
+  "notes": "Illustrative fictional story. Sample timing only; align to recorded narration before final. Product placeholder must be replaced with actual artwork."
+}

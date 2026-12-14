@@ -1,0 +1,908 @@
+{
+ "version": 2,
+ "title": "Gallery: actions",
+ "sequence": 1,
+ "duration": 38,
+ "aspect": "16:9",
+ "resolution": "720p",
+ "fps": 24,
+ "cast": {
+  "a0": "caregiver-06",
+  "a1": "caregiver-10",
+  "a2": "child-05",
+  "a3": "child-10",
+  "a4": "caregiver-06",
+  "a5": "child-05"
+ },
+ "shots": [
+  {
+   "id": "act_1_stand",
+   "start": 0,
+   "end": 2,
+   "line": "",
+   "beat": "hook",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "stand"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "relaxed"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "talk"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "explain"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "point"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "pointUp"
+    }
+   ]
+  },
+  {
+   "id": "act_2_wave",
+   "start": 2,
+   "end": 4,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "wave"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "cheer"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "handsOnHead"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "crossArms"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "think"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "shrug"
+    }
+   ]
+  },
+  {
+   "id": "act_3_holdFront",
+   "start": 4,
+   "end": 6,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "holdFront"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "phone"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "reach"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "sad"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "facepalm"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "ready"
+    }
+   ]
+  },
+  {
+   "id": "act_4_crouch",
+   "start": 6,
+   "end": 8,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "crouch"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "sit"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "sitBack"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "kneel"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "lie"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "dive"
+    }
+   ]
+  },
+  {
+   "id": "act_5_kick",
+   "start": 8,
+   "end": 10,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "kick"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "jump"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "fall"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "exhausted_sigh"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "shoulder_slump"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "weight_shift"
+    }
+   ]
+  },
+  {
+   "id": "act_6_frustrated",
+   "start": 10,
+   "end": 12,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "frustrated"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "frustrated_freeze"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "hand_to_forehead"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "overwhelmed"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "hesitate"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "pause_before_reply"
+    }
+   ]
+  },
+  {
+   "id": "act_7_self_regulate",
+   "start": 12,
+   "end": 14,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "self_regulate"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "slow_inhale_exhale"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "calm_breath"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "eyes_close_open"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "slow_blink"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "brow_soften"
+    }
+   ]
+  },
+  {
+   "id": "act_8_smile_onset",
+   "start": 14,
+   "end": 16,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "smile_onset"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "hand_on_chest"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "listen"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "head_tilt"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "head_turn"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "glance_between"
+    }
+   ]
+  },
+  {
+   "id": "act_9_nod",
+   "start": 16,
+   "end": 18,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "nod"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "head_shake"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "glance_down"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "look_up"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "rub_eyes"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "rub_forehead"
+    }
+   ]
+  },
+  {
+   "id": "act_10_turn_away",
+   "start": 18,
+   "end": 20,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "turn_away"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "kneel_down"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "kneel_open"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "rise"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "sit_down"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "stand_up"
+    }
+   ]
+  },
+  {
+   "id": "act_11_sit_floor",
+   "start": 20,
+   "end": 22,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "sit_floor"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "lie_down"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "open_arms"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "comfort"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "hug_offer"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "hug_lean"
+    }
+   ]
+  },
+  {
+   "id": "act_12_hug_hold",
+   "start": 22,
+   "end": 24,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "hug_hold"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "gentle_touch"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "hand_offer"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "hand_hold"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "give_object"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "receive_object"
+    }
+   ]
+  },
+  {
+   "id": "act_13_offer_choices",
+   "start": 24,
+   "end": 26,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "offer_choices"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "explain_gently"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "explain_hard"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "set_boundary"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "point_direction"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "wave_goodbye"
+    }
+   ]
+  },
+  {
+   "id": "act_14_high_five",
+   "start": 26,
+   "end": 28,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "high_five"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "pick_up"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "carry"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "hold_basket"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "open_door"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "put_on_shoes"
+    }
+   ]
+  },
+  {
+   "id": "act_15_wash_hands",
+   "start": 28,
+   "end": 30,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "wash_hands"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "brush_teeth"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "read_book"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "tidy_toys"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "eat"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "drink"
+    }
+   ]
+  },
+  {
+   "id": "act_16_phone_check",
+   "start": 30,
+   "end": 32,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "phone_check"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "cry"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "sniffle"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "pout"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "tantrum"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "tantrum_floor"
+    }
+   ]
+  },
+  {
+   "id": "act_17_stomp",
+   "start": 32,
+   "end": 34,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "stomp"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "refuse"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "hold_up_pieces"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "reach_for_toy"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "settle"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "relieved"
+    }
+   ]
+  },
+  {
+   "id": "act_18_play",
+   "start": 34,
+   "end": 36,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "play"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "bounce"
+    },
+    {
+     "id": "a2",
+     "x": 0.42000000000000004,
+     "y": 0.88,
+     "action": "sleepy"
+    },
+    {
+     "id": "a3",
+     "x": 0.585,
+     "y": 0.88,
+     "action": "yawn"
+    },
+    {
+     "id": "a4",
+     "x": 0.75,
+     "y": 0.88,
+     "action": "walk"
+    },
+    {
+     "id": "a5",
+     "x": 0.915,
+     "y": 0.88,
+     "action": "run"
+    }
+   ]
+  },
+  {
+   "id": "act_19_celebrate",
+   "start": 36,
+   "end": 38,
+   "line": "",
+   "beat": "identification",
+   "set": "void",
+   "emotion": "neutral",
+   "camera": "still",
+   "actors": [
+    {
+     "id": "a0",
+     "x": 0.09,
+     "y": 0.88,
+     "action": "celebrate"
+    },
+    {
+     "id": "a1",
+     "x": 0.255,
+     "y": 0.88,
+     "action": "think_then_speak"
+    }
+   ]
+  }
+ ],
+ "captions": false
+}

@@ -74,6 +74,9 @@ export function walkPose(phase, o = {}) {
   return { head, sh, hip, eF: elbow(hF), hF, eB: elbow(hB), hB, kF, fF, kB, fB };
 }
 
+// Skin support (parenting cast): readable features on every skin tone without lightening the skin itself.
+export function skinFeature(skin) { const n = parseInt(skin.slice(1), 16); const y = .2126 * ((n >> 16) & 255) + .7152 * ((n >> 8) & 255) + .0722 * (n & 255); return y > 95 ? '#2a1c17' : '#160d0b'; }
+export function skinOutline(skin) { return shade(skin, -0.55); }
 // ---------- faces ----------
 export const EXPR = {
   neutral: { eyes: 'dot', brows: null, mouth: 'smallSmile' }, happy: { eyes: 'happy', brows: null, mouth: 'grin' }, joy: { eyes: 'happy', brows: 'raised', mouth: 'grin' },
@@ -100,6 +103,7 @@ export function face(g, hx, hy, r, o = {}) {
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   eyeX.forEach((x, i) => {
     const s = o.front ? 1 : i === 0 ? 0.88 : 1;
+    if (o.sclera && !(o.blink || ex.eyes === 'closed') && ['dot', 'ring', 'wide', 'half'].includes(ex.eyes || 'dot')) { g.fillStyle = o.sclera; g.beginPath(); g.ellipse(x, ey, r * 0.19 * s, r * (ex.eyes === 'half' ? 0.15 : 0.21) * s, 0, 0, Math.PI * 2); g.fill(); }
     if (o.blink || ex.eyes === 'closed') { seg(g, [[x - r * 0.12 * s, ey], [x + r * 0.12 * s, ey]], r * 0.08, col); return; }
     switch (ex.eyes) {
       case 'happy': g.strokeStyle = col; g.lineWidth = r * 0.09; g.beginPath(); g.arc(x, ey + r * 0.05, r * 0.13 * s, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); break;
@@ -165,12 +169,24 @@ function drawHeadwear(g, o, hx, hy, r, pass) {
     case 'headband': {
       g.save(); g.beginPath(); g.arc(hx, hy, r * 1.04, 0, Math.PI * 2); g.clip(); g.fillStyle = fill(c); g.fillRect(hx - r * 1.2, hy - r * 0.62, r * 2.4, r * 0.3); g.restore();
       seg(g, [[hx - r * 0.95, hy - r * 0.48], [hx - r * 1.5, hy - r * 0.2], [hx - r * 1.7, hy + r * 0.1]], r * 0.16, fill(c)); break; }
-    case 'ponytail': { g.strokeStyle = fill(o._ink); g.lineWidth = r * 0.42; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx - r * 0.7, hy - r * 0.55); g.quadraticCurveTo(hx - r * 1.7, hy - r * 0.4, hx - r * 1.45, hy + r * 0.75); g.stroke();
+    case 'long': case 'wavy': { const hc = fill(o.hair || o._ink); g.fillStyle = hc; g.beginPath(); g.ellipse(hx - r * 0.25, hy + r * 0.35, r * 1.12, r * 1.45, 0, 0, Math.PI * 2); g.fill();
+      if (o.head === 'wavy') for (let i = 0; i < 4; i++) circle(g, hx - r * 1.05 + i * r * 0.18, hy + r * (0.4 + i * 0.32), r * 0.3, hc); break; }
+    case 'coily': circle(g, hx - r * 0.12, hy - r * 0.18, r * 1.42, fill(o.hair || o._ink)); break;
+    case 'puffs': circle(g, hx - r * 0.85, hy - r * 0.95, r * 0.62, fill(o.hair || o._ink)); circle(g, hx + r * 0.45, hy - r * 1.12, r * 0.58, fill(o.hair || o._ink)); break;
+    case 'braids': for (let i = 0; i < 5; i++) circle(g, hx - r * 0.95, hy - r * 0.1 + i * r * 0.36, r * 0.26, fill(o.hair || o._ink)); break;
+    case 'ponytail': { g.strokeStyle = fill(o.hair || o._ink); g.lineWidth = r * 0.42; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx - r * 0.7, hy - r * 0.55); g.quadraticCurveTo(hx - r * 1.7, hy - r * 0.4, hx - r * 1.45, hy + r * 0.75); g.stroke();
       if (o.headColor && !sil) seg(g, [[hx - r * 0.9, hy - r * 0.75], [hx - r * 0.8, hy - r * 0.35]], r * 0.22, o.headColor); break; }
-    case 'bun': circle(g, hx - r * 0.55, hy - r * 0.95, r * 0.45, fill(o._ink)); break;
-    case 'curly': for (let i = 0; i < 7; i++) { const a = Math.PI * (1.05 + i * 0.13); circle(g, hx + Math.cos(a) * r * 0.92, hy + Math.sin(a) * r * 0.92, r * 0.34, fill(o._ink)); } break;
-    case 'spiky': g.fillStyle = fill(o._ink); g.beginPath(); for (let i = 0; i <= 6; i++) { const a = Math.PI * (1.05 + i * 0.15); const rr2 = i % 2 ? r * 1.45 : r * 0.95; g.lineTo(hx + Math.cos(a) * rr2, hy + Math.sin(a) * rr2); } g.closePath(); g.fill(); break;
+    case 'bun': circle(g, hx - r * 0.55, hy - r * 0.95, r * 0.45, fill(o.hair || o._ink)); break;
+    case 'curly': for (let i = 0; i < 7; i++) { const a = Math.PI * (1.05 + i * 0.13); circle(g, hx + Math.cos(a) * r * 0.92, hy + Math.sin(a) * r * 0.92, r * 0.34, fill(o.hair || o._ink)); } break;
+    case 'short': g.fillStyle = fill(o.hair || o._ink); g.beginPath(); g.ellipse(hx - r * 0.08, hy - r * 0.3, r * 1.07, r * 0.86, 0, Math.PI * 1.0, Math.PI * 2.02); g.fill(); break;
+    case 'spiky': g.fillStyle = fill(o.hair || o._ink); g.beginPath(); for (let i = 0; i <= 6; i++) { const a = Math.PI * (1.05 + i * 0.15); const rr2 = i % 2 ? r * 1.45 : r * 0.95; g.lineTo(hx + Math.cos(a) * rr2, hy + Math.sin(a) * rr2); } g.closePath(); g.fill(); break;
   }
+}
+// hair cap over the crown for styles whose mass sits behind the head (so the hairline reads on any skin)
+function hairCap(g, o, hx, hy, r, pass) {
+  if (!['long', 'wavy', 'coily', 'puffs', 'braids', 'ponytail', 'bun'].includes(o.head) || !o.hair) return;
+  const c = pass === 'sil' ? o._sil : o.hair; g.save(); g.beginPath(); g.arc(hx, hy, r * 1.06, 0, Math.PI * 2); g.clip();
+  g.fillStyle = c; g.beginPath(); g.ellipse(hx - r * (o.head === 'coily' ? 0.05 : 0.28), hy - r * (o.head === 'coily' ? 0.6 : 0.78), r * 1.1, r * 0.55, -0.18, 0, Math.PI * 2); g.fill(); g.restore();
 }
 function torsoWear(g, o, p, pass) {
   const sil = pass === 'sil', c = sil ? o._sil : o.color || '#d64a33', d = sil ? o._sil : shade(o.color || '#d64a33', -0.22);
@@ -194,13 +210,14 @@ function torsoWear(g, o, p, pass) {
       break; }
   }
 }
+const BEHIND = ['ponytail', 'bun', 'long', 'wavy', 'coily', 'puffs', 'braids'];
 function sleeve(o) { if (['hoodie', 'tracksuit', 'labcoat', 'trench', 'suit'].includes(o.top)) return 'long'; if (['jersey', 'tshirt'].includes(o.top)) return 'short'; return null; }
 function sleeveColor(o, far) { const c = o.top === 'labcoat' ? '#f3f0f6' : o.top === 'trench' ? o.color || '#2c2833' : o.top === 'suit' ? o.color || '#2a2833' : o.color || '#d64a33'; return far ? shade(c, -0.3) : c; }
 
 // ---------- main draw ----------
 // drawFigure(g, { x, y, s, facing, pose, rot, outfit, expr, talk, blink, look, rim:{dir:[x,y], color, w}, dim, alpha, prop, shadow })
 export function drawFigure(g, o) {
-  const st = S(), ink = o.ink || st.ink, far = o.inkFar || st.inkFar;
+  const st = S(), ink = o.skin || o.ink || st.ink, far = o.skin ? shade(o.skin, -0.16) : o.inkFar || st.inkFar;
   const p = o.pose || POSES.stand, s = (o.s ?? 1) * (o.outfit?.kid ? 0.72 : 1), f = o.facing ?? 1;
   const of = { ...(o.outfit || {}), _ink: ink };
   const rim = o.rim === false ? null : { dir: [-0.8, -0.5], w: st.rimWidth, color: '#ffc68a', ...(o.rim || {}) };
@@ -214,6 +231,7 @@ function body(g, o, p, s, f, of, ink, far, rim, flat) {
   const tf = (dx = 0, dy = 0) => { g.translate(o.x + dx, o.y + dy); g.scale(f * s, s); if (o.rot) { g.translate(p.hip[0], p.hip[1]); g.rotate(o.rot); g.translate(-p.hip[0], -p.hip[1]); } };
   if (flat) { g.save(); tf(); parts(g, o, p, { ...of, _sil: flat }, flat, flat, 'sil'); g.restore(); return; }
   if (rim) { g.save(); tf(rim.dir[0] * rim.w, rim.dir[1] * rim.w); parts(g, o, p, { ...of, _sil: rim.color }, rim.color, rim.color, 'sil', 1.6); g.restore(); }
+  if (o.skin && o.outline !== false) { const oc = o.outline || skinOutline(o.skin); g.save(); tf(); parts(g, o, p, { ...of, _sil: oc }, oc, oc, 'sil', 2.6); g.restore(); }
   g.save(); tf(); parts(g, o, p, of, o.dim ? mix(ink, far, 0.6) : ink, far, 'main'); g.restore();
 }
 function parts(g, o, p, of, ink, far, pass, grow = 0) {
@@ -227,7 +245,7 @@ function parts(g, o, p, of, ink, far, pass, grow = 0) {
   // hair / hood behind head
   if (of.top === 'hoodie' && of.head !== 'hood') { g.fillStyle = sil ? ink : shade(of.color || '#d64a33', -0.28); g.beginPath(); g.ellipse(p.sh[0] - 9, p.sh[1] - 6, 15 + grow, 11 + grow, -0.3, 0, Math.PI * 2); g.fill(); }
   if (of.head === 'hood') { const c = of.headColor || of.color || '#d64a33'; circle(g, p.head[0] - 6, p.head[1] + 2, HR * 1.22, sil ? ink : shade(c, -0.12)); }
-  if (['ponytail', 'bun'].includes(of.head)) drawHeadwear(g, of, p.head[0], p.head[1], HR, pass);
+  if (BEHIND.includes(of.head)) drawHeadwear(g, of, p.head[0], p.head[1], HR, pass);
   // torso
   seg(g, [p.sh, p.hip], T, ink);
   if (of.top && of.top !== 'none') torsoWear(g, of, p, pass);
@@ -240,9 +258,10 @@ function parts(g, o, p, of, ink, far, pass, grow = 0) {
   if (of.gloves) circle(g, p.hF[0], p.hF[1], 9 + grow, sil ? ink : of.gloves);
   // head
   circle(g, p.head[0], p.head[1], HR, ink);
-  if (!['ponytail', 'bun', 'hood', 'none', undefined].includes(of.head)) drawHeadwear(g, of, p.head[0], p.head[1], HR, pass);
+  hairCap(g, of, p.head[0], p.head[1], HR, pass);
+  if (![...BEHIND, 'hood', 'none', undefined].includes(of.head)) drawHeadwear(g, of, p.head[0], p.head[1], HR, pass);
   if (sil) return;
-  face(g, p.head[0], p.head[1], HR, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, override: o.face });
+  face(g, p.head[0], p.head[1], HR, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, override: o.face, ...(o.skin ? { color: skinFeature(o.skin), sclera: '#fbf6ee' } : {}) });
   if (of.face === 'glasses') { const c = S().feature; g.strokeStyle = c; g.lineWidth = 2.4; for (const dx of [-6.5, 10]) { g.beginPath(); g.arc(p.head[0] + 9 + dx, p.head[1] - 4, 7, 0, Math.PI * 2); g.stroke(); } seg(g, [[p.head[0] + 9.5, p.head[1] - 4], [p.head[0] + 12.5, p.head[1] - 4]], 2, c); }
   if (of.face === 'sunglasses') { g.fillStyle = '#05060a'; rr(g, p.head[0] - 1, p.head[1] - 10, 16, 11, 4); g.fill(); rr(g, p.head[0] + 17, p.head[1] - 10, 15, 11, 4); g.fill(); seg(g, [[p.head[0] - 4, p.head[1] - 7], [p.head[0] + 33, p.head[1] - 7]], 2.5, '#05060a'); g.fillStyle = '#9fe8ff'; g.fillRect(p.head[0] + 2, p.head[1] - 8, 4, 2); g.fillRect(p.head[0] + 20, p.head[1] - 8, 4, 2); }
   if (of.head === 'hood') { g.strokeStyle = shade(of.headColor || of.color || '#d64a33', 0.15); g.lineWidth = 5; g.beginPath(); g.arc(p.head[0] - 6, p.head[1] + 2, HR * 1.18, Math.PI * 0.9, Math.PI * 1.75); g.stroke(); }
@@ -273,7 +292,7 @@ export function headPos(o) { const p = o.pose || POSES.stand, s = (o.s ?? 1) * (
 // ---------- giant close-up head (fills the frame) ----------
 // bigFace(g, cx, cy, r, { outfit, expr, talk, blink, look, rimColor, rimSide:-1|1, tilt })
 export function bigFace(g, cx, cy, r, o = {}) {
-  const st = S(), ink = st.ink, of = o.outfit || {}, rc = o.rimColor || '#ffc68a', side = o.rimSide ?? -1;
+  const st = S(), ink = o.skin || st.ink, of = o.outfit || {}, rc = o.rimColor || '#ffc68a', side = o.rimSide ?? -1;
   g.save(); g.translate(cx, cy); if (o.tilt) g.rotate(o.tilt);
   // shoulders / clothing at the bottom
   const top = of.top || 'none', cc = top === 'labcoat' ? '#ebe7f0' : of.color || ink;
@@ -281,9 +300,12 @@ export function bigFace(g, cx, cy, r, o = {}) {
   if (of.head === 'hood') { const hc = of.headColor || of.color || '#d64a33'; circle(g, side * -r * 0.04, r * 0.06, r * 1.2, shade(hc, -0.15)); g.strokeStyle = alpha(shade(hc, 0.4), 0.7); g.lineWidth = r * 0.05; g.beginPath(); g.arc(-r * 0.05, 0, r * 1.12, Math.PI * 1.1, Math.PI * 1.5); g.stroke(); }
   // rim crescent on the lit side
   g.save(); g.beginPath(); g.arc(0, 0, r + r * 0.06, 0, Math.PI * 2); g.arc(side * r * 0.07, r * 0.02, r, 0, Math.PI * 2, true); g.fillStyle = rc; g.fill('evenodd'); g.restore();
+  if (BEHIND.includes(of.head)) drawHeadwear(g, { ...of, _ink: ink }, 0, 0, r, 'main');
+  if (o.skin) circle(g, 0, 0, r * 1.03, skinOutline(o.skin));
   circle(g, 0, 0, r, ink);
-  if (of.head && !['hood', 'none'].includes(of.head)) drawHeadwear(g, { ...of, _ink: ink }, 0, 0, r, 'main');
-  face(g, 0, 0, r, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, front: true, override: o.face });
+  hairCap(g, of, 0, 0, r, 'main');
+  if (of.head && ![...BEHIND, 'hood', 'none'].includes(of.head)) drawHeadwear(g, { ...of, _ink: ink }, 0, 0, r, 'main');
+  face(g, 0, 0, r, { expr: o.expr, talk: o.talk, blink: o.blink, look: o.look, front: true, override: o.face, ...(o.skin ? { color: skinFeature(o.skin), sclera: '#fbf6ee' } : {}) });
   if (of.face === 'glasses') { g.strokeStyle = st.feature; g.lineWidth = r * 0.06; for (const dx of [-0.34, 0.34]) { g.beginPath(); g.arc(dx * r, -r * 0.16, r * 0.26, 0, Math.PI * 2); g.stroke(); } }
   if (of.face === 'sunglasses') { g.fillStyle = '#05060a'; rr(g, -r * 0.66, -r * 0.34, r * 0.6, r * 0.4, r * 0.12); g.fill(); rr(g, r * 0.06, -r * 0.34, r * 0.6, r * 0.4, r * 0.12); g.fill(); g.fillStyle = 'rgba(160,230,255,.6)'; g.fillRect(-r * 0.55, -r * 0.28, r * 0.12, r * 0.05); }
   g.restore();

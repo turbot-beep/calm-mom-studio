@@ -1,0 +1,16 @@
+{"version": 2, "title": "Bath Time (compact example)", "sequence": 2, "template": "two_choice_transition", "needs": {"parent": "father", "child": "boy"},
+ "duration": 18, "aspect": "9:16", "resolution": "720p", "fps": 24, "captions": false,
+ "notes": "Compact planning example: no narration yet. Write lines.json, run plan_voice + align_plan before a preview.",
+ "music": [{"start": 0, "end": 8, "mood": "tension", "intensity": 0.25}, {"start": 8, "end": 18, "mood": "hopeful", "intensity": 0.3}],
+ "shots": [
+  {"id": "h01", "start": 0, "end": 3, "line": "Every bath started with a chase.", "beat": "hook", "set": "hallway", "emotion": "tension", "camera": "wide",
+   "actors": [{"id": "child", "x": 0.3, "y": 0.86, "to": [0.75, 0.86], "move_at": 0.2, "move_duration": 2, "action": "run"}, {"id": "parent", "x": 0.15, "y": 0.86, "action": "exhausted_sigh"}], "sfx": [{"at": 0.3, "name": "footstep", "gain": -16}]},
+  {"id": "h02", "start": 3, "end": 6, "line": "Water running. Towel ready. Toddler gone.", "beat": "identification", "set": "bathroom", "emotion": "exhaustion", "camera": "medium", "focus": "parent",
+   "actors": [{"id": "parent", "anchor": "left", "action": "hand_to_forehead"}], "props": [{"id": "rubber_duck", "x": 0.6, "y": 0.72, "size": 0.06}, {"id": "towel", "x": 0.85, "y": 0.6, "size": 0.12}], "amb": {"name": "bath_water", "gain": -22}},
+  {"id": "h03", "start": 6, "end": 10, "line": "Duck first, or boat first?", "speaker": "father", "beat": "demonstration", "set": "bathroom", "emotion": "connection", "camera": "two_shot", "warmth": 0.4,
+   "actors": [{"id": "parent", "x": 0.38, "y": 0.86}, {"id": "child", "x": 0.62, "y": 0.86}], "interactions": [{"id": "offer_two_choices", "a": "parent", "b": "child"}]},
+  {"id": "h04", "start": 10, "end": 14, "line": "He chose the duck. And climbed in.", "beat": "transformation", "set": "bathroom", "emotion": "joy", "camera": "two_shot", "warmth": 0.8,
+   "actors": [{"id": "parent", "x": 0.38, "y": 0.86}, {"id": "child", "x": 0.62, "y": 0.86}], "interactions": [{"id": "offer_accept_object", "a": "parent", "b": "child"}], "sfx": [{"at": 1.2, "name": "bath_water", "gain": -16}]},
+  {"id": "h05", "start": 14, "end": 18, "line": "Grab yours through the link in our bio.", "beat": "cta", "set": "product_stage", "emotion": "joy", "camera": "still", "transition": {"type": "dipWhite", "dur": 0.4},
+   "product": {"kind": "cta", "title": "The Calm Mom Cheat Code", "cta": "LINK IN BIO"}}
+ ]}

@@ -1,0 +1,1597 @@
+{
+ "version": 2,
+ "title": "The Last Turn",
+ "sequence": 4,
+ "template": "anticipation_to_reframe",
+ "needs": {
+  "parent": "father",
+  "child": "boy"
+ },
+ "duration": 58.884,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "music": [
+  {
+   "start": 0,
+   "end": 19.2,
+   "mood": "playful",
+   "intensity": 0.25
+  },
+  {
+   "start": 19.2,
+   "end": 28.8,
+   "mood": "wonder",
+   "intensity": 0.2
+  },
+  {
+   "start": 28.8,
+   "end": 41.2,
+   "mood": "hopeful",
+   "intensity": 0.25
+  },
+  {
+   "start": 41.2,
+   "end": 48.3,
+   "mood": "mystery",
+   "intensity": 0.2
+  },
+  {
+   "start": 48.3,
+   "end": 58.9,
+   "mood": "hopeful",
+   "intensity": 0.4
+  }
+ ],
+ "shots": [
+  {
+   "id": "p01",
+   "start": 0.0,
+   "end": 1.98,
+   "line": "The playground was never the problem.",
+   "beat": "hook",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "relaxed"
+    },
+    {
+     "id": "child",
+     "anchor": "slide",
+     "action": "play"
+    }
+   ],
+   "amb": {
+    "name": "playground",
+    "gain": -22
+   }
+  },
+  {
+   "id": "p02",
+   "start": 1.98,
+   "end": 3.84,
+   "line": "Leaving it was.",
+   "beat": "hook",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "point_direction"
+    },
+    {
+     "id": "child",
+     "anchor": "slide",
+     "facing": -1,
+     "action": "refuse"
+    }
+   ],
+   "effects": [
+    {
+     "id": "crack",
+     "at": 0.3,
+     "duration": 1.3,
+     "x": 0.5,
+     "y": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "stinger",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "start": 3.84,
+   "end": 5.34,
+   "line": "The sun was setting.",
+   "beat": "identification",
+   "set": "park",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "exhaustion",
+   "camera": "wide",
+   "amb": {
+    "name": "birds",
+    "gain": -24
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "bench",
+     "action": "phone_check"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "start": 5.34,
+   "end": 7.0,
+   "line": "Dinner wasn't started.",
+   "beat": "identification",
+   "set": "kitchen",
+   "set_options": {
+    "time": "evening",
+    "clutter": 2
+   },
+   "emotion": "exhaustion",
+   "camera": "wide",
+   "effects": [
+    {
+     "id": "clock_tick",
+     "at": 0.2,
+     "duration": 1.2,
+     "x": 0.8,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "tick",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "start": 7.0,
+   "end": 9.82,
+   "line": "And his son had just discovered the big slide.",
+   "beat": "identification",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "reaction",
+   "focus": "child",
+   "actors": [
+    {
+     "id": "child",
+     "anchor": "slide",
+     "action": "celebrate"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.6,
+     "name": "whoosh",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "start": 9.82,
+   "end": 12.1,
+   "line": "No! I'm not going!",
+   "speaker": "son",
+   "beat": "wall",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "tension",
+   "camera": "close_up",
+   "focus": "child",
+   "captions": false,
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.88,
+     "action": "stomp",
+     "expression": "angry",
+     "speaking": true
+    }
+   ],
+   "texts": [
+    {
+     "text": "NO! I'M NOT GOING!",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "impact",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "start": 12.1,
+   "end": 14.0,
+   "line": "He'd tried counting to three.",
+   "beat": "wall",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "set_boundary"
+    },
+    {
+     "id": "child",
+     "anchor": "slide",
+     "facing": -1,
+     "action": "crossArms"
+    }
+   ],
+   "effects": [
+    {
+     "id": "tally",
+     "at": 0.2,
+     "duration": 1.69,
+     "count": 3,
+     "x": 0.14,
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "start": 14.0,
+   "end": 15.68,
+   "line": "He'd tried, last time.",
+   "beat": "wall",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "pointUp"
+    },
+    {
+     "id": "child",
+     "anchor": "slide",
+     "facing": -1,
+     "action": "head_shake"
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "start": 15.68,
+   "end": 18.86,
+   "line": "He'd tried walking away and hoping he would follow.",
+   "beat": "wall",
+   "set": "park",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "exhaustion",
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.86,
+     "to": [
+      0.12,
+      0.86
+     ],
+     "move_at": 0.2,
+     "move_duration": 2.199,
+     "action": "walk"
+    },
+    {
+     "id": "child",
+     "x": 0.76,
+     "y": 0.86,
+     "facing": -1,
+     "action": "sit_floor"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "footstep",
+     "gain": -18
+    },
+    {
+     "at": 0.999,
+     "name": "footstep",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "start": 18.86,
+   "end": 21.78,
+   "line": "But what if his son wasn't defying him?",
+   "beat": "epiphany",
+   "set": "giant_world",
+   "emotion": "realization",
+   "camera": "still",
+   "effects": [
+    {
+     "id": "stillness"
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "start": 21.78,
+   "end": 25.02,
+   "line": "What if he just needed a way to say goodbye?",
+   "beat": "epiphany",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "realization",
+   "camera": "reaction",
+   "focus": "child",
+   "warmth": 0.3,
+   "actors": [
+    {
+     "id": "child",
+     "anchor": "slide",
+     "action": "wave_goodbye",
+     "expression": "sad"
+    }
+   ],
+   "effects": [
+    {
+     "id": "stillness"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "start": 25.02,
+   "end": 28.46,
+   "line": "So instead of a countdown, he offered a choice.",
+   "beat": "demonstration",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.3,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.34,
+     "y": 0.86,
+     "action": "kneel_down"
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86,
+     "facing": -1,
+     "action": "pout",
+     "look_at": "parent"
+    }
+   ],
+   "effects": [
+    {
+     "id": "breath",
+     "at": 0.2,
+     "actor": "parent"
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "start": 28.46,
+   "end": 34.0,
+   "line": "It's hard to leave when you're having fun. Slide or swing? Which one gets the last turn?",
+   "speaker": "father",
+   "beat": "demonstration",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.5,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.36,
+     "y": 0.86,
+     "speaking": true,
+     "speak_from": 0.0,
+     "speak_to": 5.0
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "offer_two_choices",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "start": 34.0,
+   "end": 35.86,
+   "line": "The slide!",
+   "speaker": "son",
+   "beat": "transformation",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "close_up",
+   "focus": "child",
+   "captions": false,
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.88,
+     "action": "cheer",
+     "speaking": true
+    }
+   ],
+   "texts": [
+    {
+     "text": "THE SLIDE!",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "ding",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "start": 35.86,
+   "end": 37.24,
+   "line": "Same park.",
+   "beat": "transformation",
+   "set": "park",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "wide",
+   "captions": false,
+   "texts": [
+    {
+     "text": "SAME PARK.",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "start": 37.24,
+   "end": 38.54,
+   "line": "Same sunset.",
+   "beat": "transformation",
+   "set": "playground",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "wide",
+   "captions": false,
+   "actors": [
+    {
+     "id": "child",
+     "anchor": "slide",
+     "action": "wave_goodbye"
+    }
+   ],
+   "texts": [
+    {
+     "text": "SAME SUNSET.",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "start": 38.54,
+   "end": 41.06,
+   "line": "A goodbye instead of a battle.",
+   "beat": "transformation",
+   "set": "sidewalk",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "joy",
+   "camera": "two_shot",
+   "warmth": 1,
+   "captions": false,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.38,
+     "y": 0.86
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "walk_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "effects": [
+    {
+     "id": "warm_bloom",
+     "at": 0.2,
+     "duration": 1.799
+    }
+   ],
+   "texts": [
+    {
+     "text": "A GOODBYE, NOT A BATTLE.",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "start": 41.06,
+   "end": 42.86,
+   "line": "But what about bath time?",
+   "beat": "product_bridge",
+   "set": "bathroom",
+   "emotion": "tension",
+   "camera": "two_shot",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "rub_forehead"
+    },
+    {
+     "id": "child",
+     "x": 0.7,
+     "y": 0.86,
+     "facing": -1,
+     "action": "refuse"
+    }
+   ],
+   "texts": [
+    {
+     "text": "BATH TIME?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "bath_water",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "start": 42.86,
+   "end": 43.88,
+   "line": "Screen time?",
+   "beat": "product_bridge",
+   "set": "living_room",
+   "set_options": {
+    "time": "evening"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "hand_offer"
+    },
+    {
+     "id": "child",
+     "x": 0.66,
+     "y": 0.88,
+     "facing": -1,
+     "action": "tantrum"
+    }
+   ],
+   "props": [
+    {
+     "id": "tablet",
+     "x": 0.8,
+     "y": 0.86,
+     "size": 0.08
+    }
+   ],
+   "texts": [
+    {
+     "text": "SCREEN TIME?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "start": 43.88,
+   "end": 45.24,
+   "line": "The next meltdown?",
+   "beat": "product_bridge",
+   "set": "parking_lot",
+   "emotion": "tension",
+   "camera": "two_shot",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.3
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "glance_between"
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.88,
+     "action": "tantrum_floor"
+    }
+   ],
+   "texts": [
+    {
+     "text": "THE NEXT MELTDOWN?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "start": 45.24,
+   "end": 48.0,
+   "line": "What do you say when you don't know what to say?",
+   "beat": "product_bridge",
+   "set": "living_room",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "exhaustion",
+   "camera": "close_up",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "hand_to_forehead",
+     "expression": "uncertain"
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "start": 48.0,
+   "end": 50.46,
+   "line": "That's why we created The Calm Mom Cheat Code.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "product": {
+    "kind": "cover",
+    "title": "The Calm Mom Cheat Code"
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "soft_reveal",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "start": 50.46,
+   "end": 52.28,
+   "line": "Seventy-three phrase swaps",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "count_up"
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "counter",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "start": 52.28,
+   "end": 54.9,
+   "line": "for those moments when words fail you.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "cheat_sheet"
+   }
+  },
+  {
+   "id": "p25",
+   "start": 54.9,
+   "end": 58.884,
+   "line": "Grab yours through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "cta",
+    "title": "The Calm Mom Cheat Code",
+    "cta": "LINK IN BIO"
+   },
+   "sfx": [
+    {
+     "at": 0.298,
+     "name": "pop",
+     "gain": -14
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "The",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "word": "playground",
+   "start": 0.1,
+   "end": 0.48
+  },
+  {
+   "word": "was",
+   "start": 0.48,
+   "end": 0.76
+  },
+  {
+   "word": "never",
+   "start": 0.76,
+   "end": 0.98
+  },
+  {
+   "word": "the",
+   "start": 0.98,
+   "end": 1.12
+  },
+  {
+   "word": "problem.",
+   "start": 1.12,
+   "end": 1.56
+  },
+  {
+   "word": "Leaving",
+   "start": 2.04,
+   "end": 2.4
+  },
+  {
+   "word": "it",
+   "start": 2.4,
+   "end": 2.62
+  },
+  {
+   "word": "was.",
+   "start": 2.62,
+   "end": 2.86
+  },
+  {
+   "word": "The",
+   "start": 3.9,
+   "end": 4.14
+  },
+  {
+   "word": "sun",
+   "start": 4.14,
+   "end": 4.38
+  },
+  {
+   "word": "was",
+   "start": 4.38,
+   "end": 4.56
+  },
+  {
+   "word": "setting.",
+   "start": 4.56,
+   "end": 4.86
+  },
+  {
+   "word": "Dinner",
+   "start": 5.4,
+   "end": 5.6
+  },
+  {
+   "word": "wasn't",
+   "start": 5.6,
+   "end": 6.02
+  },
+  {
+   "word": "started.",
+   "start": 6.02,
+   "end": 6.48
+  },
+  {
+   "word": "And",
+   "start": 7.06,
+   "end": 7.32
+  },
+  {
+   "word": "his",
+   "start": 7.32,
+   "end": 7.48
+  },
+  {
+   "word": "son",
+   "start": 7.48,
+   "end": 7.76
+  },
+  {
+   "word": "had",
+   "start": 7.76,
+   "end": 7.9
+  },
+  {
+   "word": "just",
+   "start": 7.9,
+   "end": 8.1
+  },
+  {
+   "word": "discovered",
+   "start": 8.1,
+   "end": 8.56
+  },
+  {
+   "word": "the",
+   "start": 8.56,
+   "end": 8.76
+  },
+  {
+   "word": "big",
+   "start": 8.76,
+   "end": 8.98
+  },
+  {
+   "word": "slide.",
+   "start": 8.98,
+   "end": 9.36
+  },
+  {
+   "word": "No!",
+   "start": 9.88,
+   "end": 10.26
+  },
+  {
+   "word": "I'm",
+   "start": 10.62,
+   "end": 10.8
+  },
+  {
+   "word": "not",
+   "start": 10.8,
+   "end": 10.98
+  },
+  {
+   "word": "going!",
+   "start": 10.98,
+   "end": 11.26
+  },
+  {
+   "word": "He'd",
+   "start": 12.16,
+   "end": 12.68
+  },
+  {
+   "word": "tried",
+   "start": 12.68,
+   "end": 12.98
+  },
+  {
+   "word": "counting",
+   "start": 12.98,
+   "end": 13.36
+  },
+  {
+   "word": "to",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "word": "three.",
+   "start": 13.6,
+   "end": 13.86
+  },
+  {
+   "word": "He'd",
+   "start": 14.06,
+   "end": 14.22
+  },
+  {
+   "word": "tried,",
+   "start": 14.22,
+   "end": 14.52
+  },
+  {
+   "word": "last",
+   "start": 14.52,
+   "end": 14.86
+  },
+  {
+   "word": "time.",
+   "start": 14.86,
+   "end": 15.3
+  },
+  {
+   "word": "He'd",
+   "start": 15.74,
+   "end": 15.9
+  },
+  {
+   "word": "tried",
+   "start": 15.9,
+   "end": 16.04
+  },
+  {
+   "word": "walking",
+   "start": 16.04,
+   "end": 16.36
+  },
+  {
+   "word": "away",
+   "start": 16.36,
+   "end": 16.74
+  },
+  {
+   "word": "and",
+   "start": 16.74,
+   "end": 16.92
+  },
+  {
+   "word": "hoping",
+   "start": 16.92,
+   "end": 17.18
+  },
+  {
+   "word": "he",
+   "start": 17.18,
+   "end": 17.38
+  },
+  {
+   "word": "would",
+   "start": 17.38,
+   "end": 17.5
+  },
+  {
+   "word": "follow.",
+   "start": 17.5,
+   "end": 17.86
+  },
+  {
+   "word": "But",
+   "start": 18.92,
+   "end": 19.36
+  },
+  {
+   "word": "what",
+   "start": 19.36,
+   "end": 19.48
+  },
+  {
+   "word": "if",
+   "start": 19.48,
+   "end": 19.62
+  },
+  {
+   "word": "his",
+   "start": 19.62,
+   "end": 19.76
+  },
+  {
+   "word": "son",
+   "start": 19.76,
+   "end": 20.04
+  },
+  {
+   "word": "wasn't",
+   "start": 20.04,
+   "end": 20.4
+  },
+  {
+   "word": "defying",
+   "start": 20.4,
+   "end": 20.82
+  },
+  {
+   "word": "him?",
+   "start": 20.82,
+   "end": 21.14
+  },
+  {
+   "word": "What",
+   "start": 21.84,
+   "end": 22.08
+  },
+  {
+   "word": "if",
+   "start": 22.08,
+   "end": 22.2
+  },
+  {
+   "word": "he",
+   "start": 22.2,
+   "end": 22.3
+  },
+  {
+   "word": "just",
+   "start": 22.3,
+   "end": 22.5
+  },
+  {
+   "word": "needed",
+   "start": 22.5,
+   "end": 22.74
+  },
+  {
+   "word": "a",
+   "start": 22.74,
+   "end": 22.96
+  },
+  {
+   "word": "way",
+   "start": 22.96,
+   "end": 23.08
+  },
+  {
+   "word": "to",
+   "start": 23.08,
+   "end": 23.24
+  },
+  {
+   "word": "say",
+   "start": 23.24,
+   "end": 23.44
+  },
+  {
+   "word": "goodbye?",
+   "start": 23.44,
+   "end": 23.8
+  },
+  {
+   "word": "So",
+   "start": 25.08,
+   "end": 25.42
+  },
+  {
+   "word": "instead",
+   "start": 25.42,
+   "end": 25.68
+  },
+  {
+   "word": "of",
+   "start": 25.68,
+   "end": 25.86
+  },
+  {
+   "word": "a",
+   "start": 25.86,
+   "end": 25.98
+  },
+  {
+   "word": "countdown,",
+   "start": 25.98,
+   "end": 26.28
+  },
+  {
+   "word": "he",
+   "start": 26.56,
+   "end": 26.64
+  },
+  {
+   "word": "offered",
+   "start": 26.64,
+   "end": 26.9
+  },
+  {
+   "word": "a",
+   "start": 26.9,
+   "end": 27.08
+  },
+  {
+   "word": "choice.",
+   "start": 27.08,
+   "end": 27.38
+  },
+  {
+   "word": "It's",
+   "start": 28.52,
+   "end": 29.0
+  },
+  {
+   "word": "hard",
+   "start": 29.0,
+   "end": 29.14
+  },
+  {
+   "word": "to",
+   "start": 29.14,
+   "end": 29.28
+  },
+  {
+   "word": "leave",
+   "start": 29.28,
+   "end": 29.46
+  },
+  {
+   "word": "when",
+   "start": 29.46,
+   "end": 29.64
+  },
+  {
+   "word": "you're",
+   "start": 29.64,
+   "end": 29.74
+  },
+  {
+   "word": "having",
+   "start": 29.74,
+   "end": 29.94
+  },
+  {
+   "word": "fun.",
+   "start": 29.94,
+   "end": 30.26
+  },
+  {
+   "word": "Slide",
+   "start": 30.86,
+   "end": 31.06
+  },
+  {
+   "word": "or",
+   "start": 31.06,
+   "end": 31.28
+  },
+  {
+   "word": "swing?",
+   "start": 31.28,
+   "end": 31.52
+  },
+  {
+   "word": "Which",
+   "start": 31.86,
+   "end": 31.96
+  },
+  {
+   "word": "one",
+   "start": 31.96,
+   "end": 32.1
+  },
+  {
+   "word": "gets",
+   "start": 32.1,
+   "end": 32.26
+  },
+  {
+   "word": "the",
+   "start": 32.26,
+   "end": 32.42
+  },
+  {
+   "word": "last",
+   "start": 32.42,
+   "end": 32.7
+  },
+  {
+   "word": "turn?",
+   "start": 32.7,
+   "end": 32.98
+  },
+  {
+   "word": "The",
+   "start": 34.06,
+   "end": 34.4
+  },
+  {
+   "word": "slide!",
+   "start": 34.4,
+   "end": 34.76
+  },
+  {
+   "word": "Same",
+   "start": 35.92,
+   "end": 36.4
+  },
+  {
+   "word": "park.",
+   "start": 36.4,
+   "end": 36.84
+  },
+  {
+   "word": "Same",
+   "start": 37.3,
+   "end": 37.5
+  },
+  {
+   "word": "sunset.",
+   "start": 37.5,
+   "end": 37.98
+  },
+  {
+   "word": "A",
+   "start": 38.6,
+   "end": 38.72
+  },
+  {
+   "word": "goodbye",
+   "start": 38.72,
+   "end": 38.96
+  },
+  {
+   "word": "instead",
+   "start": 38.96,
+   "end": 39.36
+  },
+  {
+   "word": "of",
+   "start": 39.36,
+   "end": 39.56
+  },
+  {
+   "word": "a",
+   "start": 39.56,
+   "end": 39.64
+  },
+  {
+   "word": "battle.",
+   "start": 39.64,
+   "end": 39.92
+  },
+  {
+   "word": "But",
+   "start": 41.12,
+   "end": 41.38
+  },
+  {
+   "word": "what",
+   "start": 41.38,
+   "end": 41.48
+  },
+  {
+   "word": "about",
+   "start": 41.48,
+   "end": 41.72
+  },
+  {
+   "word": "bath",
+   "start": 41.72,
+   "end": 42.08
+  },
+  {
+   "word": "time?",
+   "start": 42.08,
+   "end": 42.42
+  },
+  {
+   "word": "Screen",
+   "start": 42.92,
+   "end": 43.12
+  },
+  {
+   "word": "time?",
+   "start": 43.12,
+   "end": 43.5
+  },
+  {
+   "word": "The",
+   "start": 43.94,
+   "end": 44.04
+  },
+  {
+   "word": "next",
+   "start": 44.04,
+   "end": 44.26
+  },
+  {
+   "word": "meltdown?",
+   "start": 44.26,
+   "end": 44.78
+  },
+  {
+   "word": "What",
+   "start": 45.3,
+   "end": 45.5
+  },
+  {
+   "word": "do",
+   "start": 45.5,
+   "end": 45.58
+  },
+  {
+   "word": "you",
+   "start": 45.58,
+   "end": 45.66
+  },
+  {
+   "word": "say",
+   "start": 45.66,
+   "end": 45.86
+  },
+  {
+   "word": "when",
+   "start": 45.86,
+   "end": 46.02
+  },
+  {
+   "word": "you",
+   "start": 46.02,
+   "end": 46.14
+  },
+  {
+   "word": "don't",
+   "start": 46.14,
+   "end": 46.32
+  },
+  {
+   "word": "know",
+   "start": 46.32,
+   "end": 46.46
+  },
+  {
+   "word": "what",
+   "start": 46.46,
+   "end": 46.6
+  },
+  {
+   "word": "to",
+   "start": 46.6,
+   "end": 46.74
+  },
+  {
+   "word": "say?",
+   "start": 46.74,
+   "end": 46.98
+  },
+  {
+   "word": "That's",
+   "start": 48.06,
+   "end": 48.54
+  },
+  {
+   "word": "why",
+   "start": 48.54,
+   "end": 48.68
+  },
+  {
+   "word": "we",
+   "start": 48.68,
+   "end": 48.82
+  },
+  {
+   "word": "created",
+   "start": 48.82,
+   "end": 49.2
+  },
+  {
+   "word": "The",
+   "start": 49.2,
+   "end": 49.4
+  },
+  {
+   "word": "Calm",
+   "start": 49.4,
+   "end": 49.62
+  },
+  {
+   "word": "Mom",
+   "start": 49.62,
+   "end": 49.92
+  },
+  {
+   "word": "Cheat",
+   "start": 49.92,
+   "end": 50.16
+  },
+  {
+   "word": "Code.",
+   "start": 50.16,
+   "end": 50.52
+  },
+  {
+   "word": "Seventy-three",
+   "start": 50.52,
+   "end": 51.38
+  },
+  {
+   "word": "phrase",
+   "start": 51.38,
+   "end": 51.88
+  },
+  {
+   "word": "swaps",
+   "start": 51.88,
+   "end": 52.34
+  },
+  {
+   "word": "for",
+   "start": 52.34,
+   "end": 52.54
+  },
+  {
+   "word": "those",
+   "start": 52.54,
+   "end": 52.7
+  },
+  {
+   "word": "moments",
+   "start": 52.7,
+   "end": 53.08
+  },
+  {
+   "word": "when",
+   "start": 53.08,
+   "end": 53.3
+  },
+  {
+   "word": "words",
+   "start": 53.3,
+   "end": 53.58
+  },
+  {
+   "word": "fail",
+   "start": 53.58,
+   "end": 53.84
+  },
+  {
+   "word": "you.",
+   "start": 53.84,
+   "end": 54.18
+  },
+  {
+   "word": "Grab",
+   "start": 54.96,
+   "end": 55.56
+  },
+  {
+   "word": "yours",
+   "start": 55.56,
+   "end": 55.92
+  },
+  {
+   "word": "through",
+   "start": 55.92,
+   "end": 56.22
+  },
+  {
+   "word": "the",
+   "start": 56.22,
+   "end": 56.36
+  },
+  {
+   "word": "link",
+   "start": 56.36,
+   "end": 56.6
+  },
+  {
+   "word": "in",
+   "start": 56.6,
+   "end": 56.76
+  },
+  {
+   "word": "our",
+   "start": 56.76,
+   "end": 56.86
+  },
+  {
+   "word": "bio.",
+   "start": 56.86,
+   "end": 57.16
+  }
+ ],
+ "notes": "aligned to voiceover/park-goodbye/voiceover.wav (58.884s, 10 anchors)"
+}

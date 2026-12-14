@@ -4,17 +4,19 @@
 Prints MISMATCH/MISSING for any file that differs from the tested version; copy those files again from the plugin kit folder.
 (Line endings and leading/trailing blank lines are ignored. Files you customise later, e.g. engine/styles.js, will of course differ.)
 """
+# Studio fork (Master Build): audio/sfx.py, engine/player.js, engine/rig2d.js and render.mjs are pinned to the
+# studio's extended versions (skin tones, hair, transitions, new SFX, fail-closed renderer). Do NOT re-copy them from the plugin kit.
 import hashlib, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED = {
     "audio/dsp.py": "589d305d94d8acc3",
     "audio/mix.py": "a48273c523b68c3b",
     "audio/music.py": "2fb3ce1df2fe5c7d",
-    "audio/sfx.py": "2fa56141e2423718",
+    "audio/sfx.py": "c34ab99160a9d821",
     "engine/core.js": "cb84a01d65e347a9",
     "engine/fx2d.js": "d09f93f6d44366fa",
-    "engine/player.js": "2efc90d6868b1472",
-    "engine/rig2d.js": "ec2a665e0aa8ffed",
+    "engine/player.js": "a204a5b6f1916e94",
+    "engine/rig2d.js": "7c34643fd83511e6",
     "engine/styles.js": "66b00b1b5f87326f",
     "engine/three-kit.js": "02e249e302b95420",
     "engine/ui2d.js": "babd2978a5d2a6db",
@@ -29,7 +31,7 @@ EXPECTED = {
     "examples/reaction-time/story/shots.json": "9b1921e8e42c2498",
     "package.json": "1bd334931c9fa9de",
     "player.html": "5ffdd7da4a48cd4b",
-    "render.mjs": "ba9779c796616616",
+    "render.mjs": "fecc633c84473ce2",
     "tools/beats.py": "eb42a8aef4d87584",
     "tools/common.py": "e237321f2f12416e",
     "tools/doctor.py": "ce17e8e1bfcb9b86",
