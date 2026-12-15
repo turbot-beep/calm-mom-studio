@@ -29,6 +29,8 @@ export function loadProduct(root = ROOT) {
   const f = path.join(root, 'assets/product/product.json');
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { verified: false, facts: {}, images: {} };
 }
+// product art may live beside the plan or in the repo's shared assets/ (e.g. real product pages)
+const imageBase = (rel, base) => (typeof rel === 'string' && !fs.existsSync(path.resolve(base, rel)) && fs.existsSync(path.resolve(ROOT, rel)) ? ROOT : base);
 // image path safety: relative, no traversal, resolves (through symlinks) inside base, decodes as PNG/JPEG/WEBP
 export function checkImage(rel, base, w) {
   if (typeof rel !== 'string' || !/^assets\/[a-zA-Z0-9_.\/-]+\.(png|jpe?g|webp)$/i.test(rel) || rel.split('/').includes('..')) fail(w, 'image must be assets/…(png|jpg|webp) without traversal');
@@ -94,10 +96,10 @@ export function validatePlan(plan, { final = false, base = null, product = null 
     if (s.camera === 'over_shoulder' && seen.size < 2) fail(w, 'over_shoulder needs two actors');
     const inInter = new Set();
     for (const [j, it] of array(s.interactions || [], w + '.interactions', 3).entries()) {
-      const iw = `${w}.interactions[${j}]`; need(it, iw); allowed(it, ['id', 'a', 'b', 'at', 'duration', 'place', 'side'], iw); choose(it.id, Object.keys(INTERACTIONS), iw + '.id');
+      const iw = `${w}.interactions[${j}]`; need(it, iw); allowed(it, ['id', 'a', 'b', 'at', 'duration', 'place', 'side', 'phase'], iw); choose(it.id, Object.keys(INTERACTIONS), iw + '.id');
       for (const r of ['a', 'b']) { if (!seen.has(it[r])) fail(iw, `${r} must be a visible actor`); if (inInter.has(it[r])) fail(iw, `${it[r]} is already in an interaction`); inInter.add(it[r]); }
-      if (it.a === it.b) fail(iw, 'a and b must differ'); opt(it, 'at', v => T(v, iw + '.at')); opt(it, 'duration', v => num(v, iw + '.duration', .2, d)); opt(it, 'side', v => choose(v, [-1, 1], iw + '.side'));
-      if ((it.at ?? 0) + (it.duration ?? 0) > d + 1e-6) fail(iw, 'interaction runs past the shot end');
+      if (it.a === it.b) fail(iw, 'a and b must differ'); opt(it, 'at', v => T(v, iw + '.at')); opt(it, 'phase', v => num(v, iw + '.phase', 0, .95)); const vis = 1 - (it.phase || 0); opt(it, 'duration', v => num(v, iw + '.duration', .2, d / vis + 1e-6)); opt(it, 'side', v => choose(v, [-1, 1], iw + '.side'));
+      if ((it.at ?? 0) + (it.duration ?? 0) * (1 - (it.phase || 0)) > d + 1e-6) fail(iw, 'interaction runs past the shot end');
     }
     for (const [j, p] of array(s.props || [], w + '.props', 40).entries()) {
       const pw = `${w}.props[${j}]`; need(p, pw); allowed(p, ['id', 'x', 'y', 'size', 'color', 'rotation', 'time', 'state', 'layer', 'flip', 'to', 'at', 'duration', 'from', 'until', 'attach', 'grow', 'image'], pw);
@@ -128,13 +130,15 @@ export function validatePlan(plan, { final = false, base = null, product = null 
     for (const [j, c] of array(s.sfx || [], w + '.sfx', 8).entries()) { const cw = `${w}.sfx[${j}]`; need(c, cw); allowed(c, ['at', 'name', 'gain', 'dur', 'seed', 'pitch'], cw); choose(c.name, SFX, cw + '.name'); T(c.at, cw + '.at'); opt(c, 'gain', v => num(v, cw + '.gain', -40, 0)); opt(c, 'dur', v => num(v, cw + '.dur', .05, 10)); }
     opt(s, 'amb', v => { need(v, w + '.amb'); allowed(v, ['name', 'gain'], w + '.amb'); choose(v.name, AMBIENCE, w + '.amb.name'); opt(v, 'gain', x => num(x, w + '.amb.gain', -40, -6)); });
     if (s.product) {
-      hasProduct = true; need(s.product, w + '.product'); allowed(s.product, ['kind', 'title', 'detail', 'cta', 'image', 'heading'], w + '.product'); choose(s.product.kind, PRESENTATIONS, w + '.product.kind');
+      hasProduct = true; need(s.product, w + '.product'); allowed(s.product, ['kind', 'title', 'detail', 'cta', 'image', 'heading', 'focus', 'mark'], w + '.product');
+      for (const k of ['focus', 'mark']) opt(s.product, k, v => { if (!Array.isArray(v) || v.length !== 4 || v.some(n => typeof n !== 'number' || n < 0 || n > 1) || v[0] + v[2] > 1.001 || v[1] + v[3] > 1.001 || v[2] <= 0 || v[3] <= 0) fail(`${w}.product.${k}`, 'must be [x, y, w, h] inside 0..1 of the page image'); });
+      if (['brand', 'end_card'].includes(s.product.kind)) { const prod = product || loadProduct(); if (!prod.images?.logo || !prod.images?.cover) fail(w + '.product', `"${s.product.kind}" needs the real logo and cover in assets/product/product.json images.logo/cover`); } choose(s.product.kind, PRESENTATIONS, w + '.product.kind');
       for (const k of ['title', 'detail', 'cta', 'heading']) opt(s.product, k, v => string(v, `${w}.product.${k}`, 110));
-      if (s.product.image && base) checkImage(s.product.image, base, w + '.product.image');
+      if (s.product.image && base) checkImage(s.product.image, imageBase(s.product.image, base), w + '.product.image');
       if (final && s.product.kind !== 'count_up') {
         const prod = product || loadProduct();
         if (!prod.verified) fail(w, 'final requires verified product facts (assets/product/product.json "verified": true)');
-        if (!s.product.image && !prod.images?.[s.product.kind]) fail(w, `final requires real product art for "${s.product.kind}", not the code mockup`);
+        if (!['brand', 'end_card'].includes(s.product.kind) && !s.product.image && !prod.images?.[s.product.kind]) fail(w, `final requires real product art for "${s.product.kind}", not the code mockup`);
       }
     }
     if (s.beat === 'cta' && s.product) hasCta = true;
@@ -163,7 +167,7 @@ export function compile(plan, project, { final = false, assetsDir = null, produc
   // copy referenced artwork (plan images + manifest images) into the project; never follow paths outside base
   const images = {};
   const copyIn = (rel, from) => { const src = checkImage(rel, from, rel); const dest = path.join(project, rel); fs.mkdirSync(path.dirname(dest), { recursive: true }); if (path.resolve(dest) !== src) fs.copyFileSync(src, dest); };
-  for (const s of plan.shots) { if (s.product?.image) copyIn(s.product.image, base); for (const p of s.props || []) if (p.image) copyIn(p.image, base); }
+  for (const s of plan.shots) { if (s.product?.image) copyIn(s.product.image, imageBase(s.product.image, base)); for (const p of s.props || []) if (p.image) copyIn(p.image, base); }
   for (const [kind, rel] of Object.entries(prod.images || {})) if (rel) { copyIn(rel, ROOT); images[kind] = rel; }
   const cfg = { title: plan.title, aspect: plan.aspect || '9:16', resolution: plan.resolution || '720p', fps: plan.fps || 24, style: 'storybook', duration: plan.duration,
     voiceover: plan.voiceover || null, captions: !!plan.captions, bars: 'none', fadeIn: 0, fadeOut: .3, music: { enabled: true, gainDb: -19 }, sfx: { enabled: true, gainDb: -8 }, loudness: -14,

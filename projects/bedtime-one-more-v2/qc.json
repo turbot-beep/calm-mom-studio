@@ -1,0 +1,32 @@
+{
+ "video": "projects/bedtime-one-more-v2/out/One More V2 - preview 480p.mp4",
+ "kind": "preview",
+ "probe": {
+  "duration": 64.914,
+  "width": 480,
+  "height": 854,
+  "fps": 24.0,
+  "video_codec": "h264",
+  "audio": true,
+  "audio_codec": "aac"
+ },
+ "loudness": {
+  "integrated_lufs": -15.3,
+  "true_peak_dbfs": -1.5
+ },
+ "black_segments": [],
+ "layout_warnings": [],
+ "render_seconds": null,
+ "checks": {
+  "aspect_9x16": true,
+  "resolution": true,
+  "fps": true,
+  "duration": true,
+  "audio_stream": true,
+  "loudness_-14": true,
+  "no_clipping": true,
+  "no_long_black": true
+ },
+ "pass": true,
+ "time": "2026-12-15 00:48:06"
+}

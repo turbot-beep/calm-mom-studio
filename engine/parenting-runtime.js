@@ -67,11 +67,13 @@ function basePosition(a, setId) {
   const anc = a.anchor && SETS[setId].anchors?.[a.anchor];
   return [a.x ?? anc?.[0] ?? .5, a.y ?? anc?.[1] ?? .84];
 }
+// interaction clock: `phase` (0-0.95) opens the shot part-way through the interaction (e.g. already hugging)
+function itTime(it, dur) { const at0 = it.at ?? 0, len = it.duration ?? dur - at0; return { at: at0 - (it.phase || 0) * len, len }; }
 export function buildActors(p, shot, t, dur) {
   const cast = E.cfg.parentingCast, out = {};
   const interRoles = {}; // actor id -> segments, placement
   for (const it of p.interactions || []) {
-    const def = INTERACTIONS[it.id], at = it.at ?? 0, len = it.duration ?? dur - at;
+    const def = INTERACTIONS[it.id], { at, len } = itTime(it, dur);
     const segA = [{ action: def.a, at, duration: def.then_a ? len * .6 : len }], segB = [{ action: def.approach ? 'walk' : def.b, at: at + (def.delayB || 0) * len, duration: def.then_b || def.approach ? len * .5 : len * (1 - (def.delayB || 0)) }];
     if (def.then_a) segA.push({ action: def.then_a, at: at + len * .6, duration: len * .4 });
     if (def.approach) segB.push({ action: def.b === 'walk' ? (def.then_b || 'relaxed') : def.b, at: at + len * .5, duration: len * .5 });
@@ -101,7 +103,7 @@ export function buildActors(p, shot, t, dur) {
       const side = it.side ?? (B.plan.x != null && A.plan.x != null ? Math.sign(B.plan.x - A.plan.x) || 1 : 1);
       A.facing = side; if (def.together) B.facing = side; else if (ACTIONS[B.action]?.motion !== 'turn_away') B.facing = -side;   // together: side by side, same direction
       let gap = (def.gap ?? 80) * A.s / E.W;
-      if (def.approach) { const u = clamp((t - (it.at ?? 0)) / ((it.duration ?? dur - (it.at ?? 0)) * .5)); gap += def.approach * A.s / E.W * (1 - ease.inOut(u)); }
+      if (def.approach) { const { at: ia, len: il } = itTime(it, dur), u = clamp((t - ia) / (il * .5)); gap += def.approach * A.s / E.W * (1 - ease.inOut(u)); }
       B.x = A.x + side * gap * E.W;
     }
     if (def.together) { A.look = [.2, .1]; B.look = [.2, -.2]; continue; }
@@ -137,7 +139,7 @@ function reachTo(A, hand, target, w) {
 }
 function solveContacts(p, actors, t, dur) {
   for (const it of p.interactions || []) {
-    const def = INTERACTIONS[it.id], at = it.at ?? 0, len = it.duration ?? dur - at, u = clamp((t - at) / len);
+    const def = INTERACTIONS[it.id], { at, len } = itTime(it, dur), u = clamp((t - at) / len);
     for (const c of def.contacts) {
       const src = actors[c.who === 'a' ? it.a : it.b], dst = actors[c.who === 'a' ? it.b : it.a]; if (!src || !dst) continue;
       const [u0, u1] = c.u, ramp = .08, w = clamp(Math.min((u - u0) / ramp + 1, (u1 - u) / ramp + 1)) * (u >= u0 - ramp && u <= u1 + ramp ? 1 : 0);
@@ -244,6 +246,40 @@ function overlayText(g, x, t, actors, cam) {
 const PC = { gold: '#ffd98a', cream: '#fbf3e6', ink: '#2a1a1e' };
 function productImage(pr, images, kind) { const m = E.cfg.product || {}; const path = pr.image || m.images?.[kind]; return path && images[path]; }
 function drawImageFit(g, im, cx, cy, w, h, a = 1) { const s = Math.min(w / im.width, h / im.height); g.save(); g.globalAlpha *= a; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 30; g.drawImage(im, cx - im.width * s / 2, cy - im.height * s / 2, im.width * s, im.height * s); g.restore(); }
+// real page close-up: the full page, then a camera push onto pr.focus [x,y,w,h] (0-1 of the page) and a highlighter
+// sweep over pr.mark. It only ever shows an unedited image of the real product page; nothing is re-typeset.
+function pageFocus(g, im, pr, t, dur) {
+  const W = E.W, H = E.H, iw = im.width, ih = im.height, hold = Math.min(1.4, dur * .25), q = ease.inOut(clamp((t - hold) / .9));
+  const s0 = Math.min(W * .86 / iw, H * .56 / ih), d0 = { w: iw * s0, h: ih * s0 }; d0.x = W / 2 - d0.w / 2; d0.y = H * .48 - d0.h / 2;
+  const [fx, fy, fw, fh] = pr.focus, d1 = { w: W * .94 }; d1.h = d1.w * (fh * ih) / (fw * iw); d1.x = W / 2 - d1.w / 2; d1.y = H * .48 - d1.h / 2;
+  const L = (a, b) => a + (b - a) * q, d = { x: L(d0.x, d1.x), y: L(d0.y, d1.y), w: L(d0.w, d1.w), h: L(d0.h, d1.h) };
+  const cx = L(iw / 2, (fx + fw / 2) * iw), cy = L(ih / 2, (fy + fh / 2) * ih), sw = L(iw, fw * iw), sh = sw * d.h / d.w, sx = cx - sw / 2, sy = cy - sh / 2;
+  g.save(); g.shadowColor = 'rgba(60,30,20,.3)'; g.shadowBlur = 28; rr(g, d.x - 6, d.y - 6, d.w + 12, d.h + 12, 14); g.fillStyle = '#fff'; g.fill(); g.restore();
+  g.save(); rr(g, d.x, d.y, d.w, d.h, 10); g.clip(); g.drawImage(im, sx, sy, sw, sh, d.x, d.y, d.w, d.h);
+  if (pr.mark) { const [mx, my, mw, mh] = pr.mark, k = ease.out(clamp((t - hold - 1) / .7)); if (k > 0) {
+    const px = d.x + (mx * iw - sx) / sw * d.w, py = d.y + (my * ih - sy) / sh * d.h, pw = mw * iw / sw * d.w * k, ph = mh * ih / sh * d.h;
+    g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,212,80,.55)'; rr(g, px, py, pw, ph, ph * .25); g.fill(); } }
+  g.restore();
+}
+// brand reveal (owner logo, then the real cover) and the closing end card (logo, product name, cover, CTA)
+function logoCard(g, im, cx, cy, w, a = 1) { const h = w * im.height / im.width; g.save(); g.globalAlpha *= a; g.shadowColor = 'rgba(60,30,20,.22)'; g.shadowBlur = 26; rr(g, cx - w / 2, cy - h / 2, w, h, w * .06); g.fillStyle = '#fff'; g.fill(); g.restore(); g.save(); g.globalAlpha *= a; g.drawImage(im, cx - w / 2, cy - h / 2, w, h); g.restore(); return h; }
+function coverCard(g, im, cx, cy, h, rot = 0, a = 1) { const w = h * im.width / im.height; g.save(); g.globalAlpha *= a; g.translate(cx, cy); g.rotate(rot); g.shadowColor = 'rgba(40,20,10,.35)'; g.shadowBlur = 30; g.fillStyle = '#fff'; g.fillRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8); g.shadowBlur = 0; g.drawImage(im, -w / 2, -h / 2, w, h); g.restore(); }
+function brandCard(g, kind, images, t) {
+  const W = E.W, H = E.H, U = unit(), m = E.cfg.product?.images || {}, logo = images[m.logo], cover = images[m.cover];
+  const a1 = clamp(t / .4), k1 = ease.outBack(clamp(t / .5)), a2 = clamp((t - .9) / .5), k2 = ease.out(clamp((t - .9) / .7));
+  glow(g, W / 2, H * .45, U * .95, '#ffd9b0', .35);
+  if (kind === 'brand') {
+    if (logo) logoCard(g, logo, W / 2, H * (.27 - .02 * (1 - k1)), W * .8 * (.9 + .1 * k1), a1);
+    if (cover && a2 > 0) coverCard(g, cover, W / 2, H * (.575 + .04 * (1 - k2)), H * .27, -.03, a2);
+  } else {
+    if (logo) logoCard(g, logo, W / 2, H * .16, W * .66 * (.9 + .1 * k1), a1);
+    const a3 = clamp((t - .35) / .4); g.save(); g.globalAlpha *= a3;
+    text(g, 'THE CALM MOM', W / 2, H * .335, { size: U * .085, color: '#3a2626', font: FONTS.title, weight: 700 });
+    text(g, 'CHEAT CODE', W / 2, H * .335 + U * .1, { size: U * .085, color: '#3a2626', font: FONTS.title, weight: 700 }); g.restore();
+    if (cover && a2 > 0) coverCard(g, cover, W / 2, H * (.585 + .03 * (1 - k2)), H * .23, .04, a2);
+    overlayText(g, { text: "SEE WHAT'S INSIDE\nLINK IN BIO", style: 'title', y: .8, at: 1.2, size: .07 }, t, {}, null);
+  }
+}
 function drawProduct(g, pr, images, t, dur) {
   const W = E.W, H = E.H, U = unit(), k = ease.outBack(clamp(t / .5)), kind = pr.kind, facts = E.cfg.product || {};
   g.fillStyle = 'rgba(0,0,0,0)';
@@ -257,7 +293,9 @@ function drawProduct(g, pr, images, t, dur) {
       else if (im) drawImageFit(g, im, cx, cy, w * 1.2, h * 1.2);
       else { rr(g, cx - w / 2 - 14, cy - h / 2 - 14, w + 28, h + 28, 34); g.fillStyle = '#16121a'; g.fill(); drawCover(g, cx - w / 2, cy - h / 2, w, h); if (kind === 'repair_guide') { rr(g, cx - w / 2, cy + h * .3, w, h * .14, 6); g.fillStyle = '#7fae8e'; g.fill(); text(g, 'REPAIR GUIDE', cx, cy + h * .37, { size: w * .08, color: '#fff', font: FONTS.ui, weight: 900 }); } }
     });
-  } else if (kind === 'sample_page') { pop(() => { if (im) drawImageFit(g, im, W / 2, H * .44, W * .86, H * .56); else samplePage(g, W * .08, H * .16, W * .84, { heading: pr.heading, tall: true }); }); }
+  } else if (kind === 'sample_page' && im && pr.focus) { pop(() => pageFocus(g, im, pr, t, dur)); }
+  else if (kind === 'sample_page') { pop(() => { if (im) drawImageFit(g, im, W / 2, H * .44, W * .86, H * .56); else samplePage(g, W * .08, H * .16, W * .84, { heading: pr.heading, tall: true }); }); }
+  else if (kind === 'brand' || kind === 'end_card') { brandCard(g, kind, images, t); }
   else if (kind === 'cheat_sheet') { pop(() => { if (im) drawImageFit(g, im, W / 2, H * .44, W * .84, H * .56); else cheatSheet(g, W * .1, H * .17, W * .8); }); }
   else if (kind === 'fridge_cards') {
     g.fillStyle = '#d8dde2'; g.fillRect(-W, -H, W * 3, H * 3); glow(g, W * .3, H * .2, W, '#fff4e0', .25);
@@ -272,14 +310,14 @@ function drawProduct(g, pr, images, t, dur) {
   if (pr.title) overlayText(g, { text: pr.title, style: 'title', y: .1, at: 0 }, t, {}, null);
   if (pr.detail) overlayText(g, { text: pr.detail, style: 'caption_card', y: .69, at: .3 }, t, {}, null);
   if (pr.cta) overlayText(g, { text: pr.cta, style: 'pill', y: .66, at: .2, color: PC.gold }, t, {}, null);
-  if (!im && E.cfg.markPlaceholders !== false) text(g, 'ILLUSTRATIVE MOCKUP — NOT FINAL PRODUCT ART', W / 2, H * .965, { size: U * .026, color: 'rgba(74,53,48,.72)', font: FONTS.ui, weight: 800 });
+  if (!im && kind !== 'brand' && kind !== 'end_card' && E.cfg.markPlaceholders !== false) text(g, 'ILLUSTRATIVE MOCKUP — NOT FINAL PRODUCT ART', W / 2, H * .965, { size: U * .026, color: 'rgba(74,53,48,.72)', font: FONTS.ui, weight: 800 });
 }
 
 // interaction props: auto-add the preset's prop in a's hand; hand it to b at the transfer moment
 function interactionProps(p, dur) {
   const props = (p.props || []).map(q => ({ ...q }));
   for (const it of p.interactions || []) {
-    const def = INTERACTIONS[it.id], at = it.at ?? 0, len = it.duration ?? dur - at;
+    const def = INTERACTIONS[it.id], { at, len } = itTime(it, dur);
     if (def.prop && !props.some(q => q.attach?.actor === it.a || q.attach?.actor === it.b)) props.push({ id: def.prop, size: .07, attach: { actor: it.a, hand: 'F' } });
     if (def.transfer) for (const q of props) if (q.attach?.actor === it.a && !q.attach.handoff) q.attach = { ...q.attach, handoff: { to: it.b, at: at + def.transfer.at * len } };
   }

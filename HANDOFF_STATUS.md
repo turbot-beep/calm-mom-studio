@@ -25,6 +25,10 @@ not stable, not deployed.
 | `examples/park-goodbye` (58.9 s, 25 shots) | father + son, tone 3 | `projects/park-goodbye/out/The Last Turn - preview 480p.mp4` |
 | `examples/bath-time`, `mealtime`, `getting-dressed` (compact, 18 s, no VO yet) | father+son t4, grandfather+son t5, mother+daughter t0 | smoke-rendered sheets only |
 | `examples/legacy-v1-fixture` (bundle v1 plan format) | mother + daughter, tone 0 | smoke-rendered |
+| `examples/broken-cracker-v2-ending` (69.0 s) — V2 conversion ending | same cast as original | `projects/broken-cracker-v2-ending/out/` |
+| `examples/bedtime-one-more-v2` (64.9 s) — V2 conversion ending | same cast as original | `projects/bedtime-one-more-v2/out/` |
+| `examples/park-goodbye-v2` (65.1 s) — V2 conversion ending | same cast as original | `projects/park-goodbye-v2/out/` |
+V2 endings (ChatGPT scripts, Drive folder "V2 scripts"): story audio is bit-identical to the original VO through the final bridge question; only the product tail is new (locked narrator voice, `voiceover/v2-tail/`). Built by `tools/build_v2_ending.py`. Originals and their previews are untouched.
 Legacy hand-coded projects `projects/broken-cracker` and `projects/broken-cracker-cv` still render (contact sheets re-rendered after all engine changes).
 
 ## Tests (see final report for this run's results)
@@ -33,7 +37,7 @@ Legacy hand-coded projects `projects/broken-cracker` and `projects/broken-cracke
 - `python3 tools/verify_kit.py` — 29/29 (four studio-forked kit files are re-pinned; do not re-copy them from the plugin kit).
 
 ## Blockers / limitations (honest)
-1. **Real product artwork not supplied** and `assets/product/product.json` is `verified: false` → `--mode final` correctly refuses. Previews show labelled mockups. Needed: cover, sample page, cheat sheet, fridge cards, repair guide images + a human confirming the facts (73 swaps, 18 cards…).
+1. **Product + logo now supplied (2026-12-15)**: real PDF and Parents Are Pals logo are in `assets/`; `product.json` is `verified: true` for the PDF's contents and lists real cover/logo/page renders. Price, checkout, refund and access terms remain unverified and are never shown. Kinds without real art (stack, cheat_sheet, fridge_cards, repair_guide, cta) still render as labelled mockups and still block `--mode final`.
 2. **Mixed-tone families removed by owner directive.** The bundle brief asked for mixed-tone families; the owner forbade a white mother with a Black child. Every family is one tone; the validator enforces it.
 3. 720p finals not rendered (blocked by 1; the 480p previews await owner approval per the workflow).
 4. The aitrends-2d-studio plugin is a synced claude.ai plugin outside this repo; its per-shot-JS instructions are overridden by `CLAUDE.md` here rather than edited.

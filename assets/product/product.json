@@ -1,9 +1,16 @@
 {
   "name": "The Calm Mom Cheat Code",
-  "verified": false,
-  "verify_note": "Facts copied from the carousel project. Set verified:true only after checking them against the real product files, and add real artwork paths under images.",
-  "facts": { "phrase_swaps": 73, "cheat_sheet": "one-page cheat sheet", "repair_guide": true, "fridge_cards": 18 },
+  "brand": "Parents Are Pals",
+  "verified": true,
+  "verify_note": "Verified 2026-12-15 against the owner-supplied product PDF assets/product/calm-mom-cheat-code-script-pack.pdf (32 pages, 'Say This Instead: the full script pack', by @parentsarepals) and the owner-supplied logo assets/brand/parents-are-pals-logo.png. Page images are unedited renders of that PDF. NOT verified: price, checkout, refund terms, access/delivery details - never show those.",
+  "facts": { "phrase_swaps": 73, "hard_moments": 11, "cheat_sheet": "one-page cheat sheet (top 10)", "repair_guide": true, "fridge_cards": 18, "pages": 32 },
+  "pages": {
+    "p01-cover": "assets/product/pages/p01-cover.jpg",
+    "p05-big-feelings-meltdowns": "assets/product/pages/p05-big-feelings-meltdowns.png",
+    "p14-leaving-switching-gears": "assets/product/pages/p14-leaving-switching-gears.png",
+    "p23-bedtime": "assets/product/pages/p23-bedtime.png"
+  },
   "cta": "Link in bio",
   "comment_keyword": "SCRIPTS",
-  "images": { "cover": null, "stack": null, "sample_page": null, "cheat_sheet": null, "fridge_cards": null, "repair_guide": null, "cta": null }
+  "images": { "logo": "assets/brand/parents-are-pals-logo.png", "cover": "assets/product/pages/p01-cover.jpg", "stack": null, "sample_page": null, "cheat_sheet": null, "fridge_cards": null, "repair_guide": null, "cta": null }
 }

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0,
+  "voice": "narrator",
+  "text": "The playground was never the problem. Leaving it was.",
+  "actual": 0
+ },
+ {
+  "id": "02_identify",
+  "start": 4,
+  "voice": "narrator",
+  "text": "The sun was setting. Dinner wasn't started. And his son had just discovered the big slide.",
+  "actual": 4
+ },
+ {
+  "id": "03_kid",
+  "start": 10,
+  "voice": "son",
+  "text": "No! I'm not going!",
+  "actual": 10
+ },
+ {
+  "id": "04_wall",
+  "start": 12.5,
+  "voice": "narrator",
+  "text": "He'd tried counting to three. He'd tried, last time. He'd tried walking away and hoping he would follow.",
+  "actual": 12.5
+ },
+ {
+  "id": "05_epiphany",
+  "start": 20,
+  "voice": "narrator",
+  "text": "But what if his son wasn't defying him? What if he just needed a way to say goodbye?",
+  "actual": 19.236
+ },
+ {
+  "id": "06_shift",
+  "start": 27,
+  "voice": "narrator",
+  "text": "So instead of a countdown, he offered a choice.",
+  "actual": 25.255
+ },
+ {
+  "id": "07_dad",
+  "start": 30,
+  "voice": "father",
+  "text": "It's hard to leave when you're having fun. Slide or swing? Which one gets the last turn?",
+  "actual": 28.854
+ },
+ {
+  "id": "08_kid",
+  "start": 36,
+  "voice": "son",
+  "text": "The slide!",
+  "actual": 34.264
+ },
+ {
+  "id": "09_transform",
+  "start": 38.5,
+  "voice": "narrator",
+  "text": "Same park. Same sunset. A goodbye instead of a battle.",
+  "actual": 36.086
+ },
+ {
+  "id": "10_bridge",
+  "start": 45,
+  "voice": "narrator",
+  "text": "But what about bath time? Screen time? The next meltdown? What do you say when you don't know what to say?",
+  "actual": 41.259
+ },
+ {
+  "id": "v2_reveal",
+  "start": 47.839,
+  "voice": "narrator",
+  "text": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+  "actual": 47.839
+ },
+ {
+  "id": "v2_detail",
+  "start": 51.969,
+  "voice": "narrator",
+  "text": "Practical phrase swaps for everyday transitions, so you have words to reach for when it's time to switch gears.",
+  "actual": 51.969
+ },
+ {
+  "id": "v2_cta",
+  "start": 59.709,
+  "voice": "narrator",
+  "text": "See what's inside through the link in our bio.",
+  "actual": 59.709
+ }
+]

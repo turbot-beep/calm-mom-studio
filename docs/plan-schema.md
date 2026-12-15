@@ -32,10 +32,10 @@ Times inside a shot are **seconds from the shot start**. Positions are **fractio
 | `camera`, `camera_prop`, `focus` | 13 cameras; `insert` frames `props[camera_prop]`; `close_up/reaction` frame `focus` actor |
 | `actors` | see below; ids are cast keys (`parent`, `child`) |
 | `props` | see below |
-| `interactions` | `[{id, a, b, at?, duration?, side?, place?}]` — paired acting with hand contacts (IK), approach, transfer |
+| `interactions` | `[{id, a, b, at?, duration?, side?, place?, phase?}]` — paired acting with hand contacts (IK), approach, transfer. `phase` (0–0.95) opens the shot part-way through, e.g. already hugging in a short beat |
 | `effects` | `[{id, at?, duration?, x?, y?, actor?, to?, count?, intensity?, seed?}]` |
 | `texts` | `[{text, style: title\|pill\|stamp\|caption_card\|speech, y?, at?, until?, size?, actor?}]` — must avoid the caption band (0.70–0.88) when captions are on; stamps auto-fit the width |
-| `product` | `{kind: cover\|stack\|sample_page\|cheat_sheet\|fridge_cards\|repair_guide\|count_up\|cta, title?, detail?, cta?, heading?, image?}` |
+| `product` | `{kind: cover\|stack\|sample_page\|cheat_sheet\|fridge_cards\|repair_guide\|count_up\|cta\|brand\|end_card, title?, detail?, cta?, heading?, image?, focus?, mark?}` — `brand` = owner logo then real cover; `end_card` = logo, product name, cover, SEE WHAT'S INSIDE / LINK IN BIO (both need `images.logo` + `images.cover`); `sample_page` with a real `image` + `focus:[x,y,w,h]` (0–1 of the page) pushes in on that region and `mark:[x,y,w,h]` sweeps a highlighter. Product shots render ungraded (true brand colour). |
 | `transition` | `{type, dur, dir?, x?, y?}` — 12 transitions (cut, match_cut, fade, dissolve, dip, dipWhite, flash, whip, zoom, push, wipe, iris) |
 | `warmth` | 0..1 warm grade on top of the emotion palette |
 | `sfx`, `amb` | shot-relative cues; `amb: {name, gain}` |

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0,
+  "voice": "narrator",
+  "text": "It wasn't the broken cracker that nearly broke her patience.",
+  "actual": 0
+ },
+ {
+  "id": "02_identify",
+  "start": 5,
+  "voice": "narrator",
+  "text": "It was the fifth meltdown that morning. The cold coffee. The unfinished laundry. And the feeling that nothing she said was getting through.",
+  "actual": 5
+ },
+ {
+  "id": "03_conflict",
+  "start": 13,
+  "voice": "narrator",
+  "text": "She loved being a mom. She just didn't love the way she sounded when she was overwhelmed.",
+  "actual": 14.009
+ },
+ {
+  "id": "04_disrupt",
+  "start": 21,
+  "voice": "narrator",
+  "text": "But what if her toddler didn't need another explanation? What if she simply needed to feel understood?",
+  "actual": 21
+ },
+ {
+  "id": "05_epiphany",
+  "start": 29,
+  "voice": "narrator",
+  "text": "Instead of raising her voice, she lowered herself.",
+  "actual": 29
+ },
+ {
+  "id": "06_mom",
+  "start": 32,
+  "voice": "mother",
+  "text": "You wanted it whole. That's disappointing. I'm right here.",
+  "actual": 32.202
+ },
+ {
+  "id": "07_transform",
+  "start": 38,
+  "voice": "narrator",
+  "text": "Same cracker. Same disappointment. Different connection.",
+  "actual": 38
+ },
+ {
+  "id": "08_desire",
+  "start": 46,
+  "voice": "narrator",
+  "text": "But what about bedtime? Bath time? The next meltdown? What do you say when you don't know what to say?",
+  "actual": 46
+ },
+ {
+  "id": "v2_reveal",
+  "start": 52.5,
+  "voice": "narrator",
+  "text": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+  "actual": 52.5
+ },
+ {
+  "id": "v2_detail",
+  "start": 56.63,
+  "voice": "narrator",
+  "text": "Find practical phrase swaps for moments like this, when you're too overwhelmed to find the words.",
+  "actual": 56.63
+ },
+ {
+  "id": "v2_cta",
+  "start": 63.63,
+  "voice": "narrator",
+  "text": "See what's inside through the link in our bio.",
+  "actual": 63.63
+ }
+]
