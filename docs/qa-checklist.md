@@ -16,3 +16,9 @@ Human, on the contact sheet + spot stills:
 - [ ] product: facts match product.json; mockup label present on previews; CTA says "link in bio"
 - [ ] no shame, no false urgency, no testimonials, no guarantees
 - [ ] watch the 480p preview start to finish with sound before asking for the 720p final
+
+## Retention standard (owner rule 7)
+- [ ] Plan is the `-fast` version: `speed: 1.2`, `caption_style: kinetic`, `retention.max_gap` ≤ 2.0 (produce.py enforces).
+- [ ] Keyword pops read cleanly over the characters; no caption covers a product page, cover or the end card.
+- [ ] Punch-ins land on the focus face; whips show no ghosting; stamp shots stay clean (no kinetic words).
+- [ ] Narration sounds natural at 1.2x (same locked voice, pitch kept).

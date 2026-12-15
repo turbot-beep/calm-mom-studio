@@ -1,10 +1,10 @@
 {
- "video": "projects/broken-cracker-v2-fast/out/The Broken Cracker V2 1.2x - preview 480p.mp4",
- "kind": "preview",
+ "video": "projects/broken-cracker-v2-fast/out/The Broken Cracker V2 1.2x - final 720p.mp4",
+ "kind": "final",
  "probe": {
   "duration": 57.474,
-  "width": 480,
-  "height": 854,
+  "width": 720,
+  "height": 1280,
   "fps": 24.0,
   "video_codec": "h264",
   "audio": true,
@@ -16,7 +16,7 @@
  },
  "black_segments": [],
  "layout_warnings": [],
- "render_seconds": null,
+ "render_seconds": 191.1,
  "checks": {
   "aspect_9x16": true,
   "resolution": true,
@@ -28,5 +28,5 @@
   "no_long_black": true
  },
  "pass": true,
- "time": "2026-12-15 22:39:08"
+ "time": "2026-12-15 23:11:44"
 }

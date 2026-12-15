@@ -19,7 +19,9 @@ catalog lacks, add it ONCE to the catalog/runtime (reusable, gallery-rendered, t
 7. **Retention edit on every video (owner standard, Dec 2026): 1.2x speed + something changes on screen every 1-2 s.**
    Run `tools/speed_plan.py --factor 1.2` then `tools/retention_pass.py` before any preview. That gives one-word kinetic
    captions with big gradient keyword pops, punch-in / punch-out / push reframes and whips on location changes; the pass
-   fails if any gap > 2.0 s. Reference analysis and rules: `docs/creative-standard.md` § Retention editing.
+   fails if any gap > 2.0 s. **Enforced:** `produce.py --mode preview|final` refuses a plan without `speed` ≥ 1.2,
+   kinetic captions and a passing retention report (`--legacy-pace` only previews an old plan, never a final).
+   Reference analysis and rules: `docs/creative-standard.md` § Retention editing.
 
 ## The aitrends-2d-studio plugin skills
 `make-2d-video` / `render-video` / `new-video` teach hand-written per-shot JS. **For Calm Mom / parenting videos in

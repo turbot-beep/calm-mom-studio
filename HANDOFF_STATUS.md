@@ -44,3 +44,8 @@ Legacy hand-coded projects `projects/broken-cracker` and `projects/broken-cracke
 5. Acting is pose-blended 2D rigging: readable, but not hand-animated; walking interactions keep actors in place (no travel). Some catalog IDs are colour/label variants of a shared shape (documented as variants).
 6. Token usage is not exposed by this runtime, so no token benchmark is claimed. Render times are measured (final report).
 7. `tools/doctor.py` reports "npx playwright install chromium" because it doesn't detect `CHROME_PATH`; rendering works with the preinstalled Chromium.
+
+## Retention standard (Dec 2026, owner directive: "this is the new standard")
+Every deliverable is 1.2x with the retention edit pass (`tools/speed_plan.py` → `tools/retention_pass.py`), built from
+the owner's two reference shorts. `produce.py` refuses previews/finals that skip it. Current deliverables:
+`examples/{broken-cracker,bedtime-one-more,park-goodbye}-v2-fast` → 480p previews + 720p finals in `projects/*-v2-fast/out/`.

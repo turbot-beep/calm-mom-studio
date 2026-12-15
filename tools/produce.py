@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--mode", choices=["compile", "sheet", "stills", "preview", "final", "qc"], default="sheet")
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--scale", type=float); ap.add_argument("--from-sec", type=float, default=0); ap.add_argument("--to-sec", type=float)
     ap.add_argument("--at", help="stills mode: comma-separated seconds"); ap.add_argument("--probe", type=int, default=0, help="sheet mode: also draw N unsaved frames per shot to collect layout warnings (build/warnings.json)"); ap.add_argument("--persist-cast", action="store_true", help="write the resolved cast back into the plan file")
+    ap.add_argument("--legacy-pace", action="store_true", help="preview an old plan without the 1.2x retention standard (never for deliverables)")
     a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", a.name): ap.error("invalid project name (lowercase, digits, dashes)")
     if not 1 <= a.workers <= 16: ap.error("workers must be 1..16")
@@ -73,6 +74,13 @@ def main():
         if abs(dur - data["duration"]) > .35: ap.error(f"voice is {dur:.3f}s but plan is {data['duration']:.3f}s; align with tools/align_plan.py first")
         if data.get("captions") and not data.get("words"): ap.error("captions require aligned word timestamps in plan.words (tools/align_plan.py)")
     if a.mode == "final" and not voice: ap.error("final requires --voice (aligned narration)")
+    # owner standard (CLAUDE.md rule 7): every preview/final is 1.2x with the retention edit pass (gap <= 2.0 s)
+    if a.mode in ("preview", "final"):
+        ret = data.get("retention") or {}
+        ok = data.get("speed", 1) >= 1.2 and data.get("caption_style") == "kinetic" and ret.get("max_gap", 99) <= 2.0
+        if not ok and (a.mode == "final" or not a.legacy_pace):
+            ap.error("plan is not at the retention standard (1.2x + retention pass): run tools/speed_plan.py --factor 1.2 "
+                     "then tools/retention_pass.py (CLAUDE.md rule 7)" + ("" if a.mode == "final" else "; --legacy-pace previews an old plan"))
     safe_title = re.sub(r"[^\w .,'-]", "", data["title"]).strip() or a.name
     if a.mode != "qc":
         print(run("node", "tools/compile_parenting.mjs", "--plan", plan, "--project", project, *(["--final"] if a.mode == "final" else []), *(["--persist-cast"] if a.persist_cast else []), log=log).strip())
