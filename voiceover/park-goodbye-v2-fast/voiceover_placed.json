@@ -1,0 +1,93 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0.0,
+  "voice": "narrator",
+  "text": "The playground was never the problem. Leaving it was.",
+  "actual": 0.0
+ },
+ {
+  "id": "02_identify",
+  "start": 3.333,
+  "voice": "narrator",
+  "text": "The sun was setting. Dinner wasn't started. And his son had just discovered the big slide.",
+  "actual": 3.333
+ },
+ {
+  "id": "03_kid",
+  "start": 8.333,
+  "voice": "son",
+  "text": "No! I'm not going!",
+  "actual": 8.333
+ },
+ {
+  "id": "04_wall",
+  "start": 10.417,
+  "voice": "narrator",
+  "text": "He'd tried counting to three. He'd tried, last time. He'd tried walking away and hoping he would follow.",
+  "actual": 10.417
+ },
+ {
+  "id": "05_epiphany",
+  "start": 16.667,
+  "voice": "narrator",
+  "text": "But what if his son wasn't defying him? What if he just needed a way to say goodbye?",
+  "actual": 16.03
+ },
+ {
+  "id": "06_shift",
+  "start": 22.5,
+  "voice": "narrator",
+  "text": "So instead of a countdown, he offered a choice.",
+  "actual": 21.046
+ },
+ {
+  "id": "07_dad",
+  "start": 25.0,
+  "voice": "father",
+  "text": "It's hard to leave when you're having fun. Slide or swing? Which one gets the last turn?",
+  "actual": 24.045
+ },
+ {
+  "id": "08_kid",
+  "start": 30.0,
+  "voice": "son",
+  "text": "The slide!",
+  "actual": 28.553
+ },
+ {
+  "id": "09_transform",
+  "start": 32.083,
+  "voice": "narrator",
+  "text": "Same park. Same sunset. A goodbye instead of a battle.",
+  "actual": 30.072
+ },
+ {
+  "id": "10_bridge",
+  "start": 37.5,
+  "voice": "narrator",
+  "text": "But what about bath time? Screen time? The next meltdown? What do you say when you don't know what to say?",
+  "actual": 34.383
+ },
+ {
+  "id": "v2_reveal",
+  "start": 39.866,
+  "voice": "narrator",
+  "text": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+  "actual": 39.866
+ },
+ {
+  "id": "v2_detail",
+  "start": 43.308,
+  "voice": "narrator",
+  "text": "Practical phrase swaps for everyday transitions, so you have words to reach for when it's time to switch gears.",
+  "actual": 43.308
+ },
+ {
+  "id": "v2_cta",
+  "start": 49.758,
+  "voice": "narrator",
+  "text": "See what's inside through the link in our bio.",
+  "actual": 49.758
+ }
+]

@@ -16,6 +16,10 @@ catalog lacks, add it ONCE to the catalog/runtime (reusable, gallery-rendered, t
    Do not change pricing or invent a funnel. Do not publish, post, spend or claim "deployed".
 5. 2D canvas only. No paid APIs, diffusion or per-shot image generation.
 6. Work on a branch; commit as `turbot-beep`; no PR unless asked.
+7. **Retention edit on every video (owner standard, Dec 2026): 1.2x speed + something changes on screen every 1-2 s.**
+   Run `tools/speed_plan.py --factor 1.2` then `tools/retention_pass.py` before any preview. That gives one-word kinetic
+   captions with big gradient keyword pops, punch-in / punch-out / push reframes and whips on location changes; the pass
+   fails if any gap > 2.0 s. Reference analysis and rules: `docs/creative-standard.md` § Retention editing.
 
 ## The aitrends-2d-studio plugin skills
 `make-2d-video` / `render-video` / `new-video` teach hand-written per-shot JS. **For Calm Mom / parenting videos in
@@ -26,13 +30,17 @@ this repo that mode is deprecated:** use the plan pipeline below. The skills' gu
 ```
 voiceover/<slug>/lines.json  ──tools/plan_voice.py──▶ voiceover.wav (+ _placed.json)       # locked voices
 examples/<slug>/plan.json    ──tools/align_plan.py──▶ shots retimed to the real VO + caption words
-                             ──tools/produce.py────▶ projects/<slug>/ (compiled) → sheet → 480p preview → 720p final + qc.json
+                             ──tools/speed_plan.py──▶ examples/<slug>-fast/ (1.2x: VO atempo + every timing ÷ 1.2)
+                             ──tools/retention_pass.py▶ kinetic captions + keyword pops + reframes + whips (gap ≤ 2 s)
+                             ──tools/produce.py────▶ projects/<slug>-fast/ (compiled) → sheet → 480p preview → 720p final + qc.json
 ```
 ```bash
 node tools/compile_parenting.mjs --validate examples/<slug>/plan.json            # fast, precise errors
 python3 tools/plan_voice.py --plan examples/<slug>/plan.json --out voiceover/<slug>  # only if no VO yet
 python3 tools/align_plan.py --plan examples/<slug>/plan.json --voice voiceover/<slug>/voiceover.wav   # system python3
-python3 tools/produce.py --plan examples/<slug>/plan.json --name <slug> --voice voiceover/<slug>/voiceover.wav --mode sheet
+python3 tools/speed_plan.py --plan examples/<slug>/plan.json --voice voiceover/<slug>/voiceover.wav --factor 1.2 --name <slug>-fast
+python3 tools/retention_pass.py --plan examples/<slug>-fast/plan.json         # prints max gap; fails > 2.0 s
+python3 tools/produce.py --plan examples/<slug>-fast/plan.json --name <slug>-fast --voice voiceover/<slug>-fast/voiceover.wav --mode sheet
 python3 tools/produce.py ... --mode stills --at 12.4,30.1      # spot checks
 python3 tools/produce.py ... --mode preview                    # 480p, full music/SFX/VO mix → projects/<slug>/out/
 python3 tools/produce.py ... --mode final                      # 720p; fails closed without verified product facts + real art

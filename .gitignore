@@ -30,3 +30,12 @@ projects/bedtime-one-more-v2/*
 projects/park-goodbye-v2/*
 !projects/park-goodbye-v2/out/
 !projects/park-goodbye-v2/qc.json
+projects/broken-cracker-v2-fast/*
+!projects/broken-cracker-v2-fast/out/
+!projects/broken-cracker-v2-fast/qc.json
+projects/bedtime-one-more-v2-fast/*
+!projects/bedtime-one-more-v2-fast/out/
+!projects/bedtime-one-more-v2-fast/qc.json
+projects/park-goodbye-v2-fast/*
+!projects/park-goodbye-v2-fast/out/
+!projects/park-goodbye-v2-fast/qc.json

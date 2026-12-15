@@ -1,0 +1,79 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0.0,
+  "voice": "narrator",
+  "text": "It wasn't the broken cracker that nearly broke her patience.",
+  "actual": 0.0
+ },
+ {
+  "id": "02_identify",
+  "start": 4.167,
+  "voice": "narrator",
+  "text": "It was the fifth meltdown that morning. The cold coffee. The unfinished laundry. And the feeling that nothing she said was getting through.",
+  "actual": 4.167
+ },
+ {
+  "id": "03_conflict",
+  "start": 10.833,
+  "voice": "narrator",
+  "text": "She loved being a mom. She just didn't love the way she sounded when she was overwhelmed.",
+  "actual": 11.674
+ },
+ {
+  "id": "04_disrupt",
+  "start": 17.5,
+  "voice": "narrator",
+  "text": "But what if her toddler didn't need another explanation? What if she simply needed to feel understood?",
+  "actual": 17.5
+ },
+ {
+  "id": "05_epiphany",
+  "start": 24.167,
+  "voice": "narrator",
+  "text": "Instead of raising her voice, she lowered herself.",
+  "actual": 24.167
+ },
+ {
+  "id": "06_mom",
+  "start": 26.667,
+  "voice": "mother",
+  "text": "You wanted it whole. That's disappointing. I'm right here.",
+  "actual": 26.835
+ },
+ {
+  "id": "07_transform",
+  "start": 31.667,
+  "voice": "narrator",
+  "text": "Same cracker. Same disappointment. Different connection.",
+  "actual": 31.667
+ },
+ {
+  "id": "08_desire",
+  "start": 38.333,
+  "voice": "narrator",
+  "text": "But what about bedtime? Bath time? The next meltdown? What do you say when you don't know what to say?",
+  "actual": 38.333
+ },
+ {
+  "id": "v2_reveal",
+  "start": 43.75,
+  "voice": "narrator",
+  "text": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+  "actual": 43.75
+ },
+ {
+  "id": "v2_detail",
+  "start": 47.192,
+  "voice": "narrator",
+  "text": "Find practical phrase swaps for moments like this, when you're too overwhelmed to find the words.",
+  "actual": 47.192
+ },
+ {
+  "id": "v2_cta",
+  "start": 53.025,
+  "voice": "narrator",
+  "text": "See what's inside through the link in our bio.",
+  "actual": 53.025
+ }
+]

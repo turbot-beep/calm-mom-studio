@@ -1,0 +1,86 @@
+[
+ {
+  "id": "01_hook",
+  "start": 0.0,
+  "voice": "narrator",
+  "text": "Every night, two little words turned bedtime into a battle.",
+  "actual": 0.0
+ },
+ {
+  "id": "02_kid",
+  "start": 3.0,
+  "voice": "daughter",
+  "text": "One more!",
+  "actual": 3.488
+ },
+ {
+  "id": "03_identify",
+  "start": 4.583,
+  "voice": "narrator",
+  "text": "The dishes were still in the sink. Her phone kept buzzing. And she had already read the dragon book three times.",
+  "actual": 4.583
+ },
+ {
+  "id": "04_wall",
+  "start": 10.833,
+  "voice": "narrator",
+  "text": "She'd tried reasoning. She'd tried bargaining. She'd tried the stern voice she promised herself she'd never use.",
+  "actual": 10.563
+ },
+ {
+  "id": "05_epiphany",
+  "start": 17.5,
+  "voice": "narrator",
+  "text": "But what if one more didn't mean I'm not tired? What if it meant, I'm not ready to let go of you?",
+  "actual": 17.065
+ },
+ {
+  "id": "06_shift",
+  "start": 24.167,
+  "voice": "narrator",
+  "text": "So she stopped arguing with the clock, and answered the feeling.",
+  "actual": 22.094
+ },
+ {
+  "id": "07_mom",
+  "start": 27.5,
+  "voice": "mother",
+  "text": "You love our time together. Me too. One last snuggle, then lights out.",
+  "actual": 25.896
+ },
+ {
+  "id": "08_transform",
+  "start": 32.5,
+  "voice": "narrator",
+  "text": "Same bedtime. Same tired toddler. Different ending.",
+  "actual": 30.667
+ },
+ {
+  "id": "09_bridge",
+  "start": 37.5,
+  "voice": "narrator",
+  "text": "But what about the morning shoes? The grocery store? The next no? What do you say when you're too tired to think?",
+  "actual": 34.52
+ },
+ {
+  "id": "v2_reveal",
+  "start": 40.003,
+  "voice": "narrator",
+  "text": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+  "actual": 40.003
+ },
+ {
+  "id": "v2_detail",
+  "start": 43.445,
+  "voice": "narrator",
+  "text": "Practical phrase swaps to help you stay connected and hold a boundary, even when you're exhausted.",
+  "actual": 43.445
+ },
+ {
+  "id": "v2_cta",
+  "start": 49.628,
+  "voice": "narrator",
+  "text": "See what's inside through the link in our bio.",
+  "actual": 49.628
+ }
+]

@@ -55,3 +55,13 @@ Times inside a shot are **seconds from the shot start**. Positions are **fractio
 ## Final mode (`--final`)
 Requires `assets/product/product.json` with `verified: true`, a real image for every product kind used (except
 `count_up`), a CTA shot, and caption `words`. Anything else fails closed.
+
+## Retention fields (written by tools/retention_pass.py)
+| field | meaning |
+|---|---|
+| `caption_style` (plan) | `classic` (bottom, 4-word groups) or `kinetic` (one word mid-frame + keyword pops) |
+| `speed` (plan) | playback factor applied by `tools/speed_plan.py` (owner standard 1.2) |
+| `retention` (plan) | report: `max_gap`, `events`, `pops`, `reframes`, `whips` |
+| `words[].pop` | keyword drawn big with a gradient (kinetic captions) |
+| `reframes` (shot) | `[{at, z 0.8–1.4, kind: snap\|push, duration?}]`, in time order; z is relative to the shot camera |
+| `caption_y` (shot) | 0.3–0.9, kinetic caption height for this shot |

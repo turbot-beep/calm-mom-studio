@@ -50,3 +50,22 @@ phrase) → result → offer. The offer is the product as the shortcut to more m
 ## Casting and variety
 Rotate families by `sequence` (all six skin tones across any six videos), **one skin tone per family, always**.
 Vary sets, children's ages/genders and the caregiver (mother, father, grandparent) across a series.
+
+
+## Retention editing (owner standard, Dec 2026)
+Reference: two owner-supplied talking-head shorts (35-37 s, 9:16). Almost no hard cuts (2-4 per video), yet the
+picture or the text changes every ~1-1.5 s. What they do, and how the studio reproduces it in 2D:
+
+| reference technique | studio equivalent (automatic) |
+|---|---|
+| one word at a time, centred over the subject, small white italic | `caption_style: "kinetic"` (`library/kinetic.js`) |
+| keyword lands huge with a yellow/pink/purple gradient, small lead-in word on top, next words run underneath | caption word `pop: true`, 1 per ~5 words, spread through the line (`tools/retention_pass.py`) |
+| punch-in / punch-out between takes, slow pushes | shot `reframes: [{at, z, kind: snap\|push}]`, leaning to the focus face |
+| motion-blur whip between locations | `transition: whip` (+ soft swish) on every location change without a set transition |
+| pop-up cards / icons / UI beside the subject | existing stamps, props, product presentations; the CTA pill bumps every 1.5 s |
+| brisk delivery | `tools/speed_plan.py --factor 1.2` (pitch-preserving, re-rendered natively at 24 fps) |
+
+Rules: an on-screen change (cut, reframe, keyword pop, stamp, effect, product beat) at least every 1.8 s target / 2.0 s
+hard limit, and the picture itself (captions not counted) changes at least every 2.4 s. Never cover the product page or
+cover with captions (product shots put captions at `caption_y` 0.84). Never change the story, lines, cast or product art
+in the pass. Stamp shots (`captions: false`) carry their own text, so they get no kinetic words.

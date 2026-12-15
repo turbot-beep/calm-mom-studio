@@ -3,6 +3,7 @@
 import { E, V, setStyle, getShot, clamp, ease, prog, alpha, text, FONTS } from './core.js';
 import { STYLES } from './styles.js';
 import { captions } from './ui2d.js';
+import { kinetic } from '../library/kinetic.js';
 
 const q = new URLSearchParams(location.search);
 const PROJ = '/project';
@@ -96,7 +97,7 @@ window.renderFrame = function (f) {
     if (tr.type === 'fade') { mg.drawImage(bufB, 0, 0); mg.globalAlpha = k; mg.drawImage(bufA, 0, 0); }
     else if (tr.type === 'dip' || tr.type === 'dipWhite') { const c = tr.type === 'dip' ? '#000' : '#fff'; mg.drawImage(k < 0.5 ? bufB : bufA, 0, 0); mg.filter = 'none'; mg.globalAlpha = k < 0.5 ? k * 2 : (1 - k) * 2; mg.fillStyle = c; mg.fillRect(0, 0, W, H); }
     else if (tr.type === 'flash') { mg.drawImage(bufA, 0, 0); mg.filter = 'none'; mg.globalAlpha = (1 - lt / tdur) ** 2; mg.fillStyle = '#fff'; mg.fillRect(0, 0, W, H); }
-    else if (tr.type === 'whip') { const dir = tr.dir || 1; for (let s = 0; s < 4; s++) { mg.globalAlpha = 0.3; mg.drawImage(bufB, -dir * k * W * 1.1 - dir * s * W * 0.02, 0); mg.drawImage(bufA, dir * (1 - k) * W * 1.1 + dir * s * W * 0.02, 0); } }
+    else if (tr.type === 'whip') { const dir = tr.dir || 1, e = ease.inOut(k); mg.globalAlpha = 1; mg.drawImage(bufB, -dir * e * W, 0); mg.drawImage(bufA, dir * (1 - e) * W, 0); const sp = Math.sin(Math.PI * k); for (let s = 1; s <= 3; s++) { mg.globalAlpha = 0.22 * sp; mg.drawImage(bufB, -dir * e * W - dir * s * W * 0.035 * sp, 0); mg.drawImage(bufA, dir * (1 - e) * W + dir * s * W * 0.035 * sp, 0); } }   // solid base first: no ghosting of the previous frame
     else if (tr.type === 'zoom') { mg.drawImage(bufB, 0, 0); const s = 1.15 - 0.15 * k; mg.globalAlpha = k; mg.translate(W / 2, H / 2); mg.scale(s, s); mg.drawImage(bufA, -W / 2, -H / 2); mg.setTransform(1, 0, 0, 1, 0, 0); }
     else if (tr.type === 'dissolve') { mg.drawImage(bufB, 0, 0); mg.globalAlpha = ease.inOut(k); mg.drawImage(bufA, 0, 0); }
     else if (tr.type === 'push') { const d = tr.dir || 1; mg.drawImage(bufB, -d * k * W, 0); mg.drawImage(bufA, d * (1 - k) * W, 0); }
@@ -111,7 +112,7 @@ window.renderFrame = function (f) {
   if (shot.vignette !== false && grade.vignette > 0) { const v = mg.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.62); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${grade.vignette})`); mg.fillStyle = v; mg.fillRect(0, 0, W, H); }
   if (grade.grain > 0) { mg.save(); mg.globalAlpha = grade.grain; mg.globalCompositeOperation = 'overlay'; mg.drawImage(grainTiles[f % 4], 0, 0, W, H); mg.restore(); }
   mg.setTransform(E.PX, 0, 0, E.PX, 0, 0);
-  if (E.cfg.captions && shot.captions !== false) captions(mg, t, E.cfg.captionStyle || {});
+  if (E.cfg.captions && shot.captions !== false) { if (E.cfg.captionStyle?.mode === 'kinetic') kinetic(mg, t, E.cfg.captionStyle, shot.params?.parenting?.caption_y); else captions(mg, t, E.cfg.captionStyle || {}); }
   const cur = barVal(shot), prevB = i > 0 ? barVal(E.shots[i - 1]) : cur, bar = prevB + (cur - prevB) * ease.inOut(prog(lt, 0, 0.6));
   if (bar > 0) { mg.fillStyle = '#000'; mg.fillRect(0, 0, E.W, bar); mg.fillRect(0, E.H - bar, E.W, bar); }
   const fi = E.cfg.fadeIn ?? 0.5, fo = E.cfg.fadeOut ?? 0.8, dur = window.DURATION, fade = Math.max(fi > 0 ? 1 - t / fi : 0, fo > 0 ? 1 - (dur - t) / fo : 0);

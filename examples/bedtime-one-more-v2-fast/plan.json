@@ -1,0 +1,1875 @@
+{
+ "version": 2,
+ "title": "One More V2 1.2x",
+ "sequence": 5,
+ "template": "anticipation_to_reframe",
+ "needs": {
+  "parent": "mother",
+  "child": "girl"
+ },
+ "duration": 54.077,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "music": [
+  {
+   "start": 0.0,
+   "end": 17.08,
+   "mood": "tension",
+   "intensity": 0.25
+  },
+  {
+   "start": 17.08,
+   "end": 25.83,
+   "mood": "wonder",
+   "intensity": 0.2
+  },
+  {
+   "start": 25.83,
+   "end": 34.5,
+   "mood": "calm",
+   "intensity": 0.25
+  },
+  {
+   "start": 34.5,
+   "end": 39.88,
+   "mood": "mystery",
+   "intensity": 0.2
+  },
+  {
+   "start": 39.88,
+   "end": 54.077,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "shots": [
+  {
+   "id": "b01",
+   "start": 0.0,
+   "end": 3.4,
+   "line": "Every night, two little words turned bedtime into a battle.",
+   "beat": "hook",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night",
+    "clutter": 2
+   },
+   "emotion": "tension",
+   "camera": "push_in",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "exhausted_sigh"
+    },
+    {
+     "id": "child",
+     "anchor": "bed",
+     "facing": -1,
+     "action": "bounce"
+    }
+   ],
+   "props": [
+    {
+     "id": "night_light",
+     "x": 0.88,
+     "y": 0.84,
+     "size": 0.05,
+     "state": "on"
+    }
+   ],
+   "effects": [
+    {
+     "id": "clock_tick",
+     "at": 0.341,
+     "duration": 2.897,
+     "x": 0.84,
+     "y": 0.16
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   },
+   "sfx": [
+    {
+     "at": 0.256,
+     "name": "tick",
+     "gain": -18
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.87,
+     "z": 1.06,
+     "kind": "push",
+     "duration": 1.53
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "start": 3.4,
+   "end": 4.417,
+   "line": "One more!",
+   "speaker": "daughter",
+   "beat": "hook",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "tension",
+   "camera": "close_up",
+   "focus": "child",
+   "captions": false,
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.88,
+     "action": "pointUp",
+     "expression": "joy",
+     "speaking": true
+    }
+   ],
+   "texts": [
+    {
+     "text": "ONE MORE!",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "pop",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "start": 4.417,
+   "end": 5.983,
+   "line": "The dishes were still in the sink.",
+   "beat": "identification",
+   "set": "kitchen",
+   "set_options": {
+    "time": "night",
+    "clutter": 3
+   },
+   "emotion": "exhaustion",
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "shoulder_slump"
+    }
+   ],
+   "effects": [
+    {
+     "id": "tally",
+     "at": 0.251,
+     "duration": 1.308,
+     "count": 3,
+     "x": 0.14,
+     "y": 0.18
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.22
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "start": 5.983,
+   "end": 7.35,
+   "line": "Her phone kept buzzing.",
+   "beat": "identification",
+   "set": "kitchen",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "exhaustion",
+   "camera": "insert",
+   "camera_prop": 0,
+   "props": [
+    {
+     "id": "phone",
+     "x": 0.5,
+     "y": 0.55,
+     "size": 0.12,
+     "state": "buzzing"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.083,
+     "name": "phonebuzz",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "start": 7.35,
+   "end": 10.45,
+   "line": "And she had already read the dragon book three times.",
+   "beat": "identification",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "exhaustion",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.86
+    },
+    {
+     "id": "child",
+     "x": 0.62,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "read_together",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "effects": [
+    {
+     "id": "tally",
+     "at": 0.501,
+     "duration": 2.004,
+     "count": 3,
+     "x": 0.14,
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.334,
+     "name": "page_turn",
+     "gain": -14
+    },
+    {
+     "at": 1.253,
+     "name": "page_turn",
+     "gain": -14
+    },
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -20
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.22
+   },
+   "reframes": [
+    {
+     "at": 1.8,
+     "z": 1.06,
+     "kind": "push",
+     "duration": 1.3
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "start": 10.45,
+   "end": 11.633,
+   "line": "She'd tried reasoning.",
+   "beat": "wall",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "explain"
+    },
+    {
+     "id": "child",
+     "anchor": "bed",
+     "facing": -1,
+     "action": "head_shake"
+    }
+   ],
+   "effects": [
+    {
+     "id": "fading_words",
+     "at": 0.168,
+     "duration": 1.008,
+     "actor": "parent",
+     "to": "child",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "start": 11.633,
+   "end": 12.95,
+   "line": "She'd tried bargaining.",
+   "beat": "wall",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "tension",
+   "camera": "two_shot",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "offer_choices"
+    },
+    {
+     "id": "child",
+     "anchor": "bed",
+     "facing": -1,
+     "action": "refuse"
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "start": 12.95,
+   "end": 16.85,
+   "line": "She'd tried the stern voice she promised herself she'd never use.",
+   "beat": "wall",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "tension",
+   "camera": "close_up",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "track": [
+      {
+       "action": "set_boundary",
+       "at": 0.0,
+       "duration": 1.838
+      },
+      {
+       "action": "hand_to_forehead",
+       "at": 1.838,
+       "duration": 1.169
+      }
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "id": "overwhelm",
+     "at": 0.501,
+     "duration": 1.838,
+     "actor": "parent",
+     "intensity": 0.6
+    }
+   ],
+   "reframes": [
+    {
+     "at": 2.2,
+     "z": 1.08,
+     "kind": "snap"
+    }
+   ]
+  },
+  {
+   "id": "b09",
+   "start": 16.85,
+   "end": 19.267,
+   "line": "But what if one more didn't mean I'm not tired?",
+   "beat": "epiphany",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "realization",
+   "camera": "reaction",
+   "focus": "child",
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.86,
+     "action": "rub_eyes"
+    }
+   ],
+   "effects": [
+    {
+     "id": "stillness"
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.208,
+     "z": 1.06,
+     "kind": "push",
+     "duration": 1.209
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "start": 19.267,
+   "end": 21.917,
+   "line": "What if it meant, I'm not ready to let go of you?",
+   "beat": "epiphany",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "realization",
+   "camera": "reaction",
+   "focus": "child",
+   "warmth": 0.4,
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.86,
+     "action": "reach",
+     "look": [
+      0.5,
+      0.2
+     ]
+    }
+   ],
+   "effects": [
+    {
+     "id": "heart",
+     "at": 0.998,
+     "duration": 1.331,
+     "x": 0.5,
+     "y": 0.3
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "start": 21.917,
+   "end": 25.617,
+   "line": "So she stopped arguing with the clock, and answered the feeling.",
+   "beat": "demonstration",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.3,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.34,
+     "y": 0.86,
+     "track": [
+      {
+       "action": "slow_inhale_exhale",
+       "at": 0.0,
+       "duration": 1.709
+      },
+      {
+       "action": "kneel_open",
+       "at": 1.709,
+       "duration": 2.138
+      }
+     ]
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86,
+     "facing": -1,
+     "action": "sleepy",
+     "look_at": "parent"
+    }
+   ],
+   "effects": [
+    {
+     "id": "breath",
+     "at": 0.171,
+     "actor": "parent"
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.936,
+     "z": 1.06,
+     "kind": "push",
+     "duration": 1.6
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "start": 25.617,
+   "end": 30.383,
+   "line": "You love our time together. Me too. One last snuggle, then lights out.",
+   "speaker": "mother",
+   "beat": "demonstration",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.6,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.38,
+     "y": 0.86,
+     "speaking": true,
+     "speak_from": 0.0,
+     "speak_to": 4.404
+    },
+    {
+     "id": "child",
+     "x": 0.62,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hug_offer_accept",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "props": [
+    {
+     "id": "lamp",
+     "x": 0.86,
+     "y": 0.62,
+     "size": 0.1,
+     "state": "on"
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.525,
+     "name": "fabric_rustle",
+     "gain": -16
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.8,
+     "z": 1.16,
+     "kind": "snap"
+    },
+    {
+     "at": 3.283,
+     "z": 1.22,
+     "kind": "push",
+     "duration": 1.483
+    }
+   ]
+  },
+  {
+   "id": "b13",
+   "start": 30.383,
+   "end": 31.733,
+   "line": "Same bedtime.",
+   "beat": "transformation",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "connection",
+   "camera": "wide",
+   "captions": false,
+   "props": [
+    {
+     "id": "kid_bed",
+     "x": 0.55,
+     "y": 0.8,
+     "size": 0.32,
+     "state": "messy"
+    }
+   ],
+   "texts": [
+    {
+     "text": "SAME BEDTIME.",
+     "style": "stamp",
+     "y": 0.2
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "start": 31.733,
+   "end": 32.867,
+   "line": "Same tired toddler.",
+   "beat": "transformation",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "connection",
+   "camera": "close_up",
+   "focus": "child",
+   "captions": false,
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.86,
+     "action": "yawn"
+    }
+   ],
+   "texts": [
+    {
+     "text": "SAME TIRED TODDLER.",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "start": 32.867,
+   "end": 34.1,
+   "line": "Different ending.",
+   "beat": "transformation",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "joy",
+   "camera": "two_shot",
+   "warmth": 1,
+   "captions": false,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.38,
+     "y": 0.86
+    },
+    {
+     "id": "child",
+     "x": 0.62,
+     "y": 0.86,
+     "expression": "content"
+    }
+   ],
+   "props": [
+    {
+     "id": "night_light",
+     "x": 0.9,
+     "y": 0.84,
+     "size": 0.05,
+     "state": "on"
+    }
+   ],
+   "effects": [
+    {
+     "id": "warm_bloom",
+     "at": 0.169,
+     "duration": 1.056
+    }
+   ],
+   "texts": [
+    {
+     "text": "DIFFERENT ENDING.",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.169,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ],
+   "interactions": [
+    {
+     "id": "gentle_touch",
+     "a": "parent",
+     "b": "child"
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "start": 34.1,
+   "end": 36.0,
+   "line": "But what about the morning shoes?",
+   "beat": "product_bridge",
+   "set": "entryway",
+   "emotion": "tension",
+   "camera": "two_shot",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.25
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "put_on_shoes"
+    },
+    {
+     "id": "child",
+     "x": 0.68,
+     "y": 0.86,
+     "facing": -1,
+     "action": "stomp"
+    }
+   ],
+   "texts": [
+    {
+     "text": "MORNING SHOES?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.95,
+     "z": 1.16,
+     "kind": "snap"
+    }
+   ]
+  },
+  {
+   "id": "b17",
+   "start": 36.0,
+   "end": 36.817,
+   "line": "The grocery store?",
+   "beat": "product_bridge",
+   "set": "grocery_store",
+   "emotion": "tension",
+   "camera": "two_shot",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.25
+   },
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "glance_between"
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.88,
+     "action": "tantrum_floor"
+    }
+   ],
+   "texts": [
+    {
+     "text": "THE GROCERY STORE?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ],
+   "amb": {
+    "name": "murmur",
+    "gain": -24
+   }
+  },
+  {
+   "id": "b18",
+   "start": 36.817,
+   "end": 37.75,
+   "line": "The next no?",
+   "beat": "product_bridge",
+   "set": "playroom",
+   "emotion": "tension",
+   "camera": "reaction",
+   "focus": "child",
+   "captions": false,
+   "transition": {
+    "type": "whip",
+    "dur": 0.25
+   },
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.86,
+     "action": "crossArms",
+     "expression": "angry"
+    }
+   ],
+   "texts": [
+    {
+     "text": "THE NEXT NO?",
+     "style": "stamp",
+     "y": 0.18
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "start": 37.75,
+   "end": 40.017,
+   "line": "What do you say when you're too tired to think?",
+   "beat": "product_bridge",
+   "set": "kitchen",
+   "set_options": {
+    "time": "night",
+    "clutter": 2
+   },
+   "emotion": "exhaustion",
+   "camera": "close_up",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "rub_forehead",
+     "expression": "uncertain"
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.22
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -20
+    }
+   ]
+  },
+  {
+   "id": "v2a",
+   "line": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "brand"
+   },
+   "sfx": [
+    {
+     "at": 0.083,
+     "name": "soft_reveal",
+     "gain": -12
+    },
+    {
+     "at": 0.833,
+     "name": "page_turn",
+     "gain": -16
+    }
+   ],
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.333
+   },
+   "start": 40.017,
+   "end": 43.533,
+   "caption_y": 0.84
+  },
+  {
+   "id": "v2b",
+   "line": "Practical phrase swaps to help you stay connected and hold a boundary, even when you're exhausted.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "sample_page",
+    "image": "assets/product/pages/p23-bedtime.png",
+    "focus": [
+     0.06,
+     0.3,
+     0.86,
+     0.175
+    ],
+    "mark": [
+     0.16,
+     0.365,
+     0.72,
+     0.075
+    ],
+    "title": "BEDTIME\nConnection with a clear boundary"
+   },
+   "sfx": [
+    {
+     "at": 0.074,
+     "name": "page_turn",
+     "gain": -14
+    },
+    {
+     "at": 1.783,
+     "name": "shimmer",
+     "gain": -18
+    }
+   ],
+   "start": 43.533,
+   "end": 48.225,
+   "caption_y": 0.84
+  },
+  {
+   "id": "v2c",
+   "start": 48.225,
+   "end": 49.7,
+   "line": "",
+   "beat": "transformation",
+   "set": "bedroom",
+   "set_options": {
+    "time": "night"
+   },
+   "emotion": "joy",
+   "camera": "two_shot",
+   "warmth": 1,
+   "captions": false,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.38,
+     "y": 0.86
+    },
+    {
+     "id": "child",
+     "x": 0.62,
+     "y": 0.86,
+     "expression": "content"
+    }
+   ],
+   "props": [
+    {
+     "id": "night_light",
+     "x": 0.9,
+     "y": 0.84,
+     "size": 0.05,
+     "state": "on"
+    }
+   ],
+   "effects": [
+    {
+     "id": "warm_bloom",
+     "at": 0.0,
+     "duration": 1.458
+    }
+   ],
+   "interactions": [
+    {
+     "id": "gentle_touch",
+     "a": "parent",
+     "b": "child",
+     "duration": 1.233,
+     "at": 0.0,
+     "phase": 0
+    }
+   ],
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.25
+   }
+  },
+  {
+   "id": "v2d",
+   "line": "See what's inside through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "end_card"
+   },
+   "sfx": [
+    {
+     "at": 0.194,
+     "name": "soft_reveal",
+     "gain": -14
+    },
+    {
+     "at": 1.259,
+     "name": "pop",
+     "gain": -16
+    }
+   ],
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.292
+   },
+   "start": 49.7,
+   "end": 54.077,
+   "caption_y": 0.84
+  }
+ ],
+ "notes": "1.2x speed of examples/bedtime-one-more-v2/plan.json (voice atempo 1.2). V2 ending: story kept bit-identical to examples/bedtime-one-more/plan.json through '09_bridge' (47.504s); new product tail. Spec examples/bedtime-one-more-v2/v2_spec.json | aligned to voiceover/bedtime-one-more-v2/voiceover.wav (64.914s, 9 anchors)",
+ "words": [
+  {
+   "word": "Every",
+   "start": 0.0,
+   "end": 0.217
+  },
+  {
+   "word": "night,",
+   "start": 0.217,
+   "end": 0.567
+  },
+  {
+   "word": "two",
+   "start": 0.817,
+   "end": 0.967
+  },
+  {
+   "word": "little",
+   "start": 0.967,
+   "end": 1.217
+  },
+  {
+   "word": "words",
+   "start": 1.217,
+   "end": 1.583,
+   "pop": true
+  },
+  {
+   "word": "turned",
+   "start": 1.583,
+   "end": 1.85
+  },
+  {
+   "word": "bedtime",
+   "start": 1.85,
+   "end": 2.25
+  },
+  {
+   "word": "into",
+   "start": 2.25,
+   "end": 2.583
+  },
+  {
+   "word": "a",
+   "start": 2.583,
+   "end": 2.733
+  },
+  {
+   "word": "battle.",
+   "start": 2.733,
+   "end": 2.967,
+   "pop": true
+  },
+  {
+   "word": "One",
+   "start": 3.45,
+   "end": 3.683
+  },
+  {
+   "word": "more!",
+   "start": 3.683,
+   "end": 4.033
+  },
+  {
+   "word": "The",
+   "start": 4.467,
+   "end": 4.667
+  },
+  {
+   "word": "dishes",
+   "start": 4.667,
+   "end": 4.867,
+   "pop": true
+  },
+  {
+   "word": "were",
+   "start": 4.867,
+   "end": 5.083
+  },
+  {
+   "word": "still",
+   "start": 5.083,
+   "end": 5.267
+  },
+  {
+   "word": "in",
+   "start": 5.267,
+   "end": 5.417
+  },
+  {
+   "word": "the",
+   "start": 5.417,
+   "end": 5.517
+  },
+  {
+   "word": "sink.",
+   "start": 5.517,
+   "end": 5.733
+  },
+  {
+   "word": "Her",
+   "start": 6.033,
+   "end": 6.083
+  },
+  {
+   "word": "phone",
+   "start": 6.083,
+   "end": 6.333
+  },
+  {
+   "word": "kept",
+   "start": 6.333,
+   "end": 6.517
+  },
+  {
+   "word": "buzzing.",
+   "start": 6.517,
+   "end": 6.85,
+   "pop": true
+  },
+  {
+   "word": "And",
+   "start": 7.4,
+   "end": 7.533
+  },
+  {
+   "word": "she",
+   "start": 7.533,
+   "end": 7.65
+  },
+  {
+   "word": "had",
+   "start": 7.65,
+   "end": 7.733
+  },
+  {
+   "word": "already",
+   "start": 7.733,
+   "end": 8.0,
+   "pop": true
+  },
+  {
+   "word": "read",
+   "start": 8.0,
+   "end": 8.183
+  },
+  {
+   "word": "the",
+   "start": 8.183,
+   "end": 8.317
+  },
+  {
+   "word": "dragon",
+   "start": 8.317,
+   "end": 8.55,
+   "pop": true
+  },
+  {
+   "word": "book",
+   "start": 8.55,
+   "end": 8.817
+  },
+  {
+   "word": "three",
+   "start": 8.817,
+   "end": 9.083
+  },
+  {
+   "word": "times.",
+   "start": 9.083,
+   "end": 9.483
+  },
+  {
+   "word": "She'd",
+   "start": 10.5,
+   "end": 10.783
+  },
+  {
+   "word": "tried",
+   "start": 10.783,
+   "end": 10.983
+  },
+  {
+   "word": "reasoning.",
+   "start": 10.983,
+   "end": 11.333,
+   "pop": true
+  },
+  {
+   "word": "She'd",
+   "start": 11.683,
+   "end": 11.85
+  },
+  {
+   "word": "tried",
+   "start": 11.85,
+   "end": 12.05
+  },
+  {
+   "word": "bargaining.",
+   "start": 12.05,
+   "end": 12.45,
+   "pop": true
+  },
+  {
+   "word": "She'd",
+   "start": 13.0,
+   "end": 13.25
+  },
+  {
+   "word": "tried",
+   "start": 13.25,
+   "end": 13.467,
+   "pop": true
+  },
+  {
+   "word": "the",
+   "start": 13.467,
+   "end": 13.65
+  },
+  {
+   "word": "stern",
+   "start": 13.65,
+   "end": 13.883
+  },
+  {
+   "word": "voice",
+   "start": 13.883,
+   "end": 14.183
+  },
+  {
+   "word": "she",
+   "start": 14.183,
+   "end": 14.433
+  },
+  {
+   "word": "promised",
+   "start": 14.433,
+   "end": 14.733,
+   "pop": true
+  },
+  {
+   "word": "herself",
+   "start": 14.733,
+   "end": 15.167
+  },
+  {
+   "word": "she'd",
+   "start": 15.167,
+   "end": 15.45
+  },
+  {
+   "word": "never",
+   "start": 15.45,
+   "end": 15.65
+  },
+  {
+   "word": "use.",
+   "start": 15.65,
+   "end": 15.967
+  },
+  {
+   "word": "But",
+   "start": 16.9,
+   "end": 17.167
+  },
+  {
+   "word": "what",
+   "start": 17.167,
+   "end": 17.267
+  },
+  {
+   "word": "if",
+   "start": 17.267,
+   "end": 17.4
+  },
+  {
+   "word": "one",
+   "start": 17.4,
+   "end": 17.567
+  },
+  {
+   "word": "more",
+   "start": 17.567,
+   "end": 17.767
+  },
+  {
+   "word": "didn't",
+   "start": 17.767,
+   "end": 18.033
+  },
+  {
+   "word": "mean",
+   "start": 18.033,
+   "end": 18.2
+  },
+  {
+   "word": "I'm",
+   "start": 18.2,
+   "end": 18.35
+  },
+  {
+   "word": "not",
+   "start": 18.35,
+   "end": 18.467
+  },
+  {
+   "word": "tired?",
+   "start": 18.467,
+   "end": 18.767,
+   "pop": true
+  },
+  {
+   "word": "What",
+   "start": 19.317,
+   "end": 19.467
+  },
+  {
+   "word": "if",
+   "start": 19.467,
+   "end": 19.567
+  },
+  {
+   "word": "it",
+   "start": 19.567,
+   "end": 19.667
+  },
+  {
+   "word": "meant,",
+   "start": 19.667,
+   "end": 19.783,
+   "pop": true
+  },
+  {
+   "word": "I'm",
+   "start": 19.783,
+   "end": 20.017
+  },
+  {
+   "word": "not",
+   "start": 20.017,
+   "end": 20.15
+  },
+  {
+   "word": "ready",
+   "start": 20.15,
+   "end": 20.317,
+   "pop": true
+  },
+  {
+   "word": "to",
+   "start": 20.317,
+   "end": 20.45
+  },
+  {
+   "word": "let",
+   "start": 20.45,
+   "end": 20.567
+  },
+  {
+   "word": "go",
+   "start": 20.567,
+   "end": 20.717
+  },
+  {
+   "word": "of",
+   "start": 20.717,
+   "end": 20.867
+  },
+  {
+   "word": "you?",
+   "start": 20.867,
+   "end": 21.017
+  },
+  {
+   "word": "So",
+   "start": 21.967,
+   "end": 22.25
+  },
+  {
+   "word": "she",
+   "start": 22.25,
+   "end": 22.383
+  },
+  {
+   "word": "stopped",
+   "start": 22.383,
+   "end": 22.633,
+   "pop": true
+  },
+  {
+   "word": "arguing",
+   "start": 22.633,
+   "end": 22.967
+  },
+  {
+   "word": "with",
+   "start": 22.967,
+   "end": 23.183
+  },
+  {
+   "word": "the",
+   "start": 23.183,
+   "end": 23.3
+  },
+  {
+   "word": "clock,",
+   "start": 23.3,
+   "end": 23.533
+  },
+  {
+   "word": "and",
+   "start": 23.825,
+   "end": 24.067
+  },
+  {
+   "word": "answered",
+   "start": 24.067,
+   "end": 24.35
+  },
+  {
+   "word": "the",
+   "start": 24.35,
+   "end": 24.483
+  },
+  {
+   "word": "feeling.",
+   "start": 24.483,
+   "end": 24.75,
+   "pop": true
+  },
+  {
+   "word": "You",
+   "start": 25.667,
+   "end": 26.0
+  },
+  {
+   "word": "love",
+   "start": 26.0,
+   "end": 26.2
+  },
+  {
+   "word": "our",
+   "start": 26.2,
+   "end": 26.317
+  },
+  {
+   "word": "time",
+   "start": 26.317,
+   "end": 26.517
+  },
+  {
+   "word": "together.",
+   "start": 26.517,
+   "end": 26.817,
+   "pop": true
+  },
+  {
+   "word": "Me",
+   "start": 27.317,
+   "end": 27.417
+  },
+  {
+   "word": "too.",
+   "start": 27.417,
+   "end": 27.617
+  },
+  {
+   "word": "One",
+   "start": 28.25,
+   "end": 28.45
+  },
+  {
+   "word": "last",
+   "start": 28.45,
+   "end": 28.683,
+   "pop": true
+  },
+  {
+   "word": "snuggle,",
+   "start": 28.683,
+   "end": 28.95,
+   "pop": true
+  },
+  {
+   "word": "then",
+   "start": 28.95,
+   "end": 29.167
+  },
+  {
+   "word": "lights",
+   "start": 29.167,
+   "end": 29.383
+  },
+  {
+   "word": "out.",
+   "start": 29.383,
+   "end": 29.617
+  },
+  {
+   "word": "Same",
+   "start": 30.433,
+   "end": 30.917
+  },
+  {
+   "word": "bedtime.",
+   "start": 30.917,
+   "end": 31.233
+  },
+  {
+   "word": "Same",
+   "start": 31.783,
+   "end": 31.933
+  },
+  {
+   "word": "tired",
+   "start": 31.933,
+   "end": 32.283
+  },
+  {
+   "word": "toddler.",
+   "start": 32.283,
+   "end": 32.683
+  },
+  {
+   "word": "Different",
+   "start": 32.917,
+   "end": 33.067
+  },
+  {
+   "word": "ending.",
+   "start": 33.067,
+   "end": 33.4
+  },
+  {
+   "word": "But",
+   "start": 34.15,
+   "end": 34.617
+  },
+  {
+   "word": "what",
+   "start": 34.617,
+   "end": 34.717
+  },
+  {
+   "word": "about",
+   "start": 34.717,
+   "end": 34.883
+  },
+  {
+   "word": "the",
+   "start": 34.883,
+   "end": 35.033
+  },
+  {
+   "word": "morning",
+   "start": 35.033,
+   "end": 35.233
+  },
+  {
+   "word": "shoes?",
+   "start": 35.233,
+   "end": 35.65
+  },
+  {
+   "word": "The",
+   "start": 36.05,
+   "end": 36.117
+  },
+  {
+   "word": "grocery",
+   "start": 36.117,
+   "end": 36.383
+  },
+  {
+   "word": "store?",
+   "start": 36.383,
+   "end": 36.733
+  },
+  {
+   "word": "The",
+   "start": 36.867,
+   "end": 36.95
+  },
+  {
+   "word": "next",
+   "start": 36.95,
+   "end": 37.15
+  },
+  {
+   "word": "no?",
+   "start": 37.15,
+   "end": 37.433
+  },
+  {
+   "word": "What",
+   "start": 37.8,
+   "end": 37.95
+  },
+  {
+   "word": "do",
+   "start": 37.95,
+   "end": 38.017
+  },
+  {
+   "word": "you",
+   "start": 38.017,
+   "end": 38.083
+  },
+  {
+   "word": "say",
+   "start": 38.083,
+   "end": 38.267,
+   "pop": true
+  },
+  {
+   "word": "when",
+   "start": 38.267,
+   "end": 38.417
+  },
+  {
+   "word": "you're",
+   "start": 38.417,
+   "end": 38.55
+  },
+  {
+   "word": "too",
+   "start": 38.55,
+   "end": 38.65
+  },
+  {
+   "word": "tired",
+   "start": 38.65,
+   "end": 38.9,
+   "pop": true
+  },
+  {
+   "word": "to",
+   "start": 38.9,
+   "end": 39.083
+  },
+  {
+   "word": "think?",
+   "start": 39.083,
+   "end": 39.3
+  },
+  {
+   "word": "That's",
+   "start": 40.067,
+   "end": 40.383
+  },
+  {
+   "word": "why",
+   "start": 40.383,
+   "end": 40.5
+  },
+  {
+   "word": "Parents",
+   "start": 40.5,
+   "end": 40.8,
+   "pop": true
+  },
+  {
+   "word": "Are",
+   "start": 40.8,
+   "end": 40.967
+  },
+  {
+   "word": "Pals",
+   "start": 40.967,
+   "end": 41.267
+  },
+  {
+   "word": "created",
+   "start": 41.267,
+   "end": 41.633
+  },
+  {
+   "word": "The",
+   "start": 41.633,
+   "end": 41.833
+  },
+  {
+   "word": "Calm",
+   "start": 41.833,
+   "end": 42.067,
+   "pop": true
+  },
+  {
+   "word": "Mom",
+   "start": 42.067,
+   "end": 42.283
+  },
+  {
+   "word": "Cheat",
+   "start": 42.283,
+   "end": 42.5
+  },
+  {
+   "word": "Code.",
+   "start": 42.5,
+   "end": 42.85
+  },
+  {
+   "word": "Practical",
+   "start": 43.583,
+   "end": 44.05
+  },
+  {
+   "word": "phrase",
+   "start": 44.05,
+   "end": 44.333
+  },
+  {
+   "word": "swaps",
+   "start": 44.333,
+   "end": 44.85,
+   "pop": true
+  },
+  {
+   "word": "to",
+   "start": 44.85,
+   "end": 45.017
+  },
+  {
+   "word": "help",
+   "start": 45.017,
+   "end": 45.15
+  },
+  {
+   "word": "you",
+   "start": 45.15,
+   "end": 45.3
+  },
+  {
+   "word": "stay",
+   "start": 45.3,
+   "end": 45.45
+  },
+  {
+   "word": "connected",
+   "start": 45.45,
+   "end": 45.883,
+   "pop": true
+  },
+  {
+   "word": "and",
+   "start": 45.883,
+   "end": 46.067
+  },
+  {
+   "word": "hold",
+   "start": 46.067,
+   "end": 46.25
+  },
+  {
+   "word": "a",
+   "start": 46.25,
+   "end": 46.333
+  },
+  {
+   "word": "boundary,",
+   "start": 46.333,
+   "end": 46.667,
+   "pop": true
+  },
+  {
+   "word": "even",
+   "start": 47.15,
+   "end": 47.367
+  },
+  {
+   "word": "when",
+   "start": 47.367,
+   "end": 47.55
+  },
+  {
+   "word": "you're",
+   "start": 47.55,
+   "end": 47.7
+  },
+  {
+   "word": "exhausted.",
+   "start": 47.7,
+   "end": 48.1
+  },
+  {
+   "word": "See",
+   "start": 49.75,
+   "end": 50.133
+  },
+  {
+   "word": "what's",
+   "start": 50.133,
+   "end": 50.35
+  },
+  {
+   "word": "inside",
+   "start": 50.35,
+   "end": 50.717
+  },
+  {
+   "word": "through",
+   "start": 50.717,
+   "end": 50.917
+  },
+  {
+   "word": "the",
+   "start": 50.917,
+   "end": 51.033
+  },
+  {
+   "word": "link",
+   "start": 51.033,
+   "end": 51.233
+  },
+  {
+   "word": "in",
+   "start": 51.233,
+   "end": 51.367
+  },
+  {
+   "word": "our",
+   "start": 51.367,
+   "end": 51.467
+  },
+  {
+   "word": "bio.",
+   "start": 51.467,
+   "end": 51.733
+  }
+ ],
+ "speed": 1.2,
+ "caption_style": "kinetic",
+ "retention": {
+  "max_gap_target": 1.8,
+  "max_gap": 1.9,
+  "worst_at": 46.33,
+  "events": 72,
+  "pops": 25,
+  "reframes": 8,
+  "whips": 3
+ }
+}

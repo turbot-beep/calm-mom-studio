@@ -75,3 +75,22 @@ test('the six production/compact examples cover all six skin tones, one tone per
   const tones = ['broken-cracker', 'bedtime-one-more', 'park-goodbye', 'bath-time', 'mealtime', 'getting-dressed'].map(s => load(`examples/${s}/plan.json`)).map(p => { const c = p.cast || familyFor(p.sequence, p.needs || {}); assert.ok(sameTone(c)); return PROFILES[c.parent].skinIndex; });
   assert.equal(new Set(tones).size, 6);
 });
+// Retention standard (owner, Dec 2026): published cuts are 1.2x and change something on screen every 1-2 s.
+const FAST = ['broken-cracker-v2-fast', 'bedtime-one-more-v2-fast', 'park-goodbye-v2-fast'];
+test('retention cuts: 1.2x, kinetic captions, an on-screen change at least every 2 s, story + cast kept', () => {
+  for (const s of FAST) {
+    const p = load(`examples/${s}/plan.json`); validatePlan(p, { base: path.join(root, `examples/${s}`) });
+    assert.equal(p.speed, 1.2, s); assert.equal(p.caption_style, 'kinetic', s);
+    assert.ok(p.retention && p.retention.max_gap <= 2.0, `${s} max gap ${p.retention?.max_gap}`);
+    assert.ok(p.words.some(w => w.pop), `${s} has keyword pops`); assert.ok(p.shots.some(x => x.reframes?.length), `${s} has reframes`);
+    const src = load(`examples/${s.replace('-fast', s.startsWith('broken') ? '-ending' : '')}/plan.json`);
+    assert.deepEqual(p.shots.map(x => x.line), src.shots.map(x => x.line), `${s} keeps every line`);
+    assert.deepEqual(familyFor(p.sequence, p.needs || {}), familyFor(src.sequence, src.needs || {}), `${s} keeps the cast`);
+  }
+});
+test('reframes and caption style are validated', () => {
+  const p = load('examples/broken-cracker-v2-fast/plan.json'), base = path.join(root, 'examples/broken-cracker-v2-fast');
+  const bad = [q => { q.caption_style = 'wild'; }, q => { q.shots[3].reframes = [{ at: 0, z: 3, kind: 'snap' }]; }, q => { q.shots[3].reframes = [{ at: .5, z: 1.1, kind: 'spin' }]; },
+    q => { q.shots[3].reframes = [{ at: .9, z: 1.1, kind: 'snap' }, { at: .2, z: 1, kind: 'snap' }]; }, q => { q.shots[3].caption_y = 2; }];
+  for (const m of bad) { const q = structuredClone(p); m(q); assert.throws(() => validatePlan(q, { base })); }
+});

@@ -155,6 +155,16 @@ function solveContacts(p, actors, t, dur) {
 }
 
 // ---------------------------------------------------------------- camera
+// retention reframes (tools/retention_pass.py): snap punch-ins/outs and slow pushes layered on the shot camera,
+// leaning toward the focus face so a punch-in always lands on it. z is relative to the shot's own framing.
+function reframe(cam, p, actors, t) {
+  const list = p.reframes; if (!list || !list.length) return cam;
+  let z = 1; for (const r of list) { if (t < r.at) break; const len = r.kind === 'push' ? (r.duration ?? 1.2) : .12, u = clamp((t - r.at) / len); z = z + (r.z - z) * (r.kind === 'push' ? ease.inOut(u) : ease.out(u)); }
+  if (Math.abs(z - 1) < 1e-4) return cam;
+  const F = actors[p.focus] || Object.values(actors)[0], w = clamp(Math.abs(z - 1) / .25) * .55;
+  let x = cam.x, y = cam.y; if (F) { const h = headPos(F); x = lerp(x, h[0] - E.W / 2, w); y = lerp(y, h[1] - E.H * .45, w * .7); }
+  return { ...cam, z: cam.z * z, x, y };
+}
 function camera(p, actors, props, t, dur) {
   const type = p.camera || 'wide', still = (p.effects || []).some(e => e.id === 'stillness');
   const k = still ? 0 : ease.inOut(clamp(t / dur)), list = Object.values(actors);
@@ -277,7 +287,10 @@ function brandCard(g, kind, images, t) {
     text(g, 'THE CALM MOM', W / 2, H * .335, { size: U * .085, color: '#3a2626', font: FONTS.title, weight: 700 });
     text(g, 'CHEAT CODE', W / 2, H * .335 + U * .1, { size: U * .085, color: '#3a2626', font: FONTS.title, weight: 700 }); g.restore();
     if (cover && a2 > 0) coverCard(g, cover, W / 2, H * (.585 + .03 * (1 - k2)), H * .23, .04, a2);
-    overlayText(g, { text: "SEE WHAT'S INSIDE\nLINK IN BIO", style: 'title', y: .8, at: 1.2, size: .07 }, t, {}, null);
+    // gentle CTA bump every 1.5 s after it lands (retention: the card never sits fully still)
+    const ph = t > 2.7 ? ((t - 1.2) % 1.5) / 1.5 : 1, bump = 1 + .06 * Math.sin(Math.PI * clamp(ph / .25)) * (ph < .25 ? 1 : 0);
+    g.save(); g.translate(W / 2, H * .8); g.scale(bump, bump); g.translate(-W / 2, -H * .8);
+    overlayText(g, { text: "SEE WHAT'S INSIDE\nLINK IN BIO", style: 'title', y: .8, at: 1.2, size: .07 }, t, {}, null); g.restore();
   }
 }
 function drawProduct(g, pr, images, t, dur) {
@@ -330,7 +343,7 @@ export function drawParentingShot(g, t, info, images = {}) {
   const time = so.time || set.time || 'day', emotion = p.emotion;
   const actors = buildActors(p, shot, t, dur);
   const props = interactionProps(p, dur);
-  const cam = camera(p, actors, props, t, dur);
+  const cam = reframe(camera(p, actors, props, t, dur), p, actors, t);
   // background (slight parallax), set objects, actors + mid props sorted by depth, foreground props
   if (set.painter === 'bigworld') drawGiantWorld(g, t, { ...cam, x: cam.x * .5 });
   else layer(g, cam, .92, () => { drawRoomBack(g, set, emotion, time, t, shot.set); drawSetLayer(g, shot.set, 'back', { ...so, time, t }); });

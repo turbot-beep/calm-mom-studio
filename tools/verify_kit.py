@@ -15,7 +15,7 @@ EXPECTED = {
     "audio/sfx.py": "c34ab99160a9d821",
     "engine/core.js": "cb84a01d65e347a9",
     "engine/fx2d.js": "d09f93f6d44366fa",
-    "engine/player.js": "edd71a9873dbaf72",
+    "engine/player.js": "44507357da53e5ee",
     "engine/rig2d.js": "7c34643fd83511e6",
     "engine/styles.js": "66b00b1b5f87326f",
     "engine/three-kit.js": "02e249e302b95420",

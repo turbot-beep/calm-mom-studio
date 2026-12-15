@@ -46,7 +46,8 @@ export function checkImage(rel, base, w) {
 
 export function validatePlan(plan, { final = false, base = null, product = null } = {}) {
   need(plan, 'plan');
-  allowed(plan, ['version', 'title', 'sequence', 'duration', 'aspect', 'resolution', 'fps', 'cast', 'needs', 'template', 'shots', 'music', 'sfx', 'captions', 'voiceover', 'words', 'notes'], 'plan');
+  allowed(plan, ['version', 'title', 'sequence', 'duration', 'aspect', 'resolution', 'fps', 'cast', 'needs', 'template', 'shots', 'music', 'sfx', 'captions', 'caption_style', 'voiceover', 'words', 'notes', 'speed', 'retention'], 'plan');
+  opt(plan, 'caption_style', v => choose(v, ['classic', 'kinetic'], 'plan.caption_style'));
   choose(plan.version, PLAN_VERSIONS, 'version'); string(plan.title, 'title', 120); num(plan.duration, 'duration', .5, 3600);
   if (!Number.isInteger(plan.sequence) || plan.sequence < 1) fail('sequence', 'positive integer required');
   opt(plan, 'template', v => choose(v, Object.keys(STORY_TEMPLATES), 'template'));
@@ -59,7 +60,9 @@ export function validatePlan(plan, { final = false, base = null, product = null 
   const captionsOn = !!plan.captions;
   for (const [i, s] of shots.entries()) {
     const w = `shots[${i}]${s && s.id ? '(' + s.id + ')' : ''}`; need(s, w);
-    allowed(s, ['id', 'start', 'end', 'line', 'speaker', 'beat', 'set', 'set_options', 'emotion', 'camera', 'camera_prop', 'focus', 'actors', 'props', 'interactions', 'effects', 'effect', 'texts', 'warmth', 'headline', 'headline_y', 'headline_size', 'transition', 'product', 'sfx', 'amb', 'captions', 'notes'], w);
+    allowed(s, ['id', 'start', 'end', 'line', 'speaker', 'beat', 'set', 'set_options', 'emotion', 'camera', 'camera_prop', 'focus', 'actors', 'props', 'interactions', 'effects', 'effect', 'texts', 'warmth', 'headline', 'headline_y', 'headline_size', 'transition', 'product', 'sfx', 'amb', 'captions', 'notes', 'reframes', 'caption_y'], w);
+    opt(s, 'caption_y', v => num(v, w + '.caption_y', .3, .9));
+    for (const [j, r] of array(s.reframes || [], w + '.reframes', 10).entries()) { const rw = `${w}.reframes[${j}]`; need(r, rw); allowed(r, ['at', 'z', 'kind', 'duration'], rw); num(r.at, rw + '.at', 0, s.end - s.start); num(r.z, rw + '.z', .8, 1.4); choose(r.kind, ['snap', 'push'], rw + '.kind'); opt(r, 'duration', v => num(v, rw + '.duration', .1, s.end - s.start)); if (j && r.at < s.reframes[j - 1].at) fail(rw, 'reframes must be in time order'); }
     if (!/^[a-zA-Z0-9_-]{1,64}$/.test(s.id || '') || ids.has(s.id)) fail(w, 'invalid/duplicate id'); ids.add(s.id);
     num(s.start, w + '.start', 0, plan.duration); num(s.end, w + '.end', 0, plan.duration);
     if (Math.abs(s.start - end) > .001 || s.end <= s.start) fail(w, 'shots must be contiguous and positive'); end = s.end;
@@ -170,11 +173,11 @@ export function compile(plan, project, { final = false, assetsDir = null, produc
   for (const s of plan.shots) { if (s.product?.image) copyIn(s.product.image, imageBase(s.product.image, base)); for (const p of s.props || []) if (p.image) copyIn(p.image, base); }
   for (const [kind, rel] of Object.entries(prod.images || {})) if (rel) { copyIn(rel, ROOT); images[kind] = rel; }
   const cfg = { title: plan.title, aspect: plan.aspect || '9:16', resolution: plan.resolution || '720p', fps: plan.fps || 24, style: 'storybook', duration: plan.duration,
-    voiceover: plan.voiceover || null, captions: !!plan.captions, bars: 'none', fadeIn: 0, fadeOut: .3, music: { enabled: true, gainDb: -19 }, sfx: { enabled: true, gainDb: -8 }, loudness: -14,
+    voiceover: plan.voiceover || null, captions: !!plan.captions, captionStyle: { mode: plan.caption_style || 'classic' }, bars: 'none', fadeIn: 0, fadeOut: .3, music: { enabled: true, gainDb: -19 }, sfx: { enabled: true, gainDb: -8 }, loudness: -14,
     parentingCast: cast, product: { ...(prod.facts || {}), verified: !!prod.verified, images }, markPlaceholders: true };
   const shots = plan.shots.map(s => ({ id: s.id, start: s.start, end: s.end, line: s.line, speaker: s.speaker || 'narrator', scene: s.notes || s.beat, set: s.set, bars: 'none',
     in: { ...s.transition, type: s.transition?.type === 'match_cut' ? 'cut' : s.transition?.type || 'cut' }, sfx: s.sfx || [], amb: s.amb,
-    params: { parenting: { beat: s.beat, emotion: s.emotion, camera: s.camera, camera_prop: s.camera_prop, focus: s.focus, set_options: s.set_options, actors: s.actors, props: s.props, interactions: s.interactions, effects: [...(s.effects || []), ...(s.effect ? [{ id: s.effect }] : [])], texts: s.texts, warmth: s.warmth, headline: s.headline, headline_y: s.headline_y, headline_size: s.headline_size, product: s.product } },
+    params: { parenting: { beat: s.beat, emotion: s.emotion, camera: s.camera, camera_prop: s.camera_prop, focus: s.focus, set_options: s.set_options, actors: s.actors, props: s.props, interactions: s.interactions, effects: [...(s.effects || []), ...(s.effect ? [{ id: s.effect }] : [])], texts: s.texts, warmth: s.warmth, headline: s.headline, headline_y: s.headline_y, headline_size: s.headline_size, product: s.product, reframes: s.reframes, caption_y: s.caption_y } },
     vignette: false, captions: s.captions !== false }));
   write(path.join(project, 'config.json'), cfg);
   write(path.join(project, 'story/shots.json'), { title: plan.title, duration: plan.duration, shots, music: plan.music?.length ? plan.music : DEFAULT_MUSIC(plan.duration), sfx: plan.sfx || [] });
