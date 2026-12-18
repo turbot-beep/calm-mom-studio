@@ -1,0 +1,407 @@
+{
+ "version": 2,
+ "title": "The Broken Cracker 10s",
+ "sequence": 3,
+ "template": "anticipation_to_reframe",
+ "needs": {
+  "parent": "mother",
+  "child": "girl"
+ },
+ "duration": 10.825,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "voiceover": "input/voiceover.wav",
+ "speed": 1.2,
+ "caption_style": "kinetic",
+ "shots": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "end": 1.133,
+   "line": "It wasn't the broken cracker",
+   "beat": "hook",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 1
+   },
+   "emotion": "tension",
+   "camera": "insert",
+   "camera_prop": 0,
+   "props": [
+    {
+     "id": "broken_cracker",
+     "x": 0.52,
+     "y": 0.66,
+     "size": 0.26
+    }
+   ],
+   "effects": [
+    {
+     "id": "crack",
+     "at": 0.208,
+     "duration": 0.917,
+     "x": 0.52,
+     "y": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cracker_snap",
+     "gain": -4
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c02",
+   "start": 1.133,
+   "end": 3.767,
+   "line": "that nearly broke her patience.",
+   "beat": "hook",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 2
+   },
+   "emotion": "tension",
+   "camera": "reaction",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "exhausted_sigh"
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "effects": [
+    {
+     "id": "crack",
+     "at": 1.333,
+     "duration": 1.167,
+     "x": 0.72,
+     "y": 0.4,
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.417,
+     "name": "riser",
+     "gain": -16
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.878,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 0.888,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 0.858
+    },
+    {
+     "at": 1.756,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.05
+    },
+    {
+     "at": 1.766,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 0.858
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "start": 3.767,
+   "end": 8.525,
+   "line": "You wanted it whole. That's disappointing. I'm right here.",
+   "speaker": "mother",
+   "beat": "demonstration",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.5,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.36,
+     "y": 0.86,
+     "speaking": true,
+     "speak_from": 0.0,
+     "speak_to": 3.499
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "comfort_during_crying",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.19,
+     "kind": "cut",
+     "z": 1.55,
+     "on": "child"
+    },
+    {
+     "at": 1.2,
+     "kind": "push",
+     "z": 1.6,
+     "duration": 1.17
+    },
+    {
+     "at": 2.379,
+     "kind": "cut",
+     "z": 1.3,
+     "on": "parent",
+     "dx": 0.05
+    },
+    {
+     "at": 2.389,
+     "kind": "push",
+     "z": 1.35,
+     "duration": 1.17
+    },
+    {
+     "at": 3.569,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.06
+    },
+    {
+     "at": 3.579,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.169
+    }
+   ]
+  },
+  {
+   "id": "v2d",
+   "line": "See what's inside through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "end_card"
+   },
+   "sfx": [
+    {
+     "at": 0.194,
+     "name": "soft_reveal",
+     "gain": -14
+    },
+    {
+     "at": 1.259,
+     "name": "pop",
+     "gain": -16
+    }
+   ],
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.292
+   },
+   "start": 8.525,
+   "end": 10.825,
+   "caption_y": 0.84
+  }
+ ],
+ "words": [
+  {
+   "word": "It",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "word": "wasn't",
+   "start": 0.1,
+   "end": 0.333
+  },
+  {
+   "word": "the",
+   "start": 0.333,
+   "end": 0.433
+  },
+  {
+   "word": "broken",
+   "start": 0.433,
+   "end": 0.7
+  },
+  {
+   "word": "cracker",
+   "start": 0.7,
+   "end": 1.133,
+   "pop": true
+  },
+  {
+   "word": "that",
+   "start": 1.183,
+   "end": 1.317
+  },
+  {
+   "word": "nearly",
+   "start": 1.317,
+   "end": 1.567
+  },
+  {
+   "word": "broke",
+   "start": 1.567,
+   "end": 1.833
+  },
+  {
+   "word": "her",
+   "start": 1.833,
+   "end": 1.967
+  },
+  {
+   "word": "patience.",
+   "start": 1.967,
+   "end": 2.383,
+   "pop": true
+  },
+  {
+   "word": "You",
+   "start": 3.817,
+   "end": 3.917
+  },
+  {
+   "word": "wanted",
+   "start": 3.917,
+   "end": 4.05,
+   "pop": true
+  },
+  {
+   "word": "it",
+   "start": 4.05,
+   "end": 4.167
+  },
+  {
+   "word": "whole.",
+   "start": 4.167,
+   "end": 4.433
+  },
+  {
+   "word": "That's",
+   "start": 5.117,
+   "end": 5.383
+  },
+  {
+   "word": "disappointing.",
+   "start": 5.383,
+   "end": 5.65,
+   "pop": true
+  },
+  {
+   "word": "I'm",
+   "start": 6.267,
+   "end": 6.383
+  },
+  {
+   "word": "right",
+   "start": 6.383,
+   "end": 6.517
+  },
+  {
+   "word": "here.",
+   "start": 6.517,
+   "end": 6.75
+  },
+  {
+   "word": "See",
+   "start": 8.575,
+   "end": 9.008
+  },
+  {
+   "word": "what's",
+   "start": 9.008,
+   "end": 9.225
+  },
+  {
+   "word": "inside",
+   "start": 9.225,
+   "end": 9.608
+  },
+  {
+   "word": "through",
+   "start": 9.608,
+   "end": 9.808
+  },
+  {
+   "word": "the",
+   "start": 9.808,
+   "end": 9.925
+  },
+  {
+   "word": "link",
+   "start": 9.925,
+   "end": 10.141
+  },
+  {
+   "word": "in",
+   "start": 10.141,
+   "end": 10.258
+  },
+  {
+   "word": "our",
+   "start": 10.258,
+   "end": 10.358
+  },
+  {
+   "word": "bio.",
+   "start": 10.358,
+   "end": 10.641
+  }
+ ],
+ "music": [
+  {
+   "start": 0.0,
+   "end": 3.767,
+   "mood": "tension",
+   "intensity": 0.3
+  },
+  {
+   "start": 3.767,
+   "end": 10.825,
+   "mood": "hopeful",
+   "intensity": 0.3
+  }
+ ],
+ "notes": "Cut-down of examples/broken-cracker-v2-fast/plan.json (c01,c02,c12,v2d:2.3) by tools/cutdown.py; voiceover sliced from the locked VO, no new lines.",
+ "retention": {
+  "max_gap_target": 1.6,
+  "max_gap": 1.19,
+  "worst_at": 7.34,
+  "events": 19,
+  "pops": 4,
+  "reframes": 0,
+  "whips": 0,
+  "style": "hard",
+  "cuts": 5
+ }
+}

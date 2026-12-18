@@ -1,0 +1,946 @@
+{
+ "version": 2,
+ "title": "The Broken Cracker 30s",
+ "sequence": 3,
+ "template": "anticipation_to_reframe",
+ "needs": {
+  "parent": "mother",
+  "child": "girl"
+ },
+ "duration": 30.665,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "voiceover": "input/voiceover.wav",
+ "speed": 1.2,
+ "caption_style": "kinetic",
+ "shots": [
+  {
+   "id": "c01",
+   "start": 0.0,
+   "end": 1.133,
+   "line": "It wasn't the broken cracker",
+   "beat": "hook",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 1
+   },
+   "emotion": "tension",
+   "camera": "insert",
+   "camera_prop": 0,
+   "props": [
+    {
+     "id": "broken_cracker",
+     "x": 0.52,
+     "y": 0.66,
+     "size": 0.26
+    }
+   ],
+   "effects": [
+    {
+     "id": "crack",
+     "at": 0.208,
+     "duration": 0.917,
+     "x": 0.52,
+     "y": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cracker_snap",
+     "gain": -4
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -26
+   }
+  },
+  {
+   "id": "c02",
+   "start": 1.133,
+   "end": 3.767,
+   "line": "that nearly broke her patience.",
+   "beat": "hook",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 2
+   },
+   "emotion": "tension",
+   "camera": "reaction",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "exhausted_sigh"
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "effects": [
+    {
+     "id": "crack",
+     "at": 1.333,
+     "duration": 1.167,
+     "x": 0.72,
+     "y": 0.4,
+     "seed": 5
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.417,
+     "name": "riser",
+     "gain": -16
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.878,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 0.888,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 0.858
+    },
+    {
+     "at": 1.756,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.05
+    },
+    {
+     "at": 1.766,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 0.858
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "start": 3.767,
+   "end": 7.2,
+   "line": "But what if her toddler didn't need another explanation?",
+   "beat": "epiphany",
+   "set": "giant_world",
+   "emotion": "realization",
+   "camera": "still",
+   "effects": [
+    {
+     "id": "stillness"
+    }
+   ],
+   "transition": {
+    "type": "whip",
+    "dur": 0.16
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -20
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.144,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 1.154,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 1.124
+    },
+    {
+     "at": 2.289,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.05
+    },
+    {
+     "at": 2.299,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.124
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "start": 7.2,
+   "end": 10.384,
+   "line": "What if she simply needed to feel understood?",
+   "beat": "epiphany",
+   "set": "kitchen",
+   "emotion": "realization",
+   "camera": "reaction",
+   "focus": "child",
+   "actors": [
+    {
+     "id": "child",
+     "x": 0.5,
+     "y": 0.86,
+     "action": "hold_up_pieces"
+    }
+   ],
+   "props": [
+    {
+     "id": "broken_cracker",
+     "attach": {
+      "actor": "child",
+      "hand": "F",
+      "dy": 8
+     },
+     "size": 0.06
+    }
+   ],
+   "effects": [
+    {
+     "id": "stillness"
+    }
+   ],
+   "transition": {
+    "type": "zoom",
+    "dur": 0.16
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "swish",
+     "gain": -20
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.061,
+     "kind": "cut",
+     "z": 1.28,
+     "dx": 0.06
+    },
+    {
+     "at": 1.071,
+     "kind": "push",
+     "z": 1.33,
+     "duration": 1.041
+    },
+    {
+     "at": 2.123,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.05
+    },
+    {
+     "at": 2.133,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.041
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "start": 10.384,
+   "end": 13.384,
+   "line": "Instead of raising her voice, she lowered herself.",
+   "beat": "demonstration",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.3,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.34,
+     "y": 0.86,
+     "action": "kneel_open",
+     "duration": 2.168
+    },
+    {
+     "id": "child",
+     "x": 0.66,
+     "y": 0.86,
+     "facing": -1,
+     "action": "sniffle",
+     "look_at": "parent"
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.0,
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 1.01,
+     "kind": "push",
+     "z": 1.55,
+     "duration": 0.98
+    },
+    {
+     "at": 2.0,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.06
+    },
+    {
+     "at": 2.01,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 0.98
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "start": 13.384,
+   "end": 18.142,
+   "line": "You wanted it whole. That's disappointing. I'm right here.",
+   "speaker": "mother",
+   "beat": "demonstration",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.5,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.36,
+     "y": 0.86,
+     "speaking": true,
+     "speak_from": 0.0,
+     "speak_to": 3.499
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "comfort_during_crying",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.189,
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 1.199,
+     "kind": "push",
+     "z": 1.55,
+     "duration": 1.169
+    },
+    {
+     "at": 2.379,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.06
+    },
+    {
+     "at": 2.389,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.169
+    },
+    {
+     "at": 3.568,
+     "kind": "cut",
+     "z": 1.55,
+     "on": "child"
+    },
+    {
+     "at": 3.578,
+     "kind": "push",
+     "z": 1.6,
+     "duration": 1.169
+    }
+   ]
+  },
+  {
+   "id": "v2a",
+   "line": "That's why Parents Are Pals created The Calm Mom Cheat Code.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "brand"
+   },
+   "sfx": [
+    {
+     "at": 0.083,
+     "name": "soft_reveal",
+     "gain": -12
+    },
+    {
+     "at": 0.833,
+     "name": "page_turn",
+     "gain": -16
+    }
+   ],
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.333
+   },
+   "start": 18.142,
+   "end": 21.642,
+   "caption_y": 0.84
+  },
+  {
+   "id": "v2b",
+   "line": "Find practical phrase swaps for moments like this, when you're too overwhelmed to find the words.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "sample_page",
+    "image": "assets/product/pages/p05-big-feelings-meltdowns.png",
+    "focus": [
+     0.06,
+     0.5,
+     0.66,
+     0.145
+    ],
+    "mark": [
+     0.16,
+     0.575,
+     0.51,
+     0.07
+    ],
+    "title": "WHEN THEY MELT DOWN\nWhat to say instead"
+   },
+   "sfx": [
+    {
+     "at": 0.074,
+     "name": "page_turn",
+     "gain": -14
+    },
+    {
+     "at": 1.772,
+     "name": "shimmer",
+     "gain": -18
+    }
+   ],
+   "start": 21.642,
+   "end": 26.233,
+   "caption_y": 0.84
+  },
+  {
+   "id": "v2d",
+   "line": "See what's inside through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "end_card"
+   },
+   "sfx": [
+    {
+     "at": 0.194,
+     "name": "soft_reveal",
+     "gain": -14
+    },
+    {
+     "at": 1.259,
+     "name": "pop",
+     "gain": -16
+    }
+   ],
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.292
+   },
+   "start": 26.233,
+   "end": 30.665,
+   "caption_y": 0.84
+  }
+ ],
+ "words": [
+  {
+   "word": "It",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "word": "wasn't",
+   "start": 0.1,
+   "end": 0.333
+  },
+  {
+   "word": "the",
+   "start": 0.333,
+   "end": 0.433
+  },
+  {
+   "word": "broken",
+   "start": 0.433,
+   "end": 0.7
+  },
+  {
+   "word": "cracker",
+   "start": 0.7,
+   "end": 1.133,
+   "pop": true
+  },
+  {
+   "word": "that",
+   "start": 1.183,
+   "end": 1.317
+  },
+  {
+   "word": "nearly",
+   "start": 1.317,
+   "end": 1.567
+  },
+  {
+   "word": "broke",
+   "start": 1.567,
+   "end": 1.833
+  },
+  {
+   "word": "her",
+   "start": 1.833,
+   "end": 1.967
+  },
+  {
+   "word": "patience.",
+   "start": 1.967,
+   "end": 2.383,
+   "pop": true
+  },
+  {
+   "word": "But",
+   "start": 3.817,
+   "end": 4.217
+  },
+  {
+   "word": "what",
+   "start": 4.217,
+   "end": 4.35
+  },
+  {
+   "word": "if",
+   "start": 4.35,
+   "end": 4.517
+  },
+  {
+   "word": "her",
+   "start": 4.517,
+   "end": 4.634
+  },
+  {
+   "word": "toddler",
+   "start": 4.634,
+   "end": 5.0,
+   "pop": true
+  },
+  {
+   "word": "didn't",
+   "start": 5.0,
+   "end": 5.434
+  },
+  {
+   "word": "need",
+   "start": 5.434,
+   "end": 5.734
+  },
+  {
+   "word": "another",
+   "start": 5.734,
+   "end": 5.95
+  },
+  {
+   "word": "explanation?",
+   "start": 5.95,
+   "end": 6.584,
+   "pop": true
+  },
+  {
+   "word": "What",
+   "start": 7.25,
+   "end": 7.417
+  },
+  {
+   "word": "if",
+   "start": 7.417,
+   "end": 7.517
+  },
+  {
+   "word": "she",
+   "start": 7.517,
+   "end": 7.634
+  },
+  {
+   "word": "simply",
+   "start": 7.634,
+   "end": 7.934
+  },
+  {
+   "word": "needed",
+   "start": 7.934,
+   "end": 8.25
+  },
+  {
+   "word": "to",
+   "start": 8.25,
+   "end": 8.467
+  },
+  {
+   "word": "feel",
+   "start": 8.467,
+   "end": 8.65
+  },
+  {
+   "word": "understood?",
+   "start": 8.65,
+   "end": 9.067,
+   "pop": true
+  },
+  {
+   "word": "Instead",
+   "start": 10.434,
+   "end": 10.9
+  },
+  {
+   "word": "of",
+   "start": 10.9,
+   "end": 11.2
+  },
+  {
+   "word": "raising",
+   "start": 11.2,
+   "end": 11.434,
+   "pop": true
+  },
+  {
+   "word": "her",
+   "start": 11.434,
+   "end": 11.634
+  },
+  {
+   "word": "voice,",
+   "start": 11.634,
+   "end": 11.934
+  },
+  {
+   "word": "she",
+   "start": 12.167,
+   "end": 12.267
+  },
+  {
+   "word": "lowered",
+   "start": 12.267,
+   "end": 12.484,
+   "pop": true
+  },
+  {
+   "word": "herself.",
+   "start": 12.484,
+   "end": 12.884
+  },
+  {
+   "word": "You",
+   "start": 13.434,
+   "end": 13.534
+  },
+  {
+   "word": "wanted",
+   "start": 13.534,
+   "end": 13.667,
+   "pop": true
+  },
+  {
+   "word": "it",
+   "start": 13.667,
+   "end": 13.784
+  },
+  {
+   "word": "whole.",
+   "start": 13.784,
+   "end": 14.05
+  },
+  {
+   "word": "That's",
+   "start": 14.734,
+   "end": 15.0
+  },
+  {
+   "word": "disappointing.",
+   "start": 15.0,
+   "end": 15.267,
+   "pop": true
+  },
+  {
+   "word": "I'm",
+   "start": 15.884,
+   "end": 16.0
+  },
+  {
+   "word": "right",
+   "start": 16.0,
+   "end": 16.134
+  },
+  {
+   "word": "here.",
+   "start": 16.134,
+   "end": 16.367
+  },
+  {
+   "word": "That's",
+   "start": 18.192,
+   "end": 18.675
+  },
+  {
+   "word": "why",
+   "start": 18.675,
+   "end": 18.792
+  },
+  {
+   "word": "Parents",
+   "start": 18.792,
+   "end": 19.092,
+   "pop": true
+  },
+  {
+   "word": "Are",
+   "start": 19.092,
+   "end": 19.258
+  },
+  {
+   "word": "Pals",
+   "start": 19.258,
+   "end": 19.558
+  },
+  {
+   "word": "created",
+   "start": 19.558,
+   "end": 19.925
+  },
+  {
+   "word": "The",
+   "start": 19.925,
+   "end": 20.142
+  },
+  {
+   "word": "Calm",
+   "start": 20.142,
+   "end": 20.342,
+   "pop": true
+  },
+  {
+   "word": "Mom",
+   "start": 20.342,
+   "end": 20.575
+  },
+  {
+   "word": "Cheat",
+   "start": 20.575,
+   "end": 20.808
+  },
+  {
+   "word": "Code.",
+   "start": 20.808,
+   "end": 21.125
+  },
+  {
+   "word": "Find",
+   "start": 21.692,
+   "end": 22.042
+  },
+  {
+   "word": "practical",
+   "start": 22.042,
+   "end": 22.458
+  },
+  {
+   "word": "phrase",
+   "start": 22.458,
+   "end": 22.758
+  },
+  {
+   "word": "swaps",
+   "start": 22.758,
+   "end": 23.175,
+   "pop": true
+  },
+  {
+   "word": "for",
+   "start": 23.175,
+   "end": 23.358
+  },
+  {
+   "word": "moments",
+   "start": 23.358,
+   "end": 23.558
+  },
+  {
+   "word": "like",
+   "start": 23.558,
+   "end": 23.808
+  },
+  {
+   "word": "this,",
+   "start": 23.808,
+   "end": 24.108
+  },
+  {
+   "word": "when",
+   "start": 24.108,
+   "end": 24.508
+  },
+  {
+   "word": "you're",
+   "start": 24.508,
+   "end": 24.758
+  },
+  {
+   "word": "too",
+   "start": 24.758,
+   "end": 24.842
+  },
+  {
+   "word": "overwhelmed",
+   "start": 24.842,
+   "end": 25.242,
+   "pop": true
+  },
+  {
+   "word": "to",
+   "start": 25.242,
+   "end": 25.542
+  },
+  {
+   "word": "find",
+   "start": 25.542,
+   "end": 25.708
+  },
+  {
+   "word": "the",
+   "start": 25.708,
+   "end": 25.825
+  },
+  {
+   "word": "words.",
+   "start": 25.825,
+   "end": 26.108
+  },
+  {
+   "word": "See",
+   "start": 26.283,
+   "end": 26.716
+  },
+  {
+   "word": "what's",
+   "start": 26.716,
+   "end": 26.933
+  },
+  {
+   "word": "inside",
+   "start": 26.933,
+   "end": 27.316
+  },
+  {
+   "word": "through",
+   "start": 27.316,
+   "end": 27.516
+  },
+  {
+   "word": "the",
+   "start": 27.516,
+   "end": 27.633
+  },
+  {
+   "word": "link",
+   "start": 27.633,
+   "end": 27.849
+  },
+  {
+   "word": "in",
+   "start": 27.849,
+   "end": 27.966
+  },
+  {
+   "word": "our",
+   "start": 27.966,
+   "end": 28.066
+  },
+  {
+   "word": "bio.",
+   "start": 28.066,
+   "end": 28.349
+  }
+ ],
+ "music": [
+  {
+   "start": 0.0,
+   "end": 3.767,
+   "mood": "tension",
+   "intensity": 0.3
+  },
+  {
+   "start": 3.767,
+   "end": 7.2,
+   "mood": "sad",
+   "intensity": 0.2
+  },
+  {
+   "start": 7.2,
+   "end": 13.384,
+   "mood": "calm",
+   "intensity": 0.1
+  },
+  {
+   "start": 13.384,
+   "end": 18.142,
+   "mood": "hopeful",
+   "intensity": 0.3
+  },
+  {
+   "start": 18.142,
+   "end": 21.642,
+   "mood": "mystery",
+   "intensity": 0.2
+  },
+  {
+   "start": 21.642,
+   "end": 30.665,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "notes": "Cut-down of examples/broken-cracker-v2-fast/plan.json (c01,c02,c09,c10,c11,c12,v2a,v2b,v2d) by tools/cutdown.py; voiceover sliced from the locked VO, no new lines.",
+ "retention": {
+  "max_gap_target": 1.6,
+  "max_gap": 1.5,
+  "worst_at": 28.93,
+  "events": 44,
+  "pops": 13,
+  "reframes": 0,
+  "whips": 2,
+  "style": "hard",
+  "cuts": 11
+ }
+}

@@ -18,7 +18,7 @@ catalog lacks, add it ONCE to the catalog/runtime (reusable, gallery-rendered, t
 6. Work on a branch; commit as `turbot-beep`; no PR unless asked.
 7. **Retention edit on every video (owner standard, Dec 2026): 1.2x speed + something changes on screen every 1-2 s.**
    Run `tools/speed_plan.py --factor 1.2` then `tools/retention_pass.py` before any preview. That gives one-word kinetic
-   captions with big gradient keyword pops, punch-in / punch-out / push reframes and whips on location changes; the pass
+   captions with big gradient keyword pops, **hard jump cuts every ~1.3 s** (speaker close-up / wide / listener reaction, default `--style hard`) and whip/zoom punches on location changes; the pass
    fails if any gap > 2.0 s. **Enforced:** `produce.py --mode preview|final` refuses a plan without `speed` ≥ 1.2,
    kinetic captions and a passing retention report (`--legacy-pace` only previews an old plan, never a final).
    Reference analysis and rules: `docs/creative-standard.md` § Retention editing.
@@ -46,6 +46,7 @@ python3 tools/produce.py --plan examples/<slug>-fast/plan.json --name <slug>-fas
 python3 tools/produce.py ... --mode stills --at 12.4,30.1      # spot checks
 python3 tools/produce.py ... --mode preview                    # 480p, full music/SFX/VO mix → projects/<slug>/out/
 python3 tools/produce.py ... --mode final                      # 720p; fails closed without verified product facts + real art
+python3 tools/cutdown.py --plan examples/<slug>-fast/plan.json --voice voiceover/<slug>-fast/voiceover.wav --keep c01,c02,c12,v2d:2.3 --name <slug>-10s   # 10 s / 30 s edits, then retention_pass + preview
 ```
 `--name` must not be a legacy hand-coded project (the compiler refuses to overwrite one). Use `CHROME_PATH=/opt/pw-browsers/chromium` in cloud containers (produce.py sets it).
 

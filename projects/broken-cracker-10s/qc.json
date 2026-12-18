@@ -1,0 +1,32 @@
+{
+ "video": "projects/broken-cracker-10s/out/The Broken Cracker 10s - preview 480p.mp4",
+ "kind": "preview",
+ "probe": {
+  "duration": 10.825,
+  "width": 480,
+  "height": 854,
+  "fps": 24.0,
+  "video_codec": "h264",
+  "audio": true,
+  "audio_codec": "aac"
+ },
+ "loudness": {
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs": -2.3
+ },
+ "black_segments": [],
+ "layout_warnings": [],
+ "render_seconds": 125.3,
+ "checks": {
+  "aspect_9x16": true,
+  "resolution": true,
+  "fps": true,
+  "duration": true,
+  "audio_stream": true,
+  "loudness_-14": true,
+  "no_clipping": true,
+  "no_long_black": true
+ },
+ "pass": true,
+ "time": "2026-12-18 06:41:52"
+}

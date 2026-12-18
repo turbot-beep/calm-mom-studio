@@ -91,7 +91,12 @@ def main():
     if peak > 0.95: mix = np.tanh(mix / peak * 1.2) / np.tanh(1.2) * 0.95
     raw = os.path.join(P, "build", "mix_raw.wav"); write_wav(raw, mix)
     out_wav = os.path.join(P, "build", "mix.wav"); lufs = cfg.get("loudness", -14)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11", "-ar", str(SR), out_wav], check=True)
+    # two-pass loudnorm: measure, then normalise linearly (single-pass drifts ~1-2 LU on short cut-downs)
+    an = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(an[an.rindex("{"):an.rindex("}") + 1])
+    ln = (f"loudnorm=I={lufs}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.75:attack=1:release=60:level=false")   # peak guard (AAC overshoot)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af", ln, "-ar", str(SR), out_wav], check=True)
     print(f"wrote {out_wav}  ({total:.1f}s, target {lufs} LUFS)")
     video = a.video or os.path.join(P, "build", "video_silent.mp4")
     if os.path.exists(video):

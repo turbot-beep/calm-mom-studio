@@ -61,11 +61,18 @@ picture or the text changes every ~1-1.5 s. What they do, and how the studio rep
 | one word at a time, centred over the subject, small white italic | `caption_style: "kinetic"` (`library/kinetic.js`) |
 | keyword lands huge with a yellow/pink/purple gradient, small lead-in word on top, next words run underneath | caption word `pop: true`, 1 per ~5 words, spread through the line (`tools/retention_pass.py`) |
 | punch-in / punch-out between takes, slow pushes | shot `reframes: [{at, z, kind: snap\|push}]`, leaning to the focus face |
-| motion-blur whip between locations | `transition: whip` (+ soft swish) on every location change without a set transition |
+| hard jump cuts to a new framing or the other face every ~1-1.5 s (third reference, Dec 2026: illustrated 9:16 explainer) | **default `--style hard`**: shot `reframes: [{at, z, kind: "cut", on?, dx?}]` + a short push after each cut; cycles speaker close-up / wide / listener reaction / recomposed medium, every cut changes zoom by ≥ 0.2 |
+| motion-blur whip between locations | `transition: whip` / `zoom` punch (alternating, .16 s, + soft swish) on every location change without a set transition |
 | pop-up cards / icons / UI beside the subject | existing stamps, props, product presentations; the CTA pill bumps every 1.5 s |
 | brisk delivery | `tools/speed_plan.py --factor 1.2` (pitch-preserving, re-rendered natively at 24 fps) |
 
 Rules: an on-screen change (cut, reframe, keyword pop, stamp, effect, product beat) at least every 1.8 s target / 2.0 s
 hard limit, and the picture itself (captions not counted) changes at least every 2.4 s. Never cover the product page or
 cover with captions (product shots put captions at `caption_y` 0.84). Never change the story, lines, cast or product art
-in the pass. Stamp shots (`captions: false`) carry their own text, so they get no kinetic words.
+in the pass. `--style soft` keeps the older eased punch-ins only. Stamp shots (`captions: false`) carry their own text, so they get no kinetic words.
+
+### Short cut-downs (10 s / 30 s)
+`tools/cutdown.py --keep id,id,...,v2d:2.3` builds a short edit from an approved fast plan: same shots, same locked
+voiceover sliced at shot boundaries (no new lines), cold-open shot marked `hook`, always ending on the CTA end card.
+Then run `retention_pass.py` and preview as usual. Current picks: 10 s = hook line + the phrase-swap dialogue + CTA;
+30 s = hook + "what if" turn + the swap + brand + product page + CTA.

@@ -159,11 +159,17 @@ function solveContacts(p, actors, t, dur) {
 // leaning toward the focus face so a punch-in always lands on it. z is relative to the shot's own framing.
 function reframe(cam, p, actors, t) {
   const list = p.reframes; if (!list || !list.length) return cam;
-  let z = 1; for (const r of list) { if (t < r.at) break; const len = r.kind === 'push' ? (r.duration ?? 1.2) : .12, u = clamp((t - r.at) / len); z = z + (r.z - z) * (r.kind === 'push' ? ease.inOut(u) : ease.out(u)); }
-  if (Math.abs(z - 1) < 1e-4) return cam;
-  const F = actors[p.focus] || Object.values(actors)[0], w = clamp(Math.abs(z - 1) / .25) * .55;
+  // kind 'cut' is a hard jump cut (no easing): new zoom, optionally a different face (`on`) and a sideways recompose (`dx`)
+  let z = 1, on = p.focus, dx = 0, cut = false;
+  for (const r of list) {
+    if (t < r.at) break;
+    if (r.kind === 'cut') { z = r.z; on = r.on || p.focus; dx = r.dx || 0; cut = true; continue; }
+    const len = r.kind === 'push' ? (r.duration ?? 1.2) : .12, u = clamp((t - r.at) / len); z = z + (r.z - z) * (r.kind === 'push' ? ease.inOut(u) : ease.out(u));
+  }
+  if (Math.abs(z - 1) < 1e-4 && !dx) return cam;
+  const F = actors[on] || actors[p.focus] || Object.values(actors)[0], w = cut ? clamp(Math.abs(z - 1) / .3) * .85 : clamp(Math.abs(z - 1) / .25) * .55;
   let x = cam.x, y = cam.y; if (F) { const h = headPos(F); x = lerp(x, h[0] - E.W / 2, w); y = lerp(y, h[1] - E.H * .45, w * .7); }
-  return { ...cam, z: cam.z * z, x, y };
+  return { ...cam, z: cam.z * z, x: x + dx * E.W / (cam.z * z), y };
 }
 function camera(p, actors, props, t, dur) {
   const type = p.camera || 'wide', still = (p.effects || []).some(e => e.id === 'stillness');

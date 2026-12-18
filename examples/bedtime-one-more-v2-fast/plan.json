@@ -102,10 +102,28 @@
    ],
    "reframes": [
     {
-     "at": 1.87,
-     "z": 1.06,
+     "at": 1.133,
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 1.143,
      "kind": "push",
-     "duration": 1.53
+     "z": 1.55,
+     "duration": 1.113
+    },
+    {
+     "at": 2.267,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.06
+    },
+    {
+     "at": 2.277,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.113
     }
    ]
   },
@@ -181,13 +199,28 @@
    ],
    "transition": {
     "type": "whip",
-    "dur": 0.22
+    "dur": 0.16
    },
    "sfx": [
     {
      "at": 0.0,
      "name": "swish",
      "gain": -20
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.783,
+     "kind": "cut",
+     "z": 1.3,
+     "on": "parent",
+     "dx": 0.05
+    },
+    {
+     "at": 0.793,
+     "kind": "push",
+     "z": 1.35,
+     "duration": 0.763
     }
    ]
   },
@@ -218,6 +251,20 @@
      "at": 0.083,
      "name": "phonebuzz",
      "gain": -12
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.683,
+     "kind": "cut",
+     "z": 1.28,
+     "dx": 0.06
+    },
+    {
+     "at": 0.693,
+     "kind": "push",
+     "z": 1.33,
+     "duration": 0.663
     }
    ]
   },
@@ -280,15 +327,33 @@
     }
    ],
    "transition": {
-    "type": "whip",
-    "dur": 0.22
+    "type": "zoom",
+    "dur": 0.16
    },
    "reframes": [
     {
-     "at": 1.8,
-     "z": 1.06,
+     "at": 1.033,
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 1.043,
      "kind": "push",
-     "duration": 1.3
+     "z": 1.55,
+     "duration": 1.013
+    },
+    {
+     "at": 2.067,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.06
+    },
+    {
+     "at": 2.077,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.013
     }
    ]
   },
@@ -352,6 +417,20 @@
      "facing": -1,
      "action": "refuse"
     }
+   ],
+   "reframes": [
+    {
+     "at": 0.659,
+     "kind": "cut",
+     "z": 1.55,
+     "on": "child"
+    },
+    {
+     "at": 0.669,
+     "kind": "push",
+     "z": 1.6,
+     "duration": 0.638
+    }
    ]
   },
   {
@@ -396,9 +475,39 @@
    ],
    "reframes": [
     {
-     "at": 2.2,
-     "z": 1.08,
-     "kind": "snap"
+     "at": 0.975,
+     "kind": "cut",
+     "z": 1.28,
+     "dx": 0.06
+    },
+    {
+     "at": 0.985,
+     "kind": "push",
+     "z": 1.33,
+     "duration": 0.955
+    },
+    {
+     "at": 1.95,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.05
+    },
+    {
+     "at": 1.96,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 0.955
+    },
+    {
+     "at": 2.925,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 2.935,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 0.955
     }
    ]
   },
@@ -431,9 +540,15 @@
    "reframes": [
     {
      "at": 1.208,
-     "z": 1.06,
+     "kind": "cut",
+     "z": 1.28,
+     "dx": 0.06
+    },
+    {
+     "at": 1.218,
      "kind": "push",
-     "duration": 1.209
+     "z": 1.33,
+     "duration": 1.188
     }
    ]
   },
@@ -470,6 +585,31 @@
      "duration": 1.331,
      "x": 0.5,
      "y": 0.3
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.883,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 0.893,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 0.863
+    },
+    {
+     "at": 1.767,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.05
+    },
+    {
+     "at": 1.777,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 0.863
     }
    ]
   },
@@ -522,10 +662,28 @@
    ],
    "reframes": [
     {
-     "at": 1.936,
-     "z": 1.06,
+     "at": 1.233,
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 1.243,
      "kind": "push",
-     "duration": 1.6
+     "z": 1.55,
+     "duration": 1.213
+    },
+    {
+     "at": 2.467,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": -0.06
+    },
+    {
+     "at": 2.477,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.213
     }
    ]
   },
@@ -583,15 +741,41 @@
    ],
    "reframes": [
     {
-     "at": 1.8,
-     "z": 1.16,
-     "kind": "snap"
+     "at": 1.191,
+     "kind": "cut",
+     "z": 1.55,
+     "on": "child"
     },
     {
-     "at": 3.283,
-     "z": 1.22,
+     "at": 1.201,
      "kind": "push",
-     "duration": 1.483
+     "z": 1.6,
+     "duration": 1.171
+    },
+    {
+     "at": 2.383,
+     "kind": "cut",
+     "z": 1.3,
+     "on": "parent",
+     "dx": 0.05
+    },
+    {
+     "at": 2.393,
+     "kind": "push",
+     "z": 1.35,
+     "duration": 1.171
+    },
+    {
+     "at": 3.574,
+     "kind": "cut",
+     "z": 1.0,
+     "dx": 0.06
+    },
+    {
+     "at": 3.584,
+     "kind": "push",
+     "z": 1.05,
+     "duration": 1.171
     }
    ]
   },
@@ -622,6 +806,20 @@
      "text": "SAME BEDTIME.",
      "style": "stamp",
      "y": 0.2
+    }
+   ],
+   "reframes": [
+    {
+     "at": 0.675,
+     "kind": "cut",
+     "z": 1.28,
+     "dx": 0.06
+    },
+    {
+     "at": 0.685,
+     "kind": "push",
+     "z": 1.33,
+     "duration": 0.655
     }
    ]
   },
@@ -758,8 +956,15 @@
    "reframes": [
     {
      "at": 0.95,
-     "z": 1.16,
-     "kind": "snap"
+     "kind": "cut",
+     "z": 1.5,
+     "on": "parent"
+    },
+    {
+     "at": 0.96,
+     "kind": "push",
+     "z": 1.55,
+     "duration": 0.93
     }
    ]
   },
@@ -858,13 +1063,26 @@
    ],
    "transition": {
     "type": "whip",
-    "dur": 0.22
+    "dur": 0.16
    },
    "sfx": [
     {
      "at": 0.0,
      "name": "swish",
      "gain": -20
+    }
+   ],
+   "reframes": [
+    {
+     "at": 1.134,
+     "kind": "cut",
+     "z": 1.42
+    },
+    {
+     "at": 1.144,
+     "kind": "push",
+     "z": 1.47,
+     "duration": 1.113
     }
    ]
   },
@@ -994,7 +1212,21 @@
    "transition": {
     "type": "dissolve",
     "dur": 0.25
-   }
+   },
+   "reframes": [
+    {
+     "at": 0.738,
+     "kind": "cut",
+     "z": 1.55,
+     "on": "child"
+    },
+    {
+     "at": 0.748,
+     "kind": "push",
+     "z": 1.6,
+     "duration": 0.717
+    }
+   ]
   },
   {
    "id": "v2d",
@@ -1864,12 +2096,14 @@
  "speed": 1.2,
  "caption_style": "kinetic",
  "retention": {
-  "max_gap_target": 1.8,
+  "max_gap_target": 1.6,
   "max_gap": 1.9,
   "worst_at": 46.33,
-  "events": 72,
+  "events": 85,
   "pops": 25,
-  "reframes": 8,
-  "whips": 3
+  "reframes": 0,
+  "whips": 3,
+  "style": "hard",
+  "cuts": 22
  }
 }

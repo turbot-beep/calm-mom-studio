@@ -10,7 +10,7 @@ import hashlib, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED = {
     "audio/dsp.py": "589d305d94d8acc3",
-    "audio/mix.py": "a48273c523b68c3b",
+    "audio/mix.py": "aabceafbbbe16328",
     "audio/music.py": "2fb3ce1df2fe5c7d",
     "audio/sfx.py": "c34ab99160a9d821",
     "engine/core.js": "cb84a01d65e347a9",

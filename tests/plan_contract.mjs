@@ -91,6 +91,23 @@ test('retention cuts: 1.2x, kinetic captions, an on-screen change at least every
 test('reframes and caption style are validated', () => {
   const p = load('examples/broken-cracker-v2-fast/plan.json'), base = path.join(root, 'examples/broken-cracker-v2-fast');
   const bad = [q => { q.caption_style = 'wild'; }, q => { q.shots[3].reframes = [{ at: 0, z: 3, kind: 'snap' }]; }, q => { q.shots[3].reframes = [{ at: .5, z: 1.1, kind: 'spin' }]; },
-    q => { q.shots[3].reframes = [{ at: .9, z: 1.1, kind: 'snap' }, { at: .2, z: 1, kind: 'snap' }]; }, q => { q.shots[3].caption_y = 2; }];
+    q => { q.shots[3].reframes = [{ at: .9, z: 1.1, kind: 'snap' }, { at: .2, z: 1, kind: 'snap' }]; }, q => { q.shots[3].caption_y = 2; },
+    q => { q.shots[3].reframes = [{ at: .5, z: 2.2, kind: 'cut' }]; }, q => { q.shots[3].reframes = [{ at: .5, z: 1.3, kind: 'cut', on: 'nobody' }]; },
+    q => { q.shots[3].reframes = [{ at: .5, z: 1.2, kind: 'snap', on: 'parent' }]; }, q => { q.shots[3].reframes = [{ at: .5, z: 1.3, kind: 'cut', dx: .9 }]; }];
   for (const m of bad) { const q = structuredClone(p); m(q); assert.throws(() => validatePlan(q, { base })); }
+  const ok = structuredClone(p); ok.shots[2].reframes = [{ at: .5, z: 1.5, kind: 'cut', on: 'child' }, { at: .51, z: 1.55, kind: 'push', duration: .6 }, { at: 1.2, z: 1, kind: 'cut', dx: -.06 }];
+  validatePlan(ok, { base });
+});
+test('hard-cut style and cut-downs: jump cuts every ~1.3 s, 10 s / 30 s edits keep locked lines and cast', () => {
+  for (const s of [...FAST, ...['broken-cracker', 'bedtime-one-more', 'park-goodbye'].flatMap(n => [`${n}-10s`, `${n}-30s`])]) {
+    const p = load(`examples/${s}/plan.json`); validatePlan(p, { base: path.join(root, `examples/${s}`) });
+    assert.equal(p.retention.style, 'hard', s); assert.ok(p.retention.max_gap <= 2.0, s);
+    assert.ok(p.shots.some(x => x.reframes?.some(r => r.kind === 'cut')), `${s} has jump cuts`);
+  }
+  for (const [n, lim] of [['10s', 12], ['30s', 32]]) for (const b of ['broken-cracker', 'bedtime-one-more', 'park-goodbye']) {
+    const p = load(`examples/${b}-${n}/plan.json`), src = load(`examples/${b}-v2-fast/plan.json`);
+    assert.ok(p.duration <= lim, `${b}-${n} is ${p.duration}s`); assert.equal(p.shots.at(-1).product?.kind, 'end_card', `${b}-${n} ends on the CTA card`);
+    for (const x of p.shots) assert.ok(src.shots.some(y => y.line === x.line), `${b}-${n} line "${x.line}" comes from the approved video`);
+    assert.deepEqual(familyFor(p.sequence, p.needs || {}), familyFor(src.sequence, src.needs || {}), `${b}-${n} keeps the cast`);
+  }
 });
