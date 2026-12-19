@@ -1,0 +1,924 @@
+{
+ "version": 2,
+ "title": "The Broken Cracker - Part 1",
+ "sequence": 3,
+ "template": "wrong_right_demo",
+ "needs": {
+  "parent": "mother",
+  "child": "girl"
+ },
+ "duration": 33.356,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "music": [
+  {
+   "start": 0,
+   "end": 9.2,
+   "mood": "tension",
+   "intensity": 0.4
+  },
+  {
+   "start": 9.2,
+   "end": 10.9,
+   "mood": "mystery",
+   "intensity": 0.2
+  },
+  {
+   "start": 10.9,
+   "end": 22.6,
+   "mood": "hopeful",
+   "intensity": 0.35
+  },
+  {
+   "start": 22.6,
+   "end": 30,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 2.98,
+   "line": "It's one cracker! Why are you crying?!",
+   "speaker": "mother",
+   "beat": "hook",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 2
+   },
+   "emotion": "tension",
+   "camera": "reaction",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "explain_hard",
+     "speaking": true,
+     "expressions": [
+      [
+       0,
+       "angry"
+      ],
+      [
+       1.6,
+       "frustrated"
+      ]
+     ]
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "props": [
+    {
+     "id": "broken_cracker",
+     "x": 0.62,
+     "y": 0.8,
+     "size": 0.12
+    }
+   ],
+   "effects": [],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    },
+    {
+     "text": "IT'S ONE CRACKER!",
+     "style": "shout",
+     "actor": "parent",
+     "at": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "cracker_snap",
+     "gain": -4
+    },
+    {
+     "at": 0.358,
+     "name": "riser",
+     "gain": -14
+    },
+    {
+     "at": 0.05,
+     "name": "impact",
+     "gain": -12
+    }
+   ],
+   "amb": {
+    "name": "roomtone",
+    "gain": -24
+   }
+  },
+  {
+   "id": "s02",
+   "start": 2.98,
+   "end": 4.5,
+   "line": "But it broke!",
+   "speaker": "daughter",
+   "beat": "hook",
+   "set": "kitchen",
+   "emotion": "tension",
+   "camera": "close_up",
+   "focus": "child",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "frustrated",
+     "expression": "angry"
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 4.5,
+   "end": 5.92,
+   "line": "I don't have time for this!",
+   "speaker": "mother",
+   "beat": "wall",
+   "set": "kitchen",
+   "set_options": {
+    "clutter": 2
+   },
+   "emotion": "exhaustion",
+   "camera": "reaction",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "frustrated",
+     "expression": "upset",
+     "speaking": true
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "effects": [
+    {
+     "id": "overwhelm",
+     "at": 0.142,
+     "duration": 1.268
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    },
+    {
+     "text": "I DON'T HAVE TIME!",
+     "style": "shout",
+     "actor": "parent",
+     "at": 0.05
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 5.92,
+   "end": 9.12,
+   "line": "She wasn't a bad mom. She was a tired one.",
+   "beat": "wall",
+   "set": "kitchen",
+   "emotion": "exhaustion",
+   "camera": "close_up",
+   "focus": "parent",
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "exhausted_sigh",
+     "expression": "exhausted"
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "sniffle"
+    }
+   ],
+   "effects": [
+    {
+     "id": "stillness",
+     "at": 0.0
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 9.12,
+   "end": 10.82,
+   "line": "So let's rewind.",
+   "beat": "epiphany",
+   "set": "kitchen",
+   "emotion": "realization",
+   "camera": "wide",
+   "captions": false,
+   "actors": [
+    {
+     "id": "parent",
+     "anchor": "left",
+     "action": "exhausted_sigh"
+    },
+    {
+     "id": "child",
+     "anchor": "right",
+     "facing": -1,
+     "action": "cry"
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    },
+    {
+     "text": "REWIND.",
+     "style": "stamp",
+     "y": 0.3,
+     "at": 0.2
+    }
+   ],
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "glitch",
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 10.82,
+   "end": 13.58,
+   "line": "You wanted it whole. That's so disappointing.",
+   "speaker": "mother",
+   "beat": "demonstration",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.3,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.34,
+     "y": 0.86,
+     "action": "kneel_open",
+     "expression": "gentle",
+     "speaking": true
+    },
+    {
+     "id": "child",
+     "x": 0.66,
+     "y": 0.86,
+     "facing": -1,
+     "action": "cry",
+     "look_at": "parent"
+    }
+   ],
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 13.58,
+   "end": 15.2,
+   "line": "It's ruined.",
+   "speaker": "daughter",
+   "beat": "demonstration",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "close_up",
+   "focus": "child",
+   "warmth": 0.4,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.36,
+     "y": 0.86,
+     "action": "kneel_open",
+     "expression": "tender"
+    },
+    {
+     "id": "child",
+     "x": 0.64,
+     "y": 0.86,
+     "facing": -1,
+     "action": "sniffle"
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 15.2,
+   "end": 19.36,
+   "line": "I know. I'm right here.",
+   "speaker": "mother",
+   "beat": "transformation",
+   "set": "kitchen",
+   "emotion": "connection",
+   "camera": "two_shot",
+   "warmth": 0.8,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.86,
+     "speaking": true
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hug_offer_accept",
+     "a": "parent",
+     "b": "child"
+    }
+   ],
+   "effects": [
+    {
+     "id": "warm_bloom",
+     "at": 0.768,
+     "duration": 2.881
+    },
+    {
+     "id": "heart",
+     "at": 1.92
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    }
+   ],
+   "sfx": [
+    {
+     "at": 1.536,
+     "name": "fabric_rustle",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 19.36,
+   "end": 23.64,
+   "line": "Same cracker. Same tired mom. Different ending.",
+   "beat": "transformation",
+   "set": "kitchen",
+   "emotion": "joy",
+   "camera": "two_shot",
+   "warmth": 1,
+   "captions": false,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.86
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.86
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hug_offer_accept",
+     "a": "parent",
+     "b": "child",
+     "phase": 0.9
+    }
+   ],
+   "texts": [
+    {
+     "text": "PART 1 \u00b7 THE BROKEN CRACKER",
+     "style": "pill",
+     "y": 0.07
+    },
+    {
+     "text": "DIFFERENT ENDING.",
+     "style": "stamp",
+     "y": 0.18,
+     "at": 2.147
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.268,
+     "name": "shimmer",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 23.64,
+   "end": 27.84,
+   "line": "Parents Are Pals made The Calm Mom Cheat Code for moments like this.",
+   "beat": "product_bridge",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "product": {
+    "kind": "brand"
+   },
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "sfx": [
+    {
+     "at": 0.125,
+     "name": "soft_reveal",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 27.84,
+   "end": 33.356,
+   "line": "Part two is bedtime. See what's inside through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "end_card"
+   },
+   "transition": {
+    "type": "dissolve",
+    "dur": 0.35
+   },
+   "texts": [
+    {
+     "text": "NEXT: PART 2 \u00b7 ONE MORE \u2192",
+     "style": "pill",
+     "y": 0.93
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.271,
+     "name": "soft_reveal",
+     "gain": -14
+    },
+    {
+     "at": 2.035,
+     "name": "pop",
+     "gain": -16
+    }
+   ]
+  }
+ ],
+ "notes": "Series format v1 (Dec 2026 references): cold-open on the snap, no-shame wall line, rewind, the swap, part-series end. | aligned to voiceover/broken-cracker-part1/voiceover.wav (33.356s, 10 anchors)",
+ "words": [
+  {
+   "word": "It's",
+   "start": 0.0,
+   "end": 0.18
+  },
+  {
+   "word": "one",
+   "start": 0.18,
+   "end": 0.38
+  },
+  {
+   "word": "cracker!",
+   "start": 0.38,
+   "end": 0.88
+  },
+  {
+   "word": "Why",
+   "start": 1.54,
+   "end": 1.84
+  },
+  {
+   "word": "are",
+   "start": 1.84,
+   "end": 1.96
+  },
+  {
+   "word": "you",
+   "start": 1.96,
+   "end": 2.06
+  },
+  {
+   "word": "crying?!",
+   "start": 2.06,
+   "end": 2.44
+  },
+  {
+   "word": "But",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "word": "it",
+   "start": 3.28,
+   "end": 3.4
+  },
+  {
+   "word": "broke!",
+   "start": 3.4,
+   "end": 3.86
+  },
+  {
+   "word": "I",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "word": "don't",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "word": "have",
+   "start": 4.8,
+   "end": 4.92
+  },
+  {
+   "word": "time",
+   "start": 4.92,
+   "end": 5.14
+  },
+  {
+   "word": "for",
+   "start": 5.14,
+   "end": 5.3
+  },
+  {
+   "word": "this!",
+   "start": 5.3,
+   "end": 5.54
+  },
+  {
+   "word": "She",
+   "start": 5.98,
+   "end": 6.24
+  },
+  {
+   "word": "wasn't",
+   "start": 6.24,
+   "end": 6.56
+  },
+  {
+   "word": "a",
+   "start": 6.56,
+   "end": 6.66
+  },
+  {
+   "word": "bad",
+   "start": 6.66,
+   "end": 6.94
+  },
+  {
+   "word": "mom.",
+   "start": 6.94,
+   "end": 7.22
+  },
+  {
+   "word": "She",
+   "start": 7.66,
+   "end": 7.76
+  },
+  {
+   "word": "was",
+   "start": 7.76,
+   "end": 7.9
+  },
+  {
+   "word": "a",
+   "start": 7.9,
+   "end": 8.04
+  },
+  {
+   "word": "tired",
+   "start": 8.04,
+   "end": 8.28
+  },
+  {
+   "word": "one.",
+   "start": 8.28,
+   "end": 8.62
+  },
+  {
+   "word": "So",
+   "start": 9.18,
+   "end": 9.4
+  },
+  {
+   "word": "let's",
+   "start": 9.4,
+   "end": 9.78
+  },
+  {
+   "word": "rewind.",
+   "start": 9.78,
+   "end": 10.16
+  },
+  {
+   "word": "You",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "word": "wanted",
+   "start": 11.04,
+   "end": 11.22
+  },
+  {
+   "word": "it",
+   "start": 11.22,
+   "end": 11.38
+  },
+  {
+   "word": "whole.",
+   "start": 11.38,
+   "end": 11.66
+  },
+  {
+   "word": "That's",
+   "start": 11.82,
+   "end": 12.04
+  },
+  {
+   "word": "so",
+   "start": 12.04,
+   "end": 12.24
+  },
+  {
+   "word": "disappointing.",
+   "start": 12.24,
+   "end": 12.74
+  },
+  {
+   "word": "It's",
+   "start": 13.64,
+   "end": 14.2
+  },
+  {
+   "word": "ruined.",
+   "start": 14.2,
+   "end": 14.58
+  },
+  {
+   "word": "I",
+   "start": 15.26,
+   "end": 15.52
+  },
+  {
+   "word": "know.",
+   "start": 15.52,
+   "end": 15.68
+  },
+  {
+   "word": "I'm",
+   "start": 15.68,
+   "end": 15.84
+  },
+  {
+   "word": "right",
+   "start": 15.84,
+   "end": 15.98
+  },
+  {
+   "word": "here.",
+   "start": 15.98,
+   "end": 16.26
+  },
+  {
+   "word": "Same",
+   "start": 19.42,
+   "end": 19.74
+  },
+  {
+   "word": "cracker.",
+   "start": 19.74,
+   "end": 20.32
+  },
+  {
+   "word": "Same",
+   "start": 20.8,
+   "end": 21.12
+  },
+  {
+   "word": "tired",
+   "start": 21.12,
+   "end": 21.48
+  },
+  {
+   "word": "mom.",
+   "start": 21.48,
+   "end": 21.82
+  },
+  {
+   "word": "Different",
+   "start": 22.44,
+   "end": 22.7
+  },
+  {
+   "word": "ending.",
+   "start": 22.7,
+   "end": 23.12
+  },
+  {
+   "word": "Parents",
+   "start": 23.7,
+   "end": 23.98
+  },
+  {
+   "word": "Are",
+   "start": 23.98,
+   "end": 24.16
+  },
+  {
+   "word": "Pals",
+   "start": 24.16,
+   "end": 24.56
+  },
+  {
+   "word": "made",
+   "start": 24.56,
+   "end": 24.9
+  },
+  {
+   "word": "The",
+   "start": 24.9,
+   "end": 25.06
+  },
+  {
+   "word": "Calm",
+   "start": 25.06,
+   "end": 25.34
+  },
+  {
+   "word": "Mom",
+   "start": 25.34,
+   "end": 25.64
+  },
+  {
+   "word": "Cheat",
+   "start": 25.64,
+   "end": 25.94
+  },
+  {
+   "word": "Code",
+   "start": 25.94,
+   "end": 26.28
+  },
+  {
+   "word": "for",
+   "start": 26.28,
+   "end": 26.48
+  },
+  {
+   "word": "moments",
+   "start": 26.48,
+   "end": 26.78
+  },
+  {
+   "word": "like",
+   "start": 26.78,
+   "end": 27.04
+  },
+  {
+   "word": "this.",
+   "start": 27.04,
+   "end": 27.4
+  },
+  {
+   "word": "Part",
+   "start": 27.9,
+   "end": 28.1
+  },
+  {
+   "word": "two",
+   "start": 28.1,
+   "end": 28.42
+  },
+  {
+   "word": "is",
+   "start": 28.42,
+   "end": 28.62
+  },
+  {
+   "word": "bedtime.",
+   "start": 28.62,
+   "end": 28.94
+  },
+  {
+   "word": "See",
+   "start": 28.94,
+   "end": 29.74
+  },
+  {
+   "word": "what's",
+   "start": 29.74,
+   "end": 30.08
+  },
+  {
+   "word": "inside",
+   "start": 30.08,
+   "end": 30.5
+  },
+  {
+   "word": "through",
+   "start": 30.5,
+   "end": 30.72
+  },
+  {
+   "word": "the",
+   "start": 30.72,
+   "end": 30.86
+  },
+  {
+   "word": "link",
+   "start": 30.86,
+   "end": 31.08
+  },
+  {
+   "word": "in",
+   "start": 31.08,
+   "end": 31.2
+  },
+  {
+   "word": "our",
+   "start": 31.2,
+   "end": 31.32
+  },
+  {
+   "word": "bio.",
+   "start": 31.32,
+   "end": 31.62
+  }
+ ]
+}

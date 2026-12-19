@@ -297,7 +297,7 @@ export const EMOTIONS = {
   joy: ['#fbeccb', '#efd7a8', '#cdb58a', '#ffd27a', .08],
 };
 export const EFFECTS = ['overwhelm', 'emotional_scale', 'crack', 'warm_bloom', 'tally', 'clock_tick', 'fading_words', 'breath', 'heart', 'spotlight', 'stillness'];
-export const TEXT_STYLES = ['title', 'pill', 'stamp', 'caption_card', 'speech'];
+export const TEXT_STYLES = ['title', 'pill', 'stamp', 'caption_card', 'speech', 'shout'];
 export const STORY_BEATS = ['hook', 'identification', 'wall', 'epiphany', 'demonstration', 'transformation', 'product_bridge', 'cta'];
 export const PRESENTATIONS = ['cover', 'stack', 'sample_page', 'cheat_sheet', 'fridge_cards', 'repair_guide', 'count_up', 'cta', 'brand', 'end_card'];
 export const SPEAKERS = ['narrator', 'mother', 'father', 'son', 'daughter'];

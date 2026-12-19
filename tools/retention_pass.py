@@ -24,7 +24,7 @@ a = ap.parse_args(); plan = json.loads(a.plan.read_text()); G = a.max_gap; VG = 
 STOP = set("""a an the and or but so if of to in on at for with from by as is are was were be been being it its it's this that
 these those i i'm me my we our you you're your he his him she her they them their what when where why how who which not no
 just than then too very can could would should will do does did don't didn't have has had there here into out up down
-over about after before again more most some any all every one two same simply only even let's that's what's she'd he'd getting like instead""".split())
+over about after before again more most some any all every one two same simply only even let's that's what's she'd he'd getting like instead wasn't isn't""".split())
 POWER = {"meltdown": 3, "patience": 3, "overwhelmed": 3, "understood": 3, "lowered": 2, "disappointing": 2, "connection": 3,
          "battle": 3, "ready": 2, "feeling": 2, "snuggle": 2, "ending": 2, "tired": 2, "goodbye": 3, "choice": 3, "defying": 3,
          "fun": 2, "slide": 2, "cheat": 1, "calm": 3, "swaps": 3, "boundary": 3, "transitions": 3, "inside": 2, "bio": 1,

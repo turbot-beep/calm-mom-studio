@@ -1,0 +1,68 @@
+[
+ {
+  "id": "s01",
+  "start": 0,
+  "voice": "mother",
+  "text": "It's one cracker! Why are you crying?!"
+ },
+ {
+  "id": "s02",
+  "start": 2.6,
+  "voice": "daughter",
+  "text": "But it broke!"
+ },
+ {
+  "id": "s03",
+  "start": 3.9,
+  "voice": "mother",
+  "text": "I don't have time for this!"
+ },
+ {
+  "id": "s04",
+  "start": 6.0,
+  "voice": "narrator",
+  "text": "She wasn't a bad mom. She was a tired one."
+ },
+ {
+  "id": "s05",
+  "start": 9.2,
+  "voice": "narrator",
+  "text": "So let's rewind."
+ },
+ {
+  "id": "s06",
+  "start": 10.9,
+  "voice": "mother",
+  "text": "You wanted it whole. That's so disappointing."
+ },
+ {
+  "id": "s07",
+  "start": 13.9,
+  "voice": "daughter",
+  "text": "It's ruined."
+ },
+ {
+  "id": "s08",
+  "start": 15.2,
+  "voice": "mother",
+  "text": "I know. I'm right here."
+ },
+ {
+  "id": "s09",
+  "start": 19.4,
+  "voice": "narrator",
+  "text": "Same cracker. Same tired mom. Different ending."
+ },
+ {
+  "id": "s10",
+  "start": 22.6,
+  "voice": "narrator",
+  "text": "Parents Are Pals made The Calm Mom Cheat Code for moments like this."
+ },
+ {
+  "id": "s11",
+  "start": 26.0,
+  "voice": "narrator",
+  "text": "Part two is bedtime. See what's inside through the link in our bio."
+ }
+]

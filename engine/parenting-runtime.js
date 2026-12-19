@@ -255,6 +255,14 @@ function overlayText(g, x, t, actors, cam) {
       const bx = clamp(hp[0] - w / 2, W * .04, W * .96 - w), by = Math.max(H * .06, hp[1] - unit() * .2 * cam.z - h);
       g.save(); g.globalAlpha *= a; rr(g, bx, by, w, h, h * .35); g.fillStyle = '#fffaf2'; g.fill(); g.beginPath(); g.moveTo(clamp(hp[0], bx + 20, bx + w - 20) - 12, by + h - 2); g.lineTo(hp[0], by + h + 22); g.lineTo(clamp(hp[0], bx + 20, bx + w - 20) + 12, by + h - 2); g.fill();
       lines.forEach((l, i) => text(g, l, bx + w / 2, by + size * .95 + i * size * 1.25, { size, color: '#2a1a1e', font: FONTS.ui, weight: 900 })); g.restore(); break; }
+    // shout: a jagged red burst for a parent's snap (series cold open); pops in, then jitters while it is on screen
+    case 'shout': { const A = actors[x.actor]; if (!A) break; const hp = toScreen(cam, headPos(A)), size = unit() * .048, lines = wrapLines(g, x.text, size, W * .56), w = Math.min(W * .78, Math.max(...lines.map(l => measure(g, l, size, FONTS.title, 700))) + size * 2.2), h = lines.length * size * 1.2 + size * 1.6;
+      const cx = clamp(hp[0], W * .04 + w / 2, W * .96 - w / 2), cy = Math.max(H * .12 + h / 2, hp[1] - unit() * .2 * cam.z - h / 2), pop = 1 + .35 * (1 - ease.outBack(clamp(lt / .25))), jit = Math.sin(lt * 47) * unit() * .004;
+      g.save(); g.globalAlpha *= a; g.translate(cx + jit, cy - jit); g.scale(pop, pop); g.rotate(-.03);
+      const spikes = 18, burst = (k) => { g.beginPath(); for (let i = 0; i <= spikes * 2; i++) { const ang = i / (spikes * 2) * Math.PI * 2, r = i % 2 ? 1 : 1.16 + .06 * Math.sin(i * 2.3); g.lineTo(Math.cos(ang) * (w / 2) * r * k, Math.sin(ang) * (h / 2) * r * k); } g.closePath(); };
+      burst(1.04); g.fillStyle = '#2a1a1e'; g.fill(); burst(1); g.fillStyle = '#e0473a'; g.fill();
+      g.beginPath(); g.moveTo(-w * .08, h * .45); g.lineTo(hp[0] - cx, hp[1] - cy - unit() * .04); g.lineTo(w * .06, h * .45); g.fillStyle = '#e0473a'; g.fill();
+      lines.forEach((l, i) => text(g, l, 0, -((lines.length - 1) * size * 1.2) / 2 + i * size * 1.2, { size, color: '#fff6ea', font: FONTS.title, weight: 700, glow: 6, glowColor: 'rgba(40,10,10,.6)' })); g.restore(); break; }
   }
 }
 

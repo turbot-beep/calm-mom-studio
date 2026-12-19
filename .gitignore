@@ -57,3 +57,6 @@ projects/park-goodbye-10s/*
 projects/park-goodbye-30s/*
 !projects/park-goodbye-30s/out/
 !projects/park-goodbye-30s/qc.json
+projects/broken-cracker-part1-fast/*
+!projects/broken-cracker-part1-fast/out/
+!projects/broken-cracker-part1-fast/qc.json

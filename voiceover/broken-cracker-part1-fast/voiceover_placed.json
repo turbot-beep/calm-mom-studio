@@ -1,0 +1,79 @@
+[
+ {
+  "id": "s01",
+  "start": 0.0,
+  "voice": "mother",
+  "text": "It's one cracker! Why are you crying?!",
+  "actual": 0.0
+ },
+ {
+  "id": "s02",
+  "start": 2.167,
+  "voice": "daughter",
+  "text": "But it broke!",
+  "actual": 2.583
+ },
+ {
+  "id": "s03",
+  "start": 3.25,
+  "voice": "mother",
+  "text": "I don't have time for this!",
+  "actual": 3.842
+ },
+ {
+  "id": "s04",
+  "start": 5.0,
+  "voice": "narrator",
+  "text": "She wasn't a bad mom. She was a tired one.",
+  "actual": 5.083
+ },
+ {
+  "id": "s05",
+  "start": 7.667,
+  "voice": "narrator",
+  "text": "So let's rewind.",
+  "actual": 7.667
+ },
+ {
+  "id": "s06",
+  "start": 9.083,
+  "voice": "mother",
+  "text": "You wanted it whole. That's so disappointing.",
+  "actual": 9.086
+ },
+ {
+  "id": "s07",
+  "start": 11.583,
+  "voice": "daughter",
+  "text": "It's ruined.",
+  "actual": 11.583
+ },
+ {
+  "id": "s08",
+  "start": 12.667,
+  "voice": "mother",
+  "text": "I know. I'm right here.",
+  "actual": 12.806
+ },
+ {
+  "id": "s09",
+  "start": 16.167,
+  "voice": "narrator",
+  "text": "Same cracker. Same tired mom. Different ending.",
+  "actual": 16.167
+ },
+ {
+  "id": "s10",
+  "start": 18.833,
+  "voice": "narrator",
+  "text": "Parents Are Pals made The Calm Mom Cheat Code for moments like this.",
+  "actual": 19.746
+ },
+ {
+  "id": "s11",
+  "start": 21.667,
+  "voice": "narrator",
+  "text": "Part two is bedtime. See what's inside through the link in our bio.",
+  "actual": 23.275
+ }
+]

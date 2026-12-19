@@ -442,7 +442,8 @@
     "pill",
     "stamp",
     "caption_card",
-    "speech"
+    "speech",
+    "shout"
   ],
   "story_beats": [
     "hook",

@@ -125,8 +125,8 @@ export function validatePlan(plan, { final = false, base = null, product = null 
     for (const [j, x] of array(s.texts || [], w + '.texts', 8).entries()) {
       const xw = `${w}.texts[${j}]`; need(x, xw); allowed(x, ['text', 'style', 'at', 'until', 'y', 'actor', 'color', 'size', 'rot'], xw); string(x.text, xw + '.text', 140);
       opt(x, 'style', v => choose(v, TEXT_STYLES, xw + '.style')); opt(x, 'at', v => T(v, xw + '.at')); opt(x, 'until', v => T(v, xw + '.until')); opt(x, 'y', v => num(v, xw + '.y', .03, .95)); opt(x, 'color', v => color(v, xw + '.color'));
-      if ((x.style || 'title') === 'speech' && !seen.has(x.actor)) fail(xw, 'speech text needs a visible actor');
-      if (capsHere && (x.style || 'title') !== 'speech' && (x.y ?? .17) > CAPTION_BAND[0] && (x.y ?? .17) < CAPTION_BAND[1]) fail(xw, `y ${x.y} overlaps the caption band ${CAPTION_BAND.join('–')}; move it or set captions:false on this shot`);
+      if (['speech', 'shout'].includes(x.style || 'title') && !seen.has(x.actor)) fail(xw, `${x.style} text needs a visible actor`);
+      if (capsHere && !['speech', 'shout'].includes(x.style || 'title') && (x.y ?? .17) > CAPTION_BAND[0] && (x.y ?? .17) < CAPTION_BAND[1]) fail(xw, `y ${x.y} overlaps the caption band ${CAPTION_BAND.join('–')}; move it or set captions:false on this shot`);
     }
     opt(s, 'headline', v => string(v, w + '.headline', 120)); opt(s, 'headline_y', v => num(v, w + '.headline_y', .05, .70)); opt(s, 'headline_size', v => num(v, w + '.headline_size', .025, .075));
     if (s.transition) { need(s.transition, w + '.transition'); allowed(s.transition, ['type', 'dur', 'dir', 'x', 'y'], w + '.transition'); choose(s.transition.type, TRANSITIONS, w + '.transition.type'); num(s.transition.dur ?? 0, w + '.transition.dur', 0, Math.min(1.5, d)); opt(s.transition, 'dir', v => choose(v, [-1, 1], w + '.transition.dir')); }

@@ -22,6 +22,9 @@ catalog lacks, add it ONCE to the catalog/runtime (reusable, gallery-rendered, t
    fails if any gap > 2.0 s. **Enforced:** `produce.py --mode preview|final` refuses a plan without `speed` ≥ 1.2,
    kinetic captions and a passing retention report (`--legacy-pace` only previews an old plan, never a final).
    Reference analysis and rules: `docs/creative-standard.md` § Retention editing.
+8. **Series format (owner standard, Dec 2026):** every video is a numbered part that cold-opens on the parent's snap
+   (dialogue, no narrator first), rewinds, lands the swap with the emotion turned up, and ends with a named next part
+   + link in bio. 30 s is the main cut. No shame: the upset parent is tired, never a villain. See `docs/series-format.md`.
 
 ## The aitrends-2d-studio plugin skills
 `make-2d-video` / `render-video` / `new-video` teach hand-written per-shot JS. **For Calm Mom / parenting videos in
