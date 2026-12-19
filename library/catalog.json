@@ -437,7 +437,9 @@
     "breath",
     "heart",
     "spotlight",
-    "stillness"
+    "stillness",
+    "smash",
+    "jolt"
   ],
   "text_styles": [
     "title",
@@ -534,7 +536,8 @@
     "page_turn",
     "soft_reveal",
     "birds",
-    "playground"
+    "playground",
+    "glass_smash"
   ],
   "ambience": [
     "rain",
@@ -545,7 +548,8 @@
     "hum",
     "bath_water",
     "birds",
-    "playground"
+    "playground",
+    "glass_smash"
   ],
   "story_templates": [
     "anticipation_to_reframe",

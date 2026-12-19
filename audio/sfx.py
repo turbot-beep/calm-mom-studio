@@ -49,6 +49,22 @@ def impact(dur=2.5, seed=3, pitch=1.0, **_):
     return normalize(reverb(fade(x, 0, 0.3), 2.6, 0.35, seed), -1)
 
 
+@sfx("ceramic / glass smash: hard crack, shards bursting and skittering across the floor", 1.8)
+def glass_smash(dur=1.8, seed=46, pitch=1.0, **_):
+    n = secs(dur); r = rng(seed); t = t_axis(n)
+    x = _thump(n, 160 * pitch, 50 * pitch, 0.09, 1.0, seed) * 0.9                       # the body hitting the floor
+    x += hp(noise(n, seed), 1800) * expdec(n, 0.035) * 1.4 + bp(noise(n, seed + 1), 600, 5000) * expdec(n, 0.08) * 0.8   # crack
+    for k in range(70):                                                                   # shards: short bright pings, densest at first
+        at = (r.random() ** 2.2) * (dur * 0.75); i0 = secs(at); L = secs(0.03 + r.random() * 0.12)
+        if i0 + L >= n: continue
+        f = (2200 + r.random() * 6000) * pitch; tt = np.arange(L) / SR
+        ping = np.sin(2 * np.pi * f * tt) * np.exp(-tt / (0.01 + r.random() * 0.03)) * (0.25 + 0.75 * r.random()) * (1 - at / dur) ** 1.5
+        x[i0:i0 + L] += ping
+    sk = bp(noise(n, seed + 2), 2500, 9000) * np.clip(1 - t / (dur * 0.8), 0, 1) ** 2 * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t) ** 2) * 0.35   # skitter
+    x += sk * (t > 0.05)
+    return normalize(reverb(fade(stereo(x, 0, 0.5), 0, 0.25), 1.2, 0.18, seed), -1)
+
+
 @sfx("punchy short hit (body hit, ball strike, door slam)", 0.6)
 def hit(dur=0.6, seed=4, pitch=1.0, **_):
     n = secs(dur); x = _thump(n, 180 * pitch, 55 * pitch, 0.12, 0.6, seed) + bp(noise(n, seed), 800, 4000) * expdec(n, 0.03) * 0.8

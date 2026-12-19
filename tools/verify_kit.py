@@ -12,7 +12,7 @@ EXPECTED = {
     "audio/dsp.py": "589d305d94d8acc3",
     "audio/mix.py": "aabceafbbbe16328",
     "audio/music.py": "2fb3ce1df2fe5c7d",
-    "audio/sfx.py": "c34ab99160a9d821",
+    "audio/sfx.py": "a1ab39f38e5fe67a",
     "engine/core.js": "cb84a01d65e347a9",
     "engine/fx2d.js": "d09f93f6d44366fa",
     "engine/player.js": "44507357da53e5ee",

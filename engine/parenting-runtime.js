@@ -236,6 +236,22 @@ function effect(g, e, t, dur, actors, cam) {
     case 'breath': breathPuff(g, hs[0] + (A?.facing ?? 1) * 30, hs[1] + 10, t, at); break;
     case 'heart': crayon(g, heartPts(pos[0], pos[1], (e.size ?? 3.2) * ease.outBack(clamp(u * 2))), { w: 7, color: '#ff7a8a', p: ease.out(clamp(u * 2)), seed: 4 }); break;
     case 'spotlight': { g.save(); const gr = g.createRadialGradient(hs[0], hs[1], unit() * .12, hs[0], hs[1], unit() * .7); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(10,8,16,${.55 * I * ease.out(clamp(u * 3))})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); break; }
+    // smash: something precious hits the floor. White flash, impact burst, shards flying out under gravity, dust;
+    // the camera shake is applied in drawScene (smashShake) so the whole picture jolts.
+    case 'smash': { const k = t - at, r = rng0(e.seed ?? 9), col = e.color || '#3f78a8', S = unit();
+      if (k < .14) { g.save(); g.globalAlpha = .75 * (1 - k / .14) * I; g.fillStyle = '#fffaf0'; g.fillRect(0, 0, W, H); g.restore(); }
+      if (k < .32) { const q = ease.out(k / .32); g.save(); g.globalAlpha = 1 - k / .32; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + r() * .3, r0 = S * (.04 + .1 * q), r1 = S * (.09 + .22 * q) * (.7 + .5 * r());
+        seg(g, [[pos[0] + Math.cos(a) * r0, pos[1] + Math.sin(a) * r0 * .7], [pos[0] + Math.cos(a) * r1, pos[1] + Math.sin(a) * r1 * .7]], S * .008, i % 2 ? '#fff3d6' : '#2a1a1e'); } g.restore(); }
+      for (let i = 0; i < 22; i++) { const a = -Math.PI * (.08 + .84 * r()), v = S * (.5 + 1.1 * r()) * I, life = .7 + .5 * r(), sz = S * (.008 + .016 * r()), spin = (r() - .5) * 18;
+        if (k > life) continue; const x = pos[0] + Math.cos(a) * v * k, y = pos[1] + Math.sin(a) * v * k + .5 * S * 3.2 * k * k, floor = pos[1] + S * .02;
+        g.save(); g.globalAlpha = Math.min(1, (life - k) * 4); g.translate(x, Math.min(y, floor)); g.rotate(spin * k); g.beginPath(); g.moveTo(-sz, 0); g.lineTo(sz * .7, -sz * .6); g.lineTo(sz * .3, sz * .7); g.closePath();
+        g.fillStyle = i % 3 ? col : '#f3efe6'; g.fill(); g.lineWidth = S * .002; g.strokeStyle = '#2a1a1e'; g.stroke(); g.restore(); }
+      if (k < .8) { g.save(); for (let i = 0; i < 6; i++) { const q = k / .8; g.globalAlpha = .25 * (1 - q); circle(g, pos[0] + (i - 2.5) * S * .045 * (1 + q), pos[1] - S * .02 * q, S * (.03 + .05 * q), '#efe4d2'); } g.restore(); }
+      break; }
+    // jolt: a shouted word lands. Quick shake (drawScene) + anger lines bursting from the speaker's face
+    case 'jolt': { const k = t - at; if (k > .3) break; const q = ease.out(k / .3), S = unit(); g.save(); g.globalAlpha = 1 - k / .3;
+      for (let i = 0; i < 8; i++) { const a = -Math.PI * (.1 + .8 * i / 7), r0 = S * (.07 + .03 * q), r1 = S * (.11 + .07 * q); seg(g, [[hs[0] + Math.cos(a) * r0, hs[1] + Math.sin(a) * r0], [hs[0] + Math.cos(a) * r1, hs[1] + Math.sin(a) * r1]], S * .007, '#e0473a'); }
+      g.restore(); break; }
     case 'stillness': break; // camera locks (handled in camera())
   }
 }
@@ -386,6 +402,8 @@ function drawScene(g, t, shot, p, dur, images = {}, { safeArea = true } = {}) {
   const actors = buildActors(p, shot, t, dur);
   const props = interactionProps(p, dur);
   const cam = reframe(camera(p, actors, props, t, dur), p, actors, t);
+  const sm = (p.effects || []).find(e => (e.id === 'smash' || e.id === 'jolt') && t >= (e.at ?? 0) && t < (e.at ?? 0) + .45);
+  if (sm) { const k = (t - (sm.at ?? 0)) / .45, amp = unit() * (sm.id === 'jolt' ? .014 : .028) * (sm.intensity ?? 1) * (1 - k) ** 2; g.save(); g.translate(Math.sin(t * 91) * amp, Math.cos(t * 77) * amp * .7); }
   // background (slight parallax), set objects, actors + mid props sorted by depth, foreground props
   if (set.painter === 'bigworld') drawGiantWorld(g, t, { ...cam, x: cam.x * .5 });
   else layer(g, cam, .92, () => { drawRoomBack(g, set, emotion, time, t, shot.set); drawSetLayer(g, shot.set, 'back', { ...so, time, t }); });
@@ -399,6 +417,7 @@ function drawScene(g, t, shot, p, dur, images = {}, { safeArea = true } = {}) {
   layer(g, cam, 1.08, () => props.filter(q => q.layer === 'front').forEach(q => drawProp(g, q, actors, t, images)));
   // over-shoulder foreground: the other actor as a soft, darkened near-camera shape
   if (p.camera === 'over_shoulder') { const other = Object.values(actors).find(a => a.id !== p.focus); if (other) blurLayer(g, 6, (gg) => { gg.save(); gg.globalAlpha = .92; drawFigure(gg, { ...other, x: E.W * (other.facing > 0 ? .12 : .88), y: E.H * 1.25, s: other.s * 2.6, outline: false, look: [0, 0] }); gg.restore(); }); }
+  if (sm) g.restore();
   // grade: palette mood + time of day, never recolouring skin heavily
   const pal = EMOTIONS[emotion]; if (pal[4] > 0) veil(g, pal[3], pal[4], GRADE_OP);
   if (p.warmth) { veil(g, '#ffb070', .12 * p.warmth, 'soft-light'); glow(g, E.W / 2, E.H * .55, E.W * .9, '#ffb27a', .1 * p.warmth); }

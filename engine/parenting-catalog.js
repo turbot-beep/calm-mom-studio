@@ -296,14 +296,14 @@ export const EMOTIONS = {
   connection: ['#fbeedb', '#f1d6b0', '#d5b088', '#ffb27a', .10],
   joy: ['#fbeccb', '#efd7a8', '#cdb58a', '#ffd27a', .08],
 };
-export const EFFECTS = ['overwhelm', 'emotional_scale', 'crack', 'warm_bloom', 'tally', 'clock_tick', 'fading_words', 'breath', 'heart', 'spotlight', 'stillness'];
+export const EFFECTS = ['overwhelm', 'emotional_scale', 'crack', 'warm_bloom', 'tally', 'clock_tick', 'fading_words', 'breath', 'heart', 'spotlight', 'stillness', 'smash', 'jolt'];
 export const TEXT_STYLES = ['title', 'pill', 'stamp', 'caption_card', 'speech', 'shout'];
 export const STORY_BEATS = ['hook', 'identification', 'wall', 'epiphany', 'demonstration', 'transformation', 'product_bridge', 'cta'];
 export const PRESENTATIONS = ['cover', 'stack', 'sample_page', 'cheat_sheet', 'fridge_cards', 'repair_guide', 'count_up', 'cta', 'brand', 'end_card'];
 export const SPEAKERS = ['narrator', 'mother', 'father', 'son', 'daughter'];
 export const MUSIC_MOODS = ['mystery', 'tension', 'action', 'wonder', 'hopeful', 'sad', 'triumph', 'playful', 'calm', 'dark', 'epic'];
-export const SFX = ['whoosh', 'swish', 'impact', 'hit', 'riser', 'slowmo', 'freeze', 'tick', 'clock', 'heartbeat', 'pop', 'blip', 'counter', 'ding', 'shimmer', 'stinger', 'footstep', 'kick', 'whistle', 'carpass', 'phonebuzz', 'phonering', 'cheer', 'applause', 'murmur', 'rain', 'thunder', 'wind', 'roomtone', 'city', 'hum', 'powerup', 'glitch', 'flash', 'buzz', 'cracker_snap', 'toy_drop', 'cupboard', 'fabric_rustle', 'bath_water', 'door_close', 'page_turn', 'soft_reveal', 'birds', 'playground'];
-export const AMBIENCE = ['rain', 'wind', 'city', 'roomtone', 'murmur', 'hum', 'bath_water', 'birds', 'playground'];
+export const SFX = ['whoosh', 'swish', 'impact', 'hit', 'riser', 'slowmo', 'freeze', 'tick', 'clock', 'heartbeat', 'pop', 'blip', 'counter', 'ding', 'shimmer', 'stinger', 'footstep', 'kick', 'whistle', 'carpass', 'phonebuzz', 'phonering', 'cheer', 'applause', 'murmur', 'rain', 'thunder', 'wind', 'roomtone', 'city', 'hum', 'powerup', 'glitch', 'flash', 'buzz', 'cracker_snap', 'toy_drop', 'cupboard', 'fabric_rustle', 'bath_water', 'door_close', 'page_turn', 'soft_reveal', 'birds', 'playground', 'glass_smash'];
+export const AMBIENCE = ['rain', 'wind', 'city', 'roomtone', 'murmur', 'hum', 'bath_water', 'birds', 'playground', 'glass_smash'];
 
 // ---------------------------------------------------------------- planning presets (resolve to valid actions)
 export const STORY_TEMPLATES = {

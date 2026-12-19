@@ -2,7 +2,7 @@
  "video": "projects/the-vase-part1-fast/out/The Vase - Part 1 - preview 480p.mp4",
  "kind": "preview",
  "probe": {
-  "duration": 31.742,
+  "duration": 32.211,
   "width": 480,
   "height": 854,
   "fps": 24.0,
@@ -11,12 +11,12 @@
   "audio_codec": "aac"
  },
  "loudness": {
-  "integrated_lufs": -14.1,
-  "true_peak_dbfs": -2.4
+  "integrated_lufs": -14.2,
+  "true_peak_dbfs": -2.1
  },
  "black_segments": [],
  "layout_warnings": [],
- "render_seconds": 54.1,
+ "render_seconds": 53.8,
  "checks": {
   "aspect_9x16": true,
   "resolution": true,
@@ -28,5 +28,5 @@
   "no_long_black": true
  },
  "pass": true,
- "time": "2026-12-19 23:27:16"
+ "time": "2026-12-19 23:47:17"
 }
