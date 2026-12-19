@@ -1,89 +1,89 @@
 [
  {
   "id": "x02",
-  "start": 1.62,
+  "start": 2.54,
   "voice": "mother",
   "text": "What did you do?! That was my mother's vase!",
   "delivery": "angry",
-  "actual": 1.62
+  "actual": 2.54
  },
  {
   "id": "x03",
-  "start": 4.68,
+  "start": 5.6,
   "voice": "daughter",
   "text": "It wasn't me!",
-  "actual": 5.016
+  "actual": 5.936
  },
  {
   "id": "x04",
-  "start": 6.44,
+  "start": 7.34,
   "voice": "mother",
   "text": "Don't you lie to me! Go to your room. Now!",
   "delivery": "angry",
-  "actual": 6.81
+  "actual": 7.73
  },
  {
   "id": "x05",
-  "start": 9.0,
+  "start": 9.92,
   "voice": "mother",
   "text": "Stop. Don't move. Are you hurt?",
-  "actual": 9.249
+  "actual": 10.169
  },
  {
   "id": "x06",
-  "start": 12.14,
+  "start": 13.06,
   "voice": "daughter",
   "text": "I broke Grandma's vase. I'm sorry.",
-  "actual": 12.228
+  "actual": 13.148
  },
  {
   "id": "x07",
-  "start": 15.22,
+  "start": 16.14,
   "voice": "mother",
   "text": "I'm sad about the vase. But you matter more.",
-  "actual": 15.565
+  "actual": 16.485
  },
  {
   "id": "x08",
-  "start": 19.08,
+  "start": 20.04,
   "voice": "mother",
   "text": "Why is my phone in the trash?!",
   "delivery": "annoyed",
-  "actual": 19.094
+  "actual": 20.04
  },
  {
   "id": "x09",
-  "start": 21.28,
+  "start": 22.4,
   "voice": "daughter",
   "text": "I didn't want you to yell.",
-  "actual": 21.28
+  "actual": 22.4
  },
  {
   "id": "x10",
-  "start": 22.84,
+  "start": 24.02,
   "voice": "daughter",
   "text": "Mom? I cracked your phone. I'm sorry.",
-  "actual": 23.352
+  "actual": 24.472
  },
  {
   "id": "x11",
-  "start": 26.98,
+  "start": 28.16,
   "voice": "mother",
   "text": "Thank you for telling me.",
-  "actual": 27.304
+  "actual": 28.424
  },
  {
   "id": "x12",
-  "start": 28.28,
+  "start": 29.46,
   "voice": "narrator",
   "text": "Yell, and they learn to hide it. Stay calm, and they bring it to you.",
-  "actual": 28.722
+  "actual": 29.842
  },
  {
   "id": "x14",
-  "start": 32.68,
+  "start": 33.84,
   "voice": "narrator",
   "text": "Part two: the laptop. See what's inside through the link in our bio.",
-  "actual": 33.063
+  "actual": 34.183
  }
 ]

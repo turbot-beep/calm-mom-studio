@@ -96,7 +96,7 @@ export function validatePlan(plan, { final = false, base = null, product = null 
       allowed(a, ['id', 'x', 'y', 'anchor', 'to', 'move_at', 'move_duration', 'action', 'track', 'sequence', 'expression', 'expressions', 'scale', 'facing', 'intensity', 'speed', 'at', 'duration', 'breathing', 'look', 'look_at', 'held', 'speaking', 'speak_from', 'speak_to'], aw);
       if (!own(cast, a.id) || seen.has(a.id)) fail(aw, 'unknown or repeated actor ' + a.id); seen.add(a.id);
       if (a.anchor !== undefined) choose(a.anchor, anchors, aw + '.anchor'); else if (a.x === undefined) fail(aw, 'x/y or anchor required');
-      opt(a, 'x', v => num(v, aw + '.x', 0, 1)); opt(a, 'y', v => num(v, aw + '.y', 0, 1.3));
+      opt(a, 'x', v => num(v, aw + '.x', -.3, 1.3)); opt(a, 'y', v => num(v, aw + '.y', 0, 1.3));
       if ([a.action, a.track, a.sequence].filter(x => x !== undefined).length > 1) fail(aw, 'use one of action, track or sequence');
       opt(a, 'action', v => choose(v, Object.keys(ACTIONS), aw + '.action'));
       opt(a, 'sequence', v => choose(v, Object.keys(EMOTIONAL_SEQUENCES), aw + '.sequence'));
@@ -106,7 +106,7 @@ export function validatePlan(plan, { final = false, base = null, product = null 
       opt(a, 'scale', v => num(v, aw + '.scale', .2, 3)); opt(a, 'intensity', v => num(v, aw + '.intensity', 0, 1)); opt(a, 'speed', v => num(v, aw + '.speed', .1, 4)); opt(a, 'breathing', v => num(v, aw + '.breathing', 0, 1));
       opt(a, 'facing', v => choose(v, [-1, 1], aw + '.facing')); opt(a, 'at', v => T(v, aw + '.at')); opt(a, 'duration', v => num(v, aw + '.duration', .05, d)); opt(a, 'move_at', v => T(v, aw + '.move_at')); opt(a, 'move_duration', v => num(v, aw + '.move_duration', .05, d));
       opt(a, 'held', v => choose(v, ['phone', 'ball', 'paper', 'cup', 'tablet'], aw + '.held'));
-      opt(a, 'to', v => pair(v, aw + '.to', 0, 1.3)); opt(a, 'look', v => pair(v, aw + '.look', -1, 1));
+      opt(a, 'to', v => pair(v, aw + '.to', -.3, 1.3)); opt(a, 'look', v => pair(v, aw + '.look', -1, 1));
       opt(a, 'speaking', v => { if (typeof v !== 'boolean') fail(aw + '.speaking', 'boolean'); });
       for (const k of ['speak_from', 'speak_to']) opt(a, k, v => T(v, aw + '.' + k));
       if (a.speak_from !== undefined && a.speak_to !== undefined && a.speak_to <= a.speak_from) fail(aw, 'speak_to must be after speak_from');

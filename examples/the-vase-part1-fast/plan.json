@@ -7,7 +7,7 @@
   "parent": "mother",
   "child": "girl"
  },
- "duration": 32.211,
+ "duration": 33.147,
  "aspect": "9:16",
  "resolution": "720p",
  "fps": 24,
@@ -15,25 +15,25 @@
  "music": [
   {
    "start": 0.0,
-   "end": 8.75,
+   "end": 9.83,
    "mood": "tension",
    "intensity": 0.45
   },
   {
-   "start": 8.75,
-   "end": 15.25,
+   "start": 9.83,
+   "end": 16.33,
    "mood": "hopeful",
    "intensity": 0.3
   },
   {
-   "start": 15.25,
-   "end": 19.25,
+   "start": 16.33,
+   "end": 20.33,
    "mood": "tension",
    "intensity": 0.3
   },
   {
-   "start": 19.25,
-   "end": 32.211,
+   "start": 20.33,
+   "end": 33.147,
    "mood": "hopeful",
    "intensity": 0.35
   }
@@ -42,7 +42,7 @@
   {
    "id": "x01",
    "start": 0.0,
-   "end": 1.033,
+   "end": 1.8,
    "line": "",
    "beat": "hook",
    "set": "living_room",
@@ -55,24 +55,6 @@
      "emotion": "tension",
      "camera": "wide",
      "actors": [
-      {
-       "id": "parent",
-       "x": 0.3,
-       "y": 0.75,
-       "scale": 0.8,
-       "track": [
-        {
-         "action": "stand",
-         "at": 0.0,
-         "expression": "neutral"
-        },
-        {
-         "action": "handsOnHead",
-         "at": 0.65,
-         "expression": "surprised"
-        }
-       ]
-      },
       {
        "id": "child",
        "x": 0.66,
@@ -89,6 +71,37 @@
          "action": "handsOnHead",
          "at": 0.65,
          "expression": "scared"
+        },
+        {
+         "action": "hesitate",
+         "at": 1.708,
+         "expression": "scared"
+        }
+       ],
+       "look_at": "parent"
+      },
+      {
+       "id": "parent",
+       "x": -0.18,
+       "y": 0.75,
+       "scale": 0.8,
+       "to": [
+        0.28,
+        0.75
+       ],
+       "move_at": 1.0,
+       "move_duration": 0.667,
+       "track": [
+        {
+         "action": "walk",
+         "at": 1.0,
+         "duration": 0.667,
+         "expression": "confused"
+        },
+        {
+         "action": "glance_between",
+         "at": 1.667,
+         "expression": "confused"
         }
        ]
       }
@@ -166,24 +179,6 @@
      "camera": "wide",
      "actors": [
       {
-       "id": "parent",
-       "x": 0.3,
-       "y": 0.75,
-       "scale": 0.8,
-       "track": [
-        {
-         "action": "stand",
-         "at": 0.0,
-         "expression": "neutral"
-        },
-        {
-         "action": "handsOnHead",
-         "at": 0.65,
-         "expression": "surprised"
-        }
-       ]
-      },
-      {
        "id": "child",
        "x": 0.66,
        "y": 0.75,
@@ -199,6 +194,37 @@
          "action": "handsOnHead",
          "at": 0.65,
          "expression": "scared"
+        },
+        {
+         "action": "hesitate",
+         "at": 1.708,
+         "expression": "scared"
+        }
+       ],
+       "look_at": "parent"
+      },
+      {
+       "id": "parent",
+       "x": -0.18,
+       "y": 0.75,
+       "scale": 0.8,
+       "to": [
+        0.28,
+        0.75
+       ],
+       "move_at": 1.0,
+       "move_duration": 0.667,
+       "track": [
+        {
+         "action": "walk",
+         "at": 1.0,
+         "duration": 0.667,
+         "expression": "confused"
+        },
+        {
+         "action": "glance_between",
+         "at": 1.667,
+         "expression": "confused"
         }
        ]
       }
@@ -299,13 +325,28 @@
      "at": 0.65,
      "name": "impact",
      "gain": -9
+    },
+    {
+     "at": 1.083,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.333,
+     "name": "footstep",
+     "gain": -14
+    },
+    {
+     "at": 1.583,
+     "name": "footstep",
+     "gain": -14
     }
    ]
   },
   {
    "id": "x02",
-   "start": 1.033,
-   "end": 3.583,
+   "start": 1.8,
+   "end": 4.35,
    "line": "What did you do?! That was my mother's vase!",
    "beat": "hook",
    "set": "living_room",
@@ -363,21 +404,21 @@
        "text": "WHAT DID YOU DO?!",
        "style": "shout",
        "actor": "parent",
-       "at": 0.046,
-       "until": 0.971
+       "at": 0.051,
+       "until": 1.077
       },
       {
        "text": "THAT WAS MY MOTHER'S VASE!",
        "style": "shout",
        "actor": "parent",
-       "at": 0.971
+       "at": 1.077
       }
      ],
      "effects": [
       {
        "id": "jolt",
-       "at": 0.074,
-       "duration": 0.278,
+       "at": 0.083,
+       "duration": 0.308,
        "actor": "parent"
       }
      ]
@@ -436,8 +477,8 @@
   },
   {
    "id": "x03",
-   "start": 3.583,
-   "end": 5.033,
+   "start": 4.35,
+   "end": 5.8,
    "line": "It wasn't me!",
    "beat": "wall",
    "set": "living_room",
@@ -495,7 +536,7 @@
        "text": "IT WASN'T ME!",
        "style": "speech",
        "actor": "child",
-       "at": 0.042
+       "at": 0.044
       }
      ]
     },
@@ -552,8 +593,8 @@
   },
   {
    "id": "x04",
-   "start": 5.033,
-   "end": 7.183,
+   "start": 5.8,
+   "end": 7.933,
    "line": "Don't you lie to me! Go to your room. Now!",
    "beat": "wall",
    "set": "living_room",
@@ -610,34 +651,34 @@
        "text": "DON'T YOU LIE TO ME!",
        "style": "shout",
        "actor": "parent",
-       "at": 0.04,
-       "until": 1.151
+       "at": 0.037,
+       "until": 1.088
       },
       {
        "text": "GO TO YOUR ROOM.",
        "style": "shout",
        "actor": "parent",
-       "at": 1.151,
-       "until": 1.802
+       "at": 1.088,
+       "until": 1.704
       },
       {
        "text": "NOW!",
        "style": "shout",
        "actor": "parent",
-       "at": 1.802
+       "at": 1.704
       }
      ],
      "effects": [
       {
        "id": "jolt",
-       "at": 0.063,
-       "duration": 0.238,
+       "at": 0.06,
+       "duration": 0.225,
        "actor": "parent"
       },
       {
        "id": "jolt",
-       "at": 1.802,
-       "duration": 0.238,
+       "at": 1.704,
+       "duration": 0.225,
        "actor": "parent"
       }
      ]
@@ -696,8 +737,8 @@
   },
   {
    "id": "x05",
-   "start": 7.183,
-   "end": 9.8,
+   "start": 7.933,
+   "end": 10.567,
    "line": "Stop. Don't move. Are you hurt?",
    "beat": "demonstration",
    "set": "living_room",
@@ -799,21 +840,21 @@
        "text": "STOP.",
        "style": "speech",
        "actor": "parent",
-       "at": 0.039,
-       "until": 1.036
+       "at": 0.037,
+       "until": 0.983
       },
       {
        "text": "DON'T MOVE.",
        "style": "speech",
        "actor": "parent",
-       "at": 1.036,
-       "until": 1.921
+       "at": 0.983,
+       "until": 1.823
       },
       {
        "text": "ARE YOU HURT?",
        "style": "speech",
        "actor": "parent",
-       "at": 1.921
+       "at": 1.823
       }
      ],
      "warmth": 0.2
@@ -826,8 +867,8 @@
   },
   {
    "id": "x06",
-   "start": 9.8,
-   "end": 12.367,
+   "start": 10.567,
+   "end": 13.117,
    "line": "I broke Grandma's vase. I'm sorry.",
    "beat": "demonstration",
    "set": "living_room",
@@ -928,22 +969,22 @@
        "text": "I BROKE GRANDMA'S VASE.",
        "style": "speech",
        "actor": "child",
-       "at": 0.045,
-       "until": 2.049
+       "at": 0.049,
+       "until": 2.22
       },
       {
        "text": "I'M SORRY.",
        "style": "speech",
        "actor": "child",
-       "at": 2.049
+       "at": 2.22
       }
      ],
      "warmth": 0.3,
      "effects": [
       {
        "id": "warm_bloom",
-       "at": 1.083,
-       "duration": 1.264
+       "at": 1.173,
+       "duration": 1.368
       }
      ]
     },
@@ -955,8 +996,8 @@
   },
   {
    "id": "x07",
-   "start": 12.367,
-   "end": 15.617,
+   "start": 13.117,
+   "end": 16.383,
    "line": "I'm sad about the vase. But you matter more.",
    "beat": "transformation",
    "set": "living_room",
@@ -1054,14 +1095,14 @@
        "text": "I'M SAD ABOUT THE VASE.",
        "style": "speech",
        "actor": "parent",
-       "at": 0.038,
-       "until": 1.379
+       "at": 0.035,
+       "until": 1.258
       },
       {
        "text": "BUT YOU MATTER MORE.",
        "style": "speech",
        "actor": "parent",
-       "at": 1.379
+       "at": 1.258
       }
      ],
      "interactions": [
@@ -1074,12 +1115,16 @@
      "effects": [
       {
        "id": "warm_bloom",
-       "at": 0.633,
-       "duration": 1.582
+       "at": 0.577,
+       "duration": 1.442
       },
       {
        "id": "heart",
-       "at": 1.266
+       "at": 1.154
+      },
+      {
+       "id": "heart",
+       "at": 2.292
       }
      ],
      "warmth": 0.8
@@ -1092,8 +1137,8 @@
   },
   {
    "id": "x08",
-   "start": 15.617,
-   "end": 17.583,
+   "start": 16.383,
+   "end": 18.483,
    "line": "Why is my phone in the trash?!",
    "beat": "transformation",
    "set": "living_room",
@@ -1200,8 +1245,8 @@
   },
   {
    "id": "x09",
-   "start": 17.583,
-   "end": 18.933,
+   "start": 18.483,
+   "end": 19.85,
    "line": "I didn't want you to yell.",
    "beat": "transformation",
    "set": "living_room",
@@ -1248,7 +1293,7 @@
        "text": "I DIDN'T WANT YOU TO YELL.",
        "style": "speech",
        "actor": "child",
-       "at": 0.055
+       "at": 0.07
       }
      ]
     },
@@ -1285,8 +1330,8 @@
   },
   {
    "id": "x10",
-   "start": 18.933,
-   "end": 22.383,
+   "start": 19.85,
+   "end": 23.067,
    "line": "Mom? I cracked your phone. I'm sorry.",
    "beat": "transformation",
    "set": "living_room",
@@ -1358,21 +1403,21 @@
        "text": "MOM?",
        "style": "speech",
        "actor": "child",
-       "at": 0.04,
-       "until": 0.803
+       "at": 0.038,
+       "until": 0.767
       },
       {
        "text": "I CRACKED YOUR PHONE.",
        "style": "speech",
        "actor": "child",
-       "at": 0.803,
-       "until": 2.363
+       "at": 0.767,
+       "until": 2.255
       },
       {
        "text": "I'M SORRY.",
        "style": "speech",
        "actor": "child",
-       "at": 2.363
+       "at": 2.255
       }
      ],
      "warmth": 0.3
@@ -1385,8 +1430,8 @@
   },
   {
    "id": "x11",
-   "start": 22.383,
-   "end": 23.467,
+   "start": 23.067,
+   "end": 24.367,
    "line": "Thank you for telling me.",
    "beat": "transformation",
    "set": "living_room",
@@ -1453,7 +1498,7 @@
        "text": "THANK YOU FOR TELLING ME.",
        "style": "speech",
        "actor": "parent",
-       "at": 0.046
+       "at": 0.05
       }
      ],
      "interactions": [
@@ -1466,8 +1511,8 @@
      "effects": [
       {
        "id": "warm_bloom",
-       "at": 0.277,
-       "duration": 0.798
+       "at": 0.302,
+       "duration": 0.871
       }
      ],
      "warmth": 1
@@ -1480,8 +1525,8 @@
   },
   {
    "id": "x12",
-   "start": 23.467,
-   "end": 27.117,
+   "start": 24.367,
+   "end": 28.083,
    "line": "Yell, and they learn to hide it. Stay calm, and they bring it to you.",
    "beat": "transformation",
    "set": "living_room",
@@ -1516,14 +1561,14 @@
      "text": "YELL \u2192 THEY HIDE IT.",
      "style": "stamp",
      "y": 0.15,
-     "at": 0.155,
+     "at": 0.153,
      "size": 0.09
     },
     {
      "text": "STAY CALM \u2192 THEY BRING IT TO YOU.",
      "style": "stamp",
      "y": 0.25,
-     "at": 1.552,
+     "at": 1.538,
      "size": 0.08
     }
    ],
@@ -1533,23 +1578,23 @@
    },
    "reframes": [
     {
-     "at": 1.825,
+     "at": 1.858,
      "kind": "cut",
      "z": 1.55,
      "on": "child"
     },
     {
-     "at": 1.835,
+     "at": 1.868,
      "kind": "push",
      "z": 1.6,
-     "duration": 1.805
+     "duration": 1.838
     }
    ]
   },
   {
    "id": "x14",
-   "start": 27.117,
-   "end": 32.211,
+   "start": 28.083,
+   "end": 33.147,
    "line": "Part two: the laptop. See what's inside through the link in our bio.",
    "beat": "cta",
    "set": "product_stage",
@@ -1572,12 +1617,12 @@
    ],
    "sfx": [
     {
-     "at": 0.204,
+     "at": 0.187,
      "name": "soft_reveal",
      "gain": -14
     },
     {
-     "at": 1.529,
+     "at": 1.399,
      "name": "pop",
      "gain": -16
     }
@@ -1585,499 +1630,499 @@
    "caption_y": 0.84
   }
  ],
- "notes": "1.2x speed of examples/the-vase-part1/plan.json (voice atempo 1.2). Series format v2: split screen (snap on top, swap below), heated delivery on the snap lines, valuable-object scenario, 1-week-later payoff. | aligned to voiceover/the-vase-part1/voiceover.wav (38.108s, 12 anchors) | aligned to voiceover/the-vase-part1/voiceover.wav (38.675s, 12 anchors)",
+ "notes": "1.2x speed of examples/the-vase-part1/plan.json (voice atempo 1.2). Series format v2: split screen (snap on top, swap below), heated delivery on the snap lines, valuable-object scenario, 1-week-later payoff. | aligned to voiceover/the-vase-part1/voiceover.wav (38.108s, 12 anchors) | aligned to voiceover/the-vase-part1/voiceover.wav (38.675s, 12 anchors) | aligned to voiceover/the-vase-part1/voiceover.wav (39.795s, 12 anchors)",
  "words": [
   {
    "word": "What",
-   "start": 1.083,
-   "end": 1.5
+   "start": 1.85,
+   "end": 2.25
   },
   {
    "word": "did",
-   "start": 1.5,
-   "end": 1.6
+   "start": 2.25,
+   "end": 2.35
   },
   {
    "word": "you",
-   "start": 1.6,
-   "end": 1.683
+   "start": 2.35,
+   "end": 2.45
   },
   {
    "word": "do?!",
-   "start": 1.683,
-   "end": 1.95
+   "start": 2.45,
+   "end": 2.717
   },
   {
    "word": "That",
-   "start": 1.95,
-   "end": 2.9
+   "start": 2.717,
+   "end": 3.65
   },
   {
    "word": "was",
-   "start": 2.9,
-   "end": 3.033
+   "start": 3.65,
+   "end": 3.783
   },
   {
    "word": "my",
-   "start": 3.033,
-   "end": 3.133
+   "start": 3.783,
+   "end": 3.9
   },
   {
    "word": "mother's",
-   "start": 3.133,
-   "end": 3.433
+   "start": 3.9,
+   "end": 4.2
   },
   {
    "word": "vase!",
-   "start": 3.433,
-   "end": 3.633
+   "start": 4.2,
+   "end": 4.4
   },
   {
    "word": "It",
-   "start": 3.633,
-   "end": 4.3
+   "start": 4.4,
+   "end": 5.067
   },
   {
    "word": "wasn't",
-   "start": 4.3,
-   "end": 4.733
+   "start": 5.067,
+   "end": 5.5
   },
   {
    "word": "me!",
-   "start": 4.733,
-   "end": 5.083
+   "start": 5.5,
+   "end": 5.85
   },
   {
    "word": "Don't",
-   "start": 5.083,
-   "end": 5.833
+   "start": 5.85,
+   "end": 6.583
   },
   {
    "word": "you",
-   "start": 5.833,
-   "end": 5.883
+   "start": 6.583,
+   "end": 6.65
   },
   {
    "word": "lie",
-   "start": 5.883,
-   "end": 6.067
+   "start": 6.65,
+   "end": 6.817
   },
   {
    "word": "to",
-   "start": 6.067,
-   "end": 6.167
+   "start": 6.817,
+   "end": 6.933
   },
   {
    "word": "me!",
-   "start": 6.167,
-   "end": 6.3
+   "start": 6.933,
+   "end": 7.05
   },
   {
    "word": "Go",
-   "start": 6.3,
-   "end": 6.6
+   "start": 7.05,
+   "end": 7.35
   },
   {
    "word": "to",
-   "start": 6.6,
-   "end": 6.683
+   "start": 7.35,
+   "end": 7.433
   },
   {
    "word": "your",
-   "start": 6.683,
-   "end": 6.783
+   "start": 7.433,
+   "end": 7.533
   },
   {
    "word": "room.",
-   "start": 6.783,
-   "end": 6.983
+   "start": 7.533,
+   "end": 7.75
   },
   {
    "word": "Now!",
-   "start": 6.983,
-   "end": 7.233
+   "start": 7.75,
+   "end": 7.983
   },
   {
    "word": "Stop.",
-   "start": 7.233,
-   "end": 7.967
+   "start": 7.983,
+   "end": 8.733
   },
   {
    "word": "Don't",
-   "start": 8.317,
-   "end": 8.783
+   "start": 8.733,
+   "end": 9.55
   },
   {
    "word": "move.",
-   "start": 8.783,
-   "end": 9.033
+   "start": 9.55,
+   "end": 9.783
   },
   {
    "word": "Are",
-   "start": 9.25,
-   "end": 9.483
+   "start": 9.983,
+   "end": 10.233
   },
   {
    "word": "you",
-   "start": 9.483,
-   "end": 9.6
+   "start": 10.233,
+   "end": 10.35
   },
   {
    "word": "hurt?",
-   "start": 9.6,
-   "end": 9.85
+   "start": 10.35,
+   "end": 10.617
   },
   {
    "word": "I",
-   "start": 9.85,
-   "end": 10.333
+   "start": 10.617,
+   "end": 11.083
   },
   {
    "word": "broke",
-   "start": 10.333,
-   "end": 10.633
+   "start": 11.083,
+   "end": 11.4
   },
   {
    "word": "Grandma's",
-   "start": 10.633,
-   "end": 11.183
+   "start": 11.4,
+   "end": 11.933
   },
   {
    "word": "vase.",
-   "start": 11.183,
-   "end": 11.433
+   "start": 11.933,
+   "end": 12.183
   },
   {
    "word": "I'm",
-   "start": 11.667,
-   "end": 12.033
+   "start": 12.4,
+   "end": 12.783
   },
   {
    "word": "sorry.",
-   "start": 12.033,
-   "end": 12.417
+   "start": 12.783,
+   "end": 13.167
   },
   {
    "word": "I'm",
-   "start": 12.417,
-   "end": 13.117
+   "start": 13.167,
+   "end": 13.883
   },
   {
    "word": "sad",
-   "start": 13.117,
-   "end": 13.367
+   "start": 13.883,
+   "end": 14.133
   },
   {
    "word": "about",
-   "start": 13.367,
-   "end": 13.55
+   "start": 14.133,
+   "end": 14.317
   },
   {
    "word": "the",
-   "start": 13.55,
-   "end": 13.667
+   "start": 14.317,
+   "end": 14.433
   },
   {
    "word": "vase.",
-   "start": 13.667,
-   "end": 13.917
+   "start": 14.433,
+   "end": 14.65
   },
   {
    "word": "But",
-   "start": 13.917,
-   "end": 14.617
+   "start": 14.65,
+   "end": 15.383
   },
   {
    "word": "you",
-   "start": 14.617,
-   "end": 14.883
+   "start": 15.383,
+   "end": 15.65
   },
   {
    "word": "matter",
-   "start": 14.883,
-   "end": 15.15
+   "start": 15.65,
+   "end": 15.9
   },
   {
    "word": "more.",
-   "start": 15.15,
-   "end": 15.433
+   "start": 15.9,
+   "end": 16.2
   },
   {
    "word": "Why",
-   "start": 15.667,
-   "end": 16.05
+   "start": 16.433,
+   "end": 16.817
   },
   {
    "word": "is",
-   "start": 16.05,
-   "end": 16.183
+   "start": 16.817,
+   "end": 16.967
   },
   {
    "word": "my",
-   "start": 16.183,
-   "end": 16.3
+   "start": 16.967,
+   "end": 17.083
   },
   {
    "word": "phone",
-   "start": 16.3,
-   "end": 16.533
+   "start": 17.083,
+   "end": 17.317
   },
   {
    "word": "in",
-   "start": 16.533,
-   "end": 16.633
+   "start": 17.317,
+   "end": 17.417
   },
   {
    "word": "the",
-   "start": 16.633,
-   "end": 16.7
+   "start": 17.417,
+   "end": 17.483
   },
   {
    "word": "trash?!",
-   "start": 16.7,
-   "end": 16.933
+   "start": 17.483,
+   "end": 17.75
   },
   {
    "word": "I",
-   "start": 17.633,
-   "end": 17.883
+   "start": 18.533,
+   "end": 18.817
   },
   {
    "word": "didn't",
-   "start": 17.883,
-   "end": 18.233
+   "start": 18.817,
+   "end": 19.167
   },
   {
    "word": "want",
-   "start": 18.233,
-   "end": 18.4
+   "start": 19.167,
+   "end": 19.333
   },
   {
    "word": "you",
-   "start": 18.4,
-   "end": 18.567
+   "start": 19.333,
+   "end": 19.5
   },
   {
    "word": "to",
-   "start": 18.567,
-   "end": 18.7
+   "start": 19.5,
+   "end": 19.633
   },
   {
    "word": "yell.",
-   "start": 18.7,
-   "end": 18.983
+   "start": 19.633,
+   "end": 19.9
   },
   {
    "word": "Mom?",
-   "start": 18.983,
-   "end": 19.8
+   "start": 19.9,
+   "end": 20.717
   },
   {
    "word": "I",
-   "start": 19.8,
-   "end": 20.283
+   "start": 20.717,
+   "end": 21.217
   },
   {
    "word": "cracked",
-   "start": 20.283,
-   "end": 20.7
+   "start": 21.217,
+   "end": 21.617
   },
   {
    "word": "your",
-   "start": 20.7,
-   "end": 20.883
+   "start": 21.617,
+   "end": 21.817
   },
   {
    "word": "phone.",
-   "start": 20.883,
-   "end": 21.25
+   "start": 21.817,
+   "end": 22.167
   },
   {
    "word": "I'm",
-   "start": 21.483,
-   "end": 21.783
+   "start": 22.367,
+   "end": 22.7
   },
   {
    "word": "sorry.",
-   "start": 21.783,
-   "end": 22.2
+   "start": 22.7,
+   "end": 23.117
   },
   {
    "word": "Thank",
-   "start": 22.433,
-   "end": 22.883
+   "start": 23.117,
+   "end": 23.783
   },
   {
    "word": "you",
-   "start": 22.883,
-   "end": 22.983
+   "start": 23.783,
+   "end": 23.9
   },
   {
    "word": "for",
-   "start": 22.983,
-   "end": 23.083
+   "start": 23.9,
+   "end": 24.0
   },
   {
    "word": "telling",
-   "start": 23.083,
-   "end": 23.267
+   "start": 24.0,
+   "end": 24.2
   },
   {
    "word": "me.",
-   "start": 23.267,
-   "end": 23.517
+   "start": 24.2,
+   "end": 24.417
   },
   {
    "word": "Yell,",
-   "start": 23.517,
-   "end": 24.15,
+   "start": 24.417,
+   "end": 25.067,
    "pop": true
   },
   {
    "word": "and",
-   "start": 24.15,
-   "end": 24.333
+   "start": 25.067,
+   "end": 25.267
   },
   {
    "word": "they",
-   "start": 24.333,
-   "end": 24.45
+   "start": 25.267,
+   "end": 25.367
   },
   {
    "word": "learn",
-   "start": 24.45,
-   "end": 24.65
+   "start": 25.367,
+   "end": 25.583
   },
   {
    "word": "to",
-   "start": 24.65,
-   "end": 24.833
+   "start": 25.583,
+   "end": 25.75
   },
   {
    "word": "hide",
-   "start": 24.833,
-   "end": 25.017
+   "start": 25.75,
+   "end": 25.933
   },
   {
    "word": "it.",
-   "start": 25.017,
-   "end": 25.233
+   "start": 25.933,
+   "end": 26.15
   },
   {
    "word": "Stay",
-   "start": 25.233,
-   "end": 25.9
+   "start": 26.15,
+   "end": 26.833
   },
   {
    "word": "calm,",
-   "start": 25.9,
-   "end": 26.25,
+   "start": 26.833,
+   "end": 27.183,
    "pop": true
   },
   {
    "word": "and",
-   "start": 26.25,
-   "end": 26.4
+   "start": 27.183,
+   "end": 27.317
   },
   {
    "word": "they",
-   "start": 26.4,
-   "end": 26.483
+   "start": 27.317,
+   "end": 27.417
   },
   {
    "word": "bring",
-   "start": 26.483,
-   "end": 26.683,
+   "start": 27.417,
+   "end": 27.6,
    "pop": true
   },
   {
    "word": "it",
-   "start": 26.683,
-   "end": 26.783
+   "start": 27.6,
+   "end": 27.7
   },
   {
    "word": "to",
-   "start": 26.783,
-   "end": 26.933
+   "start": 27.7,
+   "end": 27.85
   },
   {
    "word": "you.",
-   "start": 26.933,
-   "end": 27.167
-  },
-  {
-   "word": "Part",
-   "start": 27.167,
-   "end": 27.683
-  },
-  {
-   "word": "two:",
-   "start": 27.683,
-   "end": 27.95
-  },
-  {
-   "word": "the",
-   "start": 27.95,
+   "start": 27.85,
    "end": 28.133
   },
   {
-   "word": "laptop.",
+   "word": "Part",
    "start": 28.133,
-   "end": 28.5
+   "end": 28.617
   },
   {
-   "word": "See",
-   "start": 28.5,
-   "end": 29.167
-  },
-  {
-   "word": "what's",
-   "start": 29.167,
-   "end": 29.367
-  },
-  {
-   "word": "inside",
-   "start": 29.367,
-   "end": 29.733
-  },
-  {
-   "word": "through",
-   "start": 29.733,
-   "end": 29.95
+   "word": "two:",
+   "start": 28.617,
+   "end": 28.883
   },
   {
    "word": "the",
-   "start": 29.95,
-   "end": 30.05
+   "start": 28.883,
+   "end": 29.067
+  },
+  {
+   "word": "laptop.",
+   "start": 29.067,
+   "end": 29.433
+  },
+  {
+   "word": "See",
+   "start": 29.433,
+   "end": 30.1
+  },
+  {
+   "word": "what's",
+   "start": 30.1,
+   "end": 30.283
+  },
+  {
+   "word": "inside",
+   "start": 30.283,
+   "end": 30.65
+  },
+  {
+   "word": "through",
+   "start": 30.65,
+   "end": 30.867
+  },
+  {
+   "word": "the",
+   "start": 30.867,
+   "end": 30.967
   },
   {
    "word": "link",
-   "start": 30.05,
-   "end": 30.233
+   "start": 30.967,
+   "end": 31.15
   },
   {
    "word": "in",
-   "start": 30.233,
-   "end": 30.367
+   "start": 31.15,
+   "end": 31.283
   },
   {
    "word": "our",
-   "start": 30.367,
-   "end": 30.467
+   "start": 31.283,
+   "end": 31.383
   },
   {
    "word": "bio.",
-   "start": 30.467,
-   "end": 30.717
+   "start": 31.383,
+   "end": 31.633
   }
  ],
  "speed": 1.2,
  "caption_style": "kinetic",
  "retention": {
   "max_gap_target": 1.6,
-  "max_gap": 1.87,
-  "worst_at": 13.75,
-  "events": 54,
+  "max_gap": 1.81,
+  "worst_at": 16.67,
+  "events": 55,
   "pops": 3,
   "reframes": 0,
   "whips": 0,
