@@ -27,20 +27,23 @@ def remap(t):
     for (p0, q0), (p1, q1) in zip(anchors, anchors[1:]):
         if p0 <= t <= p1: return q0 + (t - p0) * (q1 - q0) / max(1e-6, p1 - p0)
     return t
-for s in plan["shots"]:
-    k = (remap(s["end"]) - remap(s["start"])) / max(1e-6, s["end"] - s["start"])
-    for x in s.get("actors", []):   # keep in-shot timings proportional
-        for f in ["at", "duration", "move_at", "move_duration", "speak_from", "speak_to"]:
-            if f in x: x[f] = round(x[f] * k, 3)
-        for seg in x.get("track", []):
-            seg["at"] = round(seg["at"] * k, 3); seg["duration"] = round(seg["duration"] * k, 3) if "duration" in seg else None
-            if seg["duration"] is None: del seg["duration"]
-        if "expressions" in x: x["expressions"] = [[round(t * k, 3), e] for t, e in x["expressions"]]
-    for group in ["interactions", "effects", "texts", "props", "sfx"]:
-        for x in s.get(group, []):
-            for f in ["at", "duration", "until", "from"]:
-                if f in x: x[f] = round(x[f] * k, 3)
-    s["_s"], s["_e"] = round(remap(s["start"]), 3), round(remap(s["end"]), 3)
+def scenes(s):   # the shot itself plus any split-screen panels (they share the shot clock)
+    return [s] + [s["split"][k] for k in ("top", "bottom") if isinstance(s.get("split"), dict) and k in s["split"]]
+for s0 in plan["shots"]:
+  k = (remap(s0["end"]) - remap(s0["start"])) / max(1e-6, s0["end"] - s0["start"])
+  for s in scenes(s0):
+      for x in s.get("actors", []):   # keep in-shot timings proportional
+          for f in ["at", "duration", "move_at", "move_duration", "speak_from", "speak_to"]:
+              if f in x: x[f] = round(x[f] * k, 3)
+          for seg in x.get("track", []):
+              seg["at"] = round(seg["at"] * k, 3); seg["duration"] = round(seg["duration"] * k, 3) if "duration" in seg else None
+              if seg["duration"] is None: del seg["duration"]
+          if "expressions" in x: x["expressions"] = [[round(t * k, 3), e] for t, e in x["expressions"]]
+      for group in ["interactions", "effects", "texts", "props", "sfx"]:
+          for x in s.get(group, []):
+              for f in ["at", "duration", "until", "from"]:
+                  if f in x: x[f] = round(x[f] * k, 3)
+  s0["_s"], s0["_e"] = round(remap(s0["start"]), 3), round(remap(s0["end"]), 3)
 for s in plan["shots"]:
     s["start"], s["end"] = s.pop("_s"), s.pop("_e")
     d = s["end"] - s["start"]
@@ -65,8 +68,9 @@ if not a.no_words:
                 t = round(max(W[j]["start"] - 0.06, plan["shots"][i - 1]["start"] + 0.4), 3)
                 if abs(t - s["start"]) < 2.5 and t < s["end"] - 0.4: plan["shots"][i - 1]["end"] = s["start"] = t; snapped += 1
                 cur = j + len(key); break
-    for s in plan["shots"]:
-        d = s["end"] - s["start"]
+    for s0 in plan["shots"]:
+      d = s0["end"] - s0["start"]
+      for s in scenes(s0):
         for x in s.get("actors", []):
             for f in ["at", "move_at", "speak_from", "speak_to"]:
                 if f in x: x[f] = min(x[f], round(d - 0.01, 3))

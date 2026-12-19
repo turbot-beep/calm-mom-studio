@@ -252,12 +252,12 @@ function overlayText(g, x, t, actors, cam) {
     case 'stamp': { g.save(); g.font = `700 ${unit() * (x.size ?? .1)}px "${FONTS.title}"`; const fit = Math.min(1, W * .88 / Math.max(1, g.measureText(x.text).width)); g.restore(); const s = unit() * (x.size ?? .1) * fit * (1 + .25 * (1 - ease.outBack(clamp(lt / .3)))); g.save(); g.globalAlpha *= a; g.translate(W / 2, y); g.rotate(x.rot ?? -.04); text(g, x.text, 0, 0, { size: s, color: x.color || '#fbf3e6', font: FONTS.title, weight: 700, glow: 18, glowColor: 'rgba(20,10,20,.75)' }); g.restore(); break; }
     case 'caption_card': { const size = unit() * .05, lines = wrapLines(g, x.text, size, W * .78), h = lines.length * size * 1.25 + size; g.save(); g.globalAlpha *= a; rr(g, W * .07, y - size, W * .86, h, 22); g.fillStyle = 'rgba(251,243,230,.94)'; g.fill(); lines.forEach((l, i) => text(g, l, W / 2, y + i * size * 1.25, { size, color: '#2a1a1e', font: FONTS.ui, weight: 900 })); g.restore(); break; }
     case 'speech': { const A = actors[x.actor]; if (!A) break; const hp = toScreen(cam, headPos(A)), size = unit() * .042, lines = wrapLines(g, x.text, size, W * .55), w = Math.min(W * .7, Math.max(...lines.map(l => measure(g, l, size, FONTS.ui, 900))) + size * 1.4), h = lines.length * size * 1.25 + size * .9;
-      const bx = clamp(hp[0] - w / 2, W * .04, W * .96 - w), by = Math.max(H * .06, hp[1] - unit() * .2 * cam.z - h);
+      const bx = clamp(hp[0] - w / 2, W * .04, W * .96 - w), by = Math.max(H * TEXT_TOP, hp[1] - unit() * .2 * cam.z - h);
       g.save(); g.globalAlpha *= a; rr(g, bx, by, w, h, h * .35); g.fillStyle = '#fffaf2'; g.fill(); g.beginPath(); g.moveTo(clamp(hp[0], bx + 20, bx + w - 20) - 12, by + h - 2); g.lineTo(hp[0], by + h + 22); g.lineTo(clamp(hp[0], bx + 20, bx + w - 20) + 12, by + h - 2); g.fill();
       lines.forEach((l, i) => text(g, l, bx + w / 2, by + size * .95 + i * size * 1.25, { size, color: '#2a1a1e', font: FONTS.ui, weight: 900 })); g.restore(); break; }
     // shout: a jagged red burst for a parent's snap (series cold open); pops in, then jitters while it is on screen
-    case 'shout': { const A = actors[x.actor]; if (!A) break; const hp = toScreen(cam, headPos(A)), size = unit() * .048, lines = wrapLines(g, x.text, size, W * .56), w = Math.min(W * .78, Math.max(...lines.map(l => measure(g, l, size, FONTS.title, 700))) + size * 2.2), h = lines.length * size * 1.2 + size * 1.6;
-      const cx = clamp(hp[0], W * .04 + w / 2, W * .96 - w / 2), cy = Math.max(H * .12 + h / 2, hp[1] - unit() * .2 * cam.z - h / 2), pop = 1 + .35 * (1 - ease.outBack(clamp(lt / .25))), jit = Math.sin(lt * 47) * unit() * .004;
+    case 'shout': { const A = actors[x.actor]; if (!A) break; const hp = toScreen(cam, headPos(A)), size = unit() * .044, lines = wrapLines(g, x.text, size, W * .66), w = Math.min(W * .78, Math.max(...lines.map(l => measure(g, l, size, FONTS.title, 700))) + size * 2.2), h = lines.length * size * 1.2 + size * 1.6;
+      const cx = clamp(hp[0], W * .04 + w / 2, W * .96 - w / 2), cy = Math.max(H * (TEXT_TOP + .04) + h / 2, hp[1] - unit() * .2 * cam.z - h / 2), pop = 1 + .35 * (1 - ease.outBack(clamp(lt / .25))), jit = Math.sin(lt * 47) * unit() * .004;
       g.save(); g.globalAlpha *= a; g.translate(cx + jit, cy - jit); g.scale(pop, pop); g.rotate(-.03);
       const spikes = 18, burst = (k) => { g.beginPath(); for (let i = 0; i <= spikes * 2; i++) { const ang = i / (spikes * 2) * Math.PI * 2, r = i % 2 ? 1 : 1.16 + .06 * Math.sin(i * 2.3); g.lineTo(Math.cos(ang) * (w / 2) * r * k, Math.sin(ang) * (h / 2) * r * k); } g.closePath(); };
       burst(1.04); g.fillStyle = '#2a1a1e'; g.fill(); burst(1); g.fillStyle = '#e0473a'; g.fill();
@@ -353,7 +353,35 @@ function interactionProps(p, dur) {
 // ---------------------------------------------------------------- shot
 const GRADE_OP = 'soft-light';
 export function drawParentingShot(g, t, info, images = {}) {
-  const shot = info.shot, p = shot.params.parenting, dur = info.dur, set = SETS[shot.set], so = p.set_options || {}; CUR = `${shot.id} @${Math.floor(t * 2) / 2}s`;
+  const p = info.shot.params.parenting;
+  if (p.split) return drawSplit(g, t, info, images);
+  drawScene(g, t, info.shot, p, info.dur, images);
+}
+// split screen (series format): the reaction that goes wrong on top, the one that works below, one shared clock.
+// The speaking panel is lit with a coloured frame; the other is dimmed. Each panel renders as a full 9:16 scene into
+// an offscreen canvas and shows the band crop_y..crop_y+0.5 of it (where the actors stand).
+let TEXT_TOP = .06;   // highest y (fraction of H) a speech/shout bubble may reach; split panels raise it to their band
+const SPLIT_OFF = {}, SPLIT_COL = { top: '#e0473a', bottom: '#2fb5a3' };
+function drawSplit(g, t, info, images) {
+  const W = E.W, H = E.H, sp = info.shot.params.parenting.split, cy = sp.crop_y ?? .34, act = sp.active || 'both', labels = sp.labels || ['THE SNAP', 'THE SWAP'];
+  for (const [i, k] of ['top', 'bottom'].entries()) {
+    const pn = sp[k]; let off = SPLIT_OFF[k];
+    if (!off || off.width !== W || off.height !== H) { off = SPLIT_OFF[k] = document.createElement('canvas'); off.width = W; off.height = H; }
+    const og = off.getContext('2d'); og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, W, H);
+    TEXT_TOP = cy + .085; drawScene(og, t, { id: `${info.shot.id}:${k}`, set: pn.set }, { ...pn, beat: info.shot.params.parenting.beat }, info.dur, images, { safeArea: false }); TEXT_TOP = .06;
+    const y0 = i * H / 2, lit = act === 'both' || act === k;
+    g.drawImage(off, 0, cy * H, W, H / 2, 0, y0, W, H / 2);
+    if (!lit) { g.save(); g.fillStyle = 'rgba(12,8,14,.62)'; g.fillRect(0, y0, W, H / 2); g.restore(); }
+    else if (act !== 'both') { g.save(); g.strokeStyle = SPLIT_COL[k]; g.lineWidth = unit() * .012; g.shadowColor = SPLIT_COL[k]; g.shadowBlur = unit() * .03; g.strokeRect(g.lineWidth / 2, y0 + g.lineWidth / 2, W - g.lineWidth, H / 2 - g.lineWidth); g.restore(); }
+    const size = unit() * .036, lw = measure(g, labels[i], size, FONTS.ui, 900) + size * 1.4;
+    g.save(); g.globalAlpha = lit ? 1 : .55; rr(g, W * .04, y0 + H * .018, lw, size * 1.7, size * .85); g.fillStyle = SPLIT_COL[k]; g.fill();
+    text(g, labels[i], W * .04 + lw / 2, y0 + H * .018 + size * 1.2, { size, color: '#fff6ea', font: FONTS.ui, weight: 900 }); g.restore();
+  }
+  g.save(); g.fillStyle = '#1c1418'; g.fillRect(0, H / 2 - unit() * .006, W, unit() * .012); g.restore();
+  if (sp.tag) { const size = unit() * .03, lw = measure(g, sp.tag, size, FONTS.ui, 900) + size * 1.4; g.save(); rr(g, W * .96 - lw, H * .018, lw, size * 1.7, size * .85); g.fillStyle = 'rgba(28,20,24,.78)'; g.fill(); text(g, sp.tag, W * .96 - lw / 2, H * .018 + size * 1.2, { size, color: '#ffd98a', font: FONTS.ui, weight: 900 }); g.restore(); }
+}
+function drawScene(g, t, shot, p, dur, images = {}, { safeArea = true } = {}) {
+  const set = SETS[shot.set], so = p.set_options || {}; CUR = `${shot.id} @${Math.floor(t * 2) / 2}s`;
   const time = so.time || set.time || 'day', emotion = p.emotion;
   const actors = buildActors(p, shot, t, dur);
   const props = interactionProps(p, dur);
@@ -376,7 +404,7 @@ export function drawParentingShot(g, t, info, images = {}) {
   if (p.warmth) { veil(g, '#ffb070', .12 * p.warmth, 'soft-light'); glow(g, E.W / 2, E.H * .55, E.W * .9, '#ffb27a', .1 * p.warmth); }
   for (const e of p.effects || []) effect(g, e, t, dur, actors, cam);
   // safe-area check for the focus face (9:16 captions occupy ~72–86%)
-  const F = actors[p.focus]; if (F && t > .05 && t < dur - .05) { const [sx, sy] = toScreen(cam, headPos(F)); if (sx < E.W * .04 || sx > E.W * .96 || sy < E.H * .04 || sy > E.H * .74) warn(`${shot.id}: focus face outside safe area at ${t.toFixed(2)}s (${(sx / E.W).toFixed(2)}, ${(sy / E.H).toFixed(2)})`); }
+  const F = actors[p.focus]; if (safeArea && F && t > .05 && t < dur - .05) { const [sx, sy] = toScreen(cam, headPos(F)); if (sx < E.W * .04 || sx > E.W * .96 || sy < E.H * .04 || sy > E.H * .74) warn(`${shot.id}: focus face outside safe area at ${t.toFixed(2)}s (${(sx / E.W).toFixed(2)}, ${(sy / E.H).toFixed(2)})`); }
   if (p.product) drawProduct(g, p.product, images, t, dur);
   if (p.headline) overlayText(g, { text: p.headline, style: 'title', y: p.headline_y ?? .14, at: 0 }, t, actors, cam);
   for (const x of p.texts || []) overlayText(g, x, t, actors, cam);

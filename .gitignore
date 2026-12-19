@@ -60,3 +60,7 @@ projects/park-goodbye-30s/*
 projects/broken-cracker-part1-fast/*
 !projects/broken-cracker-part1-fast/out/
 !projects/broken-cracker-part1-fast/qc.json
+projects/the-vase-part1/*
+projects/the-vase-part1-fast/*
+!projects/the-vase-part1-fast/out/
+!projects/the-vase-part1-fast/qc.json

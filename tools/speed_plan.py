@@ -40,6 +40,7 @@ def scale(o):
 for s in plan["shots"]:
     s["start"], s["end"] = r(s["start"]), r(s["end"])
     for g in ("actors", "interactions", "effects", "texts", "props", "sfx", "reframes"): scale(s.get(g, []))
+    for k in ("top", "bottom"): scale((s.get("split") or {}).get(k, {}))   # split-screen panels share the shot clock
     if s.get("transition", {}).get("dur"): s["transition"]["dur"] = round(s["transition"]["dur"] / F, 3)
 plan["shots"][-1]["end"] = dur
 for w in plan.get("words", []): w["start"], w["end"] = r(w["start"]), r(w["end"])

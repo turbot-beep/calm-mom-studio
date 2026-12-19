@@ -20,6 +20,20 @@ This file records what they do, what our videos were missing, and the format we 
 They all perform although their lengths differ, because **the emotion lands in the first second and is a moment
 every parent has lived.**
 
+## Format v2 (owner notes, Dec 2026): split screen, valuable object, real anger
+- **Scenario: something of value to the parent breaks** (grandma's vase, the parent's phone, the work laptop, the new
+  car), because that is what makes the rage believable. Snacks and toys are too small.
+- **Split screen:** THE SNAP (red, top) and THE SWAP (teal, bottom) play the same moment on one clock. The panel that
+  is talking is lit with a coloured frame; the other is dimmed. Shot field `split: {top, bottom, active, labels?, tag?,
+  crop_y?}`; each panel holds the usual scene fields and is validated like a shot. One spoken line per shot, so the
+  voiceover and alignment pipeline is unchanged. Dialogue goes in `speech` / `shout` bubbles (captions off on split shots).
+- **Real anger:** shot `delivery: "angry" | "annoyed"`. `voices/speak_takes.py` makes 4-5 takes of that line with the
+  same locked voice at a higher sampling temperature, keeps the most intense, then applies a heat chain (slight pitch
+  lift and speed, presence, compression, soft clip). Write the line the way it would be yelled: short, punchy, with "!" and "?!".
+- **Payoff in the same video:** "1 WEEK LATER", where the snap kid hides the next accident and the swap kid brings it
+  to the parent. Then the one-line truth, brand, and end card with the next part.
+- Example: `examples/the-vase-part1/plan.json` (Part 1 · The Vase; next: Part 2 · The Laptop).
+
 ## The format from now on
 1. **Cold open on the snap (0-3 s).** Open on the parent losing it, in their own voice: an angry pose and expression,
    a speech bubble, a crack or overwhelm effect, and the child crying. No narrator first.

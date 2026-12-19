@@ -44,6 +44,22 @@ export function checkImage(rel, base, w) {
   return real;
 }
 
+const PANEL_KEYS = ['set', 'set_options', 'emotion', 'camera', 'camera_prop', 'focus', 'actors', 'props', 'interactions', 'effects', 'texts', 'warmth'];
+// split screen: two scenes on one shot clock. Each panel is validated as a one-shot plan with the same cast.
+function validateSplit(plan, s, w, d, opts) {
+  need(s.split, w + '.split'); allowed(s.split, ['top', 'bottom', 'active', 'labels', 'tag', 'crop_y'], w + '.split');
+  choose(s.split.active ?? 'both', ['top', 'bottom', 'both'], w + '.split.active');
+  opt(s.split, 'labels', v => { if (!Array.isArray(v) || v.length !== 2) fail(w + '.split.labels', 'expected [top, bottom]'); v.forEach((x, i) => string(x, `${w}.split.labels[${i}]`, 40)); });
+  opt(s.split, 'tag', v => string(v, w + '.split.tag', 40)); opt(s.split, 'crop_y', v => num(v, w + '.split.crop_y', 0, .5));
+  if (s.captions !== false) fail(w, 'split shots carry their dialogue in speech/shout bubbles: set captions:false');
+  if (s.actors || s.props || s.interactions || s.texts || s.product || s.reframes) fail(w, 'put actors/props/interactions/texts inside split.top / split.bottom');
+  for (const k of ['top', 'bottom']) {
+    const pn = s.split[k], pw = `${w}.split.${k}`; need(pn, pw); allowed(pn, PANEL_KEYS, pw);
+    const mini = { version: plan.version, title: 'panel', sequence: plan.sequence, needs: plan.needs, cast: plan.cast, duration: d, captions: false,
+      shots: [{ id: `${s.id}_${k}`, start: 0, end: d, line: '', beat: 'hook', ...pn }] };
+    try { validatePlan(mini, { ...opts, final: false }); } catch (e) { fail(pw, e.message); }
+  }
+}
 export function validatePlan(plan, { final = false, base = null, product = null } = {}) {
   need(plan, 'plan');
   allowed(plan, ['version', 'title', 'sequence', 'duration', 'aspect', 'resolution', 'fps', 'cast', 'needs', 'template', 'shots', 'music', 'sfx', 'captions', 'caption_style', 'voiceover', 'words', 'notes', 'speed', 'retention'], 'plan');
@@ -60,8 +76,10 @@ export function validatePlan(plan, { final = false, base = null, product = null 
   const captionsOn = !!plan.captions;
   for (const [i, s] of shots.entries()) {
     const w = `shots[${i}]${s && s.id ? '(' + s.id + ')' : ''}`; need(s, w);
-    allowed(s, ['id', 'start', 'end', 'line', 'speaker', 'beat', 'set', 'set_options', 'emotion', 'camera', 'camera_prop', 'focus', 'actors', 'props', 'interactions', 'effects', 'effect', 'texts', 'warmth', 'headline', 'headline_y', 'headline_size', 'transition', 'product', 'sfx', 'amb', 'captions', 'notes', 'reframes', 'caption_y'], w);
+    allowed(s, ['id', 'start', 'end', 'line', 'speaker', 'beat', 'set', 'set_options', 'emotion', 'camera', 'camera_prop', 'focus', 'actors', 'props', 'interactions', 'effects', 'effect', 'texts', 'warmth', 'headline', 'headline_y', 'headline_size', 'transition', 'product', 'sfx', 'amb', 'captions', 'notes', 'reframes', 'caption_y', 'split', 'delivery'], w);
+    opt(s, 'delivery', v => { choose(v, ['angry', 'annoyed', 'neutral'], w + '.delivery'); if (!s.line.trim()) fail(w + '.delivery', 'needs a spoken line'); });
     opt(s, 'caption_y', v => num(v, w + '.caption_y', .3, .9));
+    if (s.split !== undefined) validateSplit(plan, s, w, (s.end ?? 0) - (s.start ?? 0), { base, product });
     for (const [j, r] of array(s.reframes || [], w + '.reframes', 24).entries()) { const rw = `${w}.reframes[${j}]`; need(r, rw); allowed(r, ['at', 'z', 'kind', 'duration', 'on', 'dx'], rw); num(r.at, rw + '.at', 0, s.end - s.start); choose(r.kind, ['snap', 'push', 'cut'], rw + '.kind'); num(r.z, rw + '.z', .8, r.kind === 'snap' ? 1.4 : 1.8); opt(r, 'duration', v => num(v, rw + '.duration', .1, s.end - s.start)); opt(r, 'dx', v => num(v, rw + '.dx', -.25, .25)); opt(r, 'on', v => { if (r.kind !== 'cut') fail(rw + '.on', 'only a cut can change the face'); if (!(s.actors || []).some(a => a.id === v)) fail(rw + '.on', `no actor "${v}" in this shot`); }); if (j && r.at < s.reframes[j - 1].at) fail(rw, 'reframes must be in time order'); }
     if (!/^[a-zA-Z0-9_-]{1,64}$/.test(s.id || '') || ids.has(s.id)) fail(w, 'invalid/duplicate id'); ids.add(s.id);
     num(s.start, w + '.start', 0, plan.duration); num(s.end, w + '.end', 0, plan.duration);
@@ -177,7 +195,7 @@ export function compile(plan, project, { final = false, assetsDir = null, produc
     parentingCast: cast, product: { ...(prod.facts || {}), verified: !!prod.verified, images }, markPlaceholders: true };
   const shots = plan.shots.map(s => ({ id: s.id, start: s.start, end: s.end, line: s.line, speaker: s.speaker || 'narrator', scene: s.notes || s.beat, set: s.set, bars: 'none',
     in: { ...s.transition, type: s.transition?.type === 'match_cut' ? 'cut' : s.transition?.type || 'cut' }, sfx: s.sfx || [], amb: s.amb,
-    params: { parenting: { beat: s.beat, emotion: s.emotion, camera: s.camera, camera_prop: s.camera_prop, focus: s.focus, set_options: s.set_options, actors: s.actors, props: s.props, interactions: s.interactions, effects: [...(s.effects || []), ...(s.effect ? [{ id: s.effect }] : [])], texts: s.texts, warmth: s.warmth, headline: s.headline, headline_y: s.headline_y, headline_size: s.headline_size, product: s.product, reframes: s.reframes, caption_y: s.caption_y } },
+    params: { parenting: { beat: s.beat, emotion: s.emotion, camera: s.camera, camera_prop: s.camera_prop, focus: s.focus, set_options: s.set_options, actors: s.actors, props: s.props, interactions: s.interactions, effects: [...(s.effects || []), ...(s.effect ? [{ id: s.effect }] : [])], texts: s.texts, warmth: s.warmth, headline: s.headline, headline_y: s.headline_y, headline_size: s.headline_size, product: s.product, reframes: s.reframes, caption_y: s.caption_y, split: s.split } },
     vignette: false, captions: s.captions !== false }));
   write(path.join(project, 'config.json'), cfg);
   write(path.join(project, 'story/shots.json'), { title: plan.title, duration: plan.duration, shots, music: plan.music?.length ? plan.music : DEFAULT_MUSIC(plan.duration), sfx: plan.sfx || [] });

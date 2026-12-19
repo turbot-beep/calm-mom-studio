@@ -111,3 +111,15 @@ test('hard-cut style and cut-downs: jump cuts every ~1.3 s, 10 s / 30 s edits ke
     assert.deepEqual(familyFor(p.sequence, p.needs || {}), familyFor(src.sequence, src.needs || {}), `${b}-${n} keeps the cast`);
   }
 });
+
+test('split screen + heated delivery: panels validated like shots, bubbles not captions, same cast', () => {
+  const p = load('examples/the-vase-part1/plan.json'), base = path.join(root, 'examples/the-vase-part1');
+  validatePlan(p, { base });
+  const sp = p.shots.filter(s => s.split); assert.ok(sp.length >= 8, 'mostly split shots');
+  assert.ok(sp.some(s => s.split.active === 'top') && sp.some(s => s.split.active === 'bottom'), 'both sides speak');
+  assert.ok(p.shots.some(s => s.delivery === 'angry'), 'the snap is heated');
+  const bad = [q => { q.shots[1].captions = true; }, q => { q.shots[1].split.active = 'left'; }, q => { q.shots[1].split.top.actors[0].id = 'stranger'; },
+    q => { q.shots[1].actors = [{ id: 'parent', x: .3, y: .8 }]; }, q => { q.shots[1].split.top.texts = [{ text: 'HEY', style: 'shout', actor: 'nobody' }]; },
+    q => { q.shots[1].delivery = 'furious'; }, q => { q.shots[0].delivery = 'angry'; }];
+  for (const m of bad) { const q = structuredClone(p); m(q); assert.throws(() => validatePlan(q, { base })); }
+});

@@ -65,3 +65,11 @@ Requires `assets/product/product.json` with `verified: true`, a real image for e
 | `words[].pop` | keyword drawn big with a gradient (kinetic captions) |
 | `reframes` (shot) | `[{at, z 0.8–1.4, kind: snap\|push, duration?}]`, in time order; z is relative to the shot camera |
 | `caption_y` (shot) | 0.3–0.9, kinetic caption height for this shot |
+
+## Split screen and delivery (series format v2)
+| field | meaning |
+|---|---|
+| `split` | `{top, bottom, active: top\|bottom\|both, labels?: [top, bottom], tag?, crop_y?}`. Each panel is `{set, set_options?, emotion, camera?, focus?, actors, props?, interactions?, effects?, texts?, warmth?}`, validated like a shot with the plan's cast. The shot must set `captions: false` and keep actors/props/texts inside the panels. Each panel shows the band `crop_y`..`crop_y + 0.5` of its 9:16 scene (default 0.34); stand actors at y ≈ 0.75 with `scale` 0.8 when `crop_y` is 0.27. |
+| `delivery` | `angry` \| `annoyed` \| `neutral` on a spoken shot: heated takes + heat chain in the same locked voice (`voices/speak_takes.py`). |
+| text style `shout` | jagged red burst bubble tied to `actor`, for a snap line |
+| objects | `vase`, `broken_vase` (shards + flowers) |

@@ -1,0 +1,1940 @@
+{
+ "version": 2,
+ "title": "The Vase - Part 1",
+ "sequence": 3,
+ "template": "wrong_right_demo",
+ "needs": {
+  "parent": "mother",
+  "child": "girl"
+ },
+ "duration": 38.108,
+ "aspect": "9:16",
+ "resolution": "720p",
+ "fps": 24,
+ "captions": true,
+ "music": [
+  {
+   "start": 0,
+   "end": 9.8,
+   "mood": "tension",
+   "intensity": 0.45
+  },
+  {
+   "start": 9.8,
+   "end": 17.6,
+   "mood": "hopeful",
+   "intensity": 0.3
+  },
+  {
+   "start": 17.6,
+   "end": 22.4,
+   "mood": "tension",
+   "intensity": 0.3
+  },
+  {
+   "start": 22.4,
+   "end": 35.4,
+   "mood": "hopeful",
+   "intensity": 0.35
+  }
+ ],
+ "shots": [
+  {
+   "id": "x01",
+   "start": 0.0,
+   "end": 0.92,
+   "line": "",
+   "beat": "hook",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "surprised"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "vase",
+       "x": 0.9,
+       "y": 0.64,
+       "size": 0.17,
+       "to": [
+        0.52,
+        0.758
+       ],
+       "at": 0.0,
+       "duration": 0.4,
+       "rotation": 0,
+       "until": 0.42
+      },
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26,
+       "from": 0.42
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "effects": [
+      {
+       "id": "crack",
+       "at": 0.42,
+       "duration": 0.49,
+       "x": 0.5,
+       "y": 0.62
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "surprised"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "vase",
+       "x": 0.9,
+       "y": 0.64,
+       "size": 0.17,
+       "to": [
+        0.52,
+        0.758
+       ],
+       "at": 0.0,
+       "duration": 0.4,
+       "rotation": 0,
+       "until": 0.42
+      },
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26,
+       "from": 0.42
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "effects": [
+      {
+       "id": "crack",
+       "at": 0.42,
+       "duration": 0.49,
+       "x": 0.5,
+       "y": 0.62,
+       "seed": 4
+      }
+     ]
+    },
+    "active": "both",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "sfx": [
+    {
+     "at": 0.0,
+     "name": "whoosh",
+     "gain": -12
+    },
+    {
+     "at": 0.42,
+     "name": "impact",
+     "gain": -5
+    },
+    {
+     "at": 0.44,
+     "name": "toy_drop",
+     "gain": -9
+    },
+    {
+     "at": 0.46,
+     "name": "shimmer",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "start": 0.92,
+   "end": 3.98,
+   "line": "What did you do?! That was my mother's vase!",
+   "beat": "hook",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "explain_hard",
+       "expression": "angry",
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "WHAT DID YOU DO?!",
+       "style": "shout",
+       "actor": "parent",
+       "at": 0.05,
+       "until": 1.05
+      },
+      {
+       "text": "THAT WAS MY MOTHER'S VASE!",
+       "style": "shout",
+       "actor": "parent",
+       "at": 1.05
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "surprised"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "active": "top",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother",
+   "delivery": "angry"
+  },
+  {
+   "id": "x03",
+   "start": 3.98,
+   "end": 5.74,
+   "line": "It wasn't me!",
+   "beat": "wall",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "crossArms",
+       "expression": "angry"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "head_shake",
+       "expression": "scared",
+       "speaking": true
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "IT WASN'T ME!",
+       "style": "speech",
+       "actor": "child",
+       "at": 0.05
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "surprised"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "active": "top",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "daughter"
+  },
+  {
+   "id": "x04",
+   "start": 5.74,
+   "end": 8.3,
+   "line": "Don't you lie to me! Go to your room. Now!",
+   "beat": "wall",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "point_direction",
+       "expression": "angry",
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "cry"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "DON'T YOU LIE TO ME!",
+       "style": "shout",
+       "actor": "parent",
+       "at": 0.05,
+       "until": 1.45
+      },
+      {
+       "text": "GO TO YOUR ROOM.",
+       "style": "shout",
+       "actor": "parent",
+       "at": 1.45,
+       "until": 2.27
+      },
+      {
+       "text": "NOW!",
+       "style": "shout",
+       "actor": "parent",
+       "at": 2.27
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "surprised"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "active": "top",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother",
+   "delivery": "angry"
+  },
+  {
+   "id": "x05",
+   "start": 8.3,
+   "end": 11.44,
+   "line": "Stop. Don't move. Are you hurt?",
+   "beat": "demonstration",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "crossArms",
+       "expression": "angry"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "cry"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "connection",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "kneel_open",
+       "expression": "worried",
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "handsOnHead",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "STOP.",
+       "style": "speech",
+       "actor": "parent",
+       "at": 0.05,
+       "until": 1.31
+      },
+      {
+       "text": "DON'T MOVE.",
+       "style": "speech",
+       "actor": "parent",
+       "at": 1.31,
+       "until": 2.43
+      },
+      {
+       "text": "ARE YOU HURT?",
+       "style": "speech",
+       "actor": "parent",
+       "at": 2.43
+      }
+     ],
+     "warmth": 0.2
+    },
+    "active": "bottom",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother"
+  },
+  {
+   "id": "x06",
+   "start": 11.44,
+   "end": 14.52,
+   "line": "I broke Grandma's vase. I'm sorry.",
+   "beat": "demonstration",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "crossArms",
+       "expression": "angry"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "cry"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "connection",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "kneel_open",
+       "expression": "tender"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "cry",
+       "speaking": true
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "I BROKE GRANDMA'S VASE.",
+       "style": "speech",
+       "actor": "child",
+       "at": 0.05,
+       "until": 2.27
+      },
+      {
+       "text": "I'M SORRY.",
+       "style": "speech",
+       "actor": "child",
+       "at": 2.27
+      }
+     ],
+     "warmth": 0.3,
+     "effects": [
+      {
+       "id": "warm_bloom",
+       "at": 1.2,
+       "duration": 1.4
+      }
+     ]
+    },
+    "active": "bottom",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "daughter"
+  },
+  {
+   "id": "x07",
+   "start": 14.52,
+   "end": 18.38,
+   "line": "I'm sad about the vase. But you matter more.",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "crossArms",
+       "expression": "angry"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "cry"
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "connection",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.4,
+       "y": 0.75,
+       "scale": 0.8,
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.6,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1
+      }
+     ],
+     "props": [
+      {
+       "id": "broken_vase",
+       "x": 0.5,
+       "y": 0.758,
+       "size": 0.26
+      },
+      {
+       "id": "ball",
+       "x": 0.6,
+       "y": 0.762,
+       "size": 0.045
+      },
+      {
+       "id": "nightstand",
+       "x": 0.9,
+       "y": 0.752,
+       "size": 0.14,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "I'M SAD ABOUT THE VASE.",
+       "style": "speech",
+       "actor": "parent",
+       "at": 0.05,
+       "until": 1.81
+      },
+      {
+       "text": "BUT YOU MATTER MORE.",
+       "style": "speech",
+       "actor": "parent",
+       "at": 1.81
+      }
+     ],
+     "interactions": [
+      {
+       "id": "hug_offer_accept",
+       "a": "parent",
+       "b": "child"
+      }
+     ],
+     "effects": [
+      {
+       "id": "warm_bloom",
+       "at": 0.83,
+       "duration": 2.076
+      },
+      {
+       "id": "heart",
+       "at": 1.661
+      }
+     ],
+     "warmth": 0.8
+    },
+    "active": "bottom",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother"
+  },
+  {
+   "id": "x08",
+   "start": 18.38,
+   "end": 20.58,
+   "line": "Why is my phone in the trash?!",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "tension",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "tension",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "explain_hard",
+       "expression": "angry",
+       "held": "phone",
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "glance_down",
+       "expression": "scared"
+      }
+     ],
+     "props": [
+      {
+       "id": "trash_can",
+       "x": 0.1,
+       "y": 0.755,
+       "size": 0.09,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "1 WEEK LATER",
+       "style": "pill",
+       "y": 0.735,
+       "at": 0.0
+      },
+      {
+       "text": "WHY IS MY PHONE IN THE TRASH?!",
+       "style": "shout",
+       "actor": "parent",
+       "at": 0.05
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "neutral",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "neutral"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "stand",
+       "expression": "worried",
+       "held": "phone"
+      }
+     ],
+     "texts": [
+      {
+       "text": "1 WEEK LATER",
+       "style": "pill",
+       "y": 0.735,
+       "at": 0.0
+      }
+     ]
+    },
+    "active": "top",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother",
+   "delivery": "annoyed"
+  },
+  {
+   "id": "x09",
+   "start": 20.58,
+   "end": 22.14,
+   "line": "I didn't want you to yell.",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "exhaustion",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "exhaustion",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "disappointed",
+       "held": "phone"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "glance_down",
+       "expression": "sad",
+       "speaking": true
+      }
+     ],
+     "props": [
+      {
+       "id": "trash_can",
+       "x": 0.1,
+       "y": 0.755,
+       "size": 0.09,
+       "layer": "back"
+      }
+     ],
+     "texts": [
+      {
+       "text": "I DIDN'T WANT YOU TO YELL.",
+       "style": "speech",
+       "actor": "child",
+       "at": 0.05
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "neutral",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "neutral"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "stand",
+       "expression": "worried",
+       "held": "phone"
+      }
+     ]
+    },
+    "active": "top",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "daughter"
+  },
+  {
+   "id": "x10",
+   "start": 22.14,
+   "end": 26.28,
+   "line": "Mom? I cracked your phone. I'm sorry.",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "connection",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "exhaustion",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "disappointed",
+       "held": "phone"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "glance_down",
+       "expression": "sad"
+      }
+     ],
+     "props": [
+      {
+       "id": "trash_can",
+       "x": 0.1,
+       "y": 0.755,
+       "size": 0.09,
+       "layer": "back"
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "connection",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "listen",
+       "expression": "calm"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "hold_up_pieces",
+       "expression": "worried",
+       "held": "phone",
+       "speaking": true
+      }
+     ],
+     "texts": [
+      {
+       "text": "MOM?",
+       "style": "speech",
+       "actor": "child",
+       "at": 0.05,
+       "until": 1.01
+      },
+      {
+       "text": "I CRACKED YOUR PHONE.",
+       "style": "speech",
+       "actor": "child",
+       "at": 1.01,
+       "until": 2.97
+      },
+      {
+       "text": "I'M SORRY.",
+       "style": "speech",
+       "actor": "child",
+       "at": 2.97
+      }
+     ],
+     "warmth": 0.3
+    },
+    "active": "bottom",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "daughter"
+  },
+  {
+   "id": "x11",
+   "start": 26.28,
+   "end": 27.58,
+   "line": "Thank you for telling me.",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "joy",
+   "camera": "wide",
+   "captions": false,
+   "split": {
+    "top": {
+     "set": "living_room",
+     "emotion": "exhaustion",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.3,
+       "y": 0.75,
+       "scale": 0.8,
+       "action": "stand",
+       "expression": "disappointed",
+       "held": "phone"
+      },
+      {
+       "id": "child",
+       "x": 0.68,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1,
+       "action": "glance_down",
+       "expression": "sad"
+      }
+     ],
+     "props": [
+      {
+       "id": "trash_can",
+       "x": 0.1,
+       "y": 0.755,
+       "size": 0.09,
+       "layer": "back"
+      }
+     ]
+    },
+    "bottom": {
+     "set": "living_room",
+     "emotion": "joy",
+     "camera": "wide",
+     "actors": [
+      {
+       "id": "parent",
+       "x": 0.4,
+       "y": 0.75,
+       "scale": 0.8,
+       "speaking": true
+      },
+      {
+       "id": "child",
+       "x": 0.6,
+       "y": 0.75,
+       "scale": 0.8,
+       "facing": -1
+      }
+     ],
+     "texts": [
+      {
+       "text": "THANK YOU FOR TELLING ME.",
+       "style": "speech",
+       "actor": "parent",
+       "at": 0.05
+      }
+     ],
+     "interactions": [
+      {
+       "id": "hug_offer_accept",
+       "a": "parent",
+       "b": "child"
+      }
+     ],
+     "effects": [
+      {
+       "id": "warm_bloom",
+       "at": 0.304,
+       "duration": 0.911
+      }
+     ],
+     "warmth": 1
+    },
+    "active": "bottom",
+    "tag": "PART 1 \u00b7 THE VASE",
+    "crop_y": 0.27
+   },
+   "speaker": "mother"
+  },
+  {
+   "id": "x12",
+   "start": 27.58,
+   "end": 31.98,
+   "line": "Yell, and they learn to hide it. Stay calm, and they bring it to you.",
+   "beat": "transformation",
+   "set": "living_room",
+   "emotion": "joy",
+   "camera": "wide",
+   "warmth": 1,
+   "actors": [
+    {
+     "id": "parent",
+     "x": 0.4,
+     "y": 0.75,
+     "scale": 0.8
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "y": 0.75,
+     "scale": 0.8,
+     "facing": -1
+    }
+   ],
+   "interactions": [
+    {
+     "id": "hug_offer_accept",
+     "a": "parent",
+     "b": "child",
+     "phase": 0.9
+    }
+   ],
+   "texts": [
+    {
+     "text": "YELL \u2192 THEY HIDE IT.",
+     "style": "stamp",
+     "y": 0.15,
+     "at": 0.189,
+     "size": 0.09
+    },
+    {
+     "text": "STAY CALM \u2192 THEY BRING IT TO YOU.",
+     "style": "stamp",
+     "y": 0.25,
+     "at": 1.887,
+     "size": 0.08
+    }
+   ],
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.35
+   }
+  },
+  {
+   "id": "x14",
+   "start": 31.98,
+   "end": 38.108,
+   "line": "Part two: the laptop. See what's inside through the link in our bio.",
+   "beat": "cta",
+   "set": "product_stage",
+   "emotion": "joy",
+   "camera": "still",
+   "captions": false,
+   "product": {
+    "kind": "end_card"
+   },
+   "transition": {
+    "type": "dipWhite",
+    "dur": 0.4
+   },
+   "texts": [
+    {
+     "text": "NEXT: PART 2 \u00b7 THE LAPTOP \u2192",
+     "style": "pill",
+     "y": 0.93
+    }
+   ],
+   "sfx": [
+    {
+     "at": 0.267,
+     "name": "soft_reveal",
+     "gain": -14
+    },
+    {
+     "at": 2.004,
+     "name": "pop",
+     "gain": -16
+    }
+   ]
+  }
+ ],
+ "notes": "Series format v2: split screen (snap on top, swap below), heated delivery on the snap lines, valuable-object scenario, 1-week-later payoff. | aligned to voiceover/the-vase-part1/voiceover.wav (38.108s, 12 anchors)",
+ "words": [
+  {
+   "word": "What",
+   "start": 0.98,
+   "end": 1.48
+  },
+  {
+   "word": "did",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "word": "you",
+   "start": 1.6,
+   "end": 1.7
+  },
+  {
+   "word": "do?!",
+   "start": 1.7,
+   "end": 2.02
+  },
+  {
+   "word": "That",
+   "start": 2.02,
+   "end": 3.16
+  },
+  {
+   "word": "was",
+   "start": 3.16,
+   "end": 3.32
+  },
+  {
+   "word": "my",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "word": "mother's",
+   "start": 3.44,
+   "end": 3.8
+  },
+  {
+   "word": "vase!",
+   "start": 3.8,
+   "end": 4.04
+  },
+  {
+   "word": "It",
+   "start": 4.04,
+   "end": 4.84
+  },
+  {
+   "word": "wasn't",
+   "start": 4.84,
+   "end": 5.34
+  },
+  {
+   "word": "me!",
+   "start": 5.34,
+   "end": 5.8
+  },
+  {
+   "word": "Don't",
+   "start": 5.8,
+   "end": 6.68
+  },
+  {
+   "word": "you",
+   "start": 6.68,
+   "end": 6.74
+  },
+  {
+   "word": "lie",
+   "start": 6.74,
+   "end": 6.96
+  },
+  {
+   "word": "to",
+   "start": 6.96,
+   "end": 7.08
+  },
+  {
+   "word": "me!",
+   "start": 7.08,
+   "end": 7.24
+  },
+  {
+   "word": "Go",
+   "start": 7.24,
+   "end": 7.6
+  },
+  {
+   "word": "to",
+   "start": 7.6,
+   "end": 7.7
+  },
+  {
+   "word": "your",
+   "start": 7.7,
+   "end": 7.82
+  },
+  {
+   "word": "room.",
+   "start": 7.82,
+   "end": 8.06
+  },
+  {
+   "word": "Now!",
+   "start": 8.06,
+   "end": 8.36
+  },
+  {
+   "word": "Stop.",
+   "start": 8.36,
+   "end": 9.24
+  },
+  {
+   "word": "Don't",
+   "start": 9.66,
+   "end": 10.22
+  },
+  {
+   "word": "move.",
+   "start": 10.22,
+   "end": 10.52
+  },
+  {
+   "word": "Are",
+   "start": 10.78,
+   "end": 11.06
+  },
+  {
+   "word": "you",
+   "start": 11.06,
+   "end": 11.2
+  },
+  {
+   "word": "hurt?",
+   "start": 11.2,
+   "end": 11.5
+  },
+  {
+   "word": "I",
+   "start": 11.5,
+   "end": 12.08
+  },
+  {
+   "word": "broke",
+   "start": 12.08,
+   "end": 12.44
+  },
+  {
+   "word": "Grandma's",
+   "start": 12.44,
+   "end": 13.1
+  },
+  {
+   "word": "vase.",
+   "start": 13.1,
+   "end": 13.4
+  },
+  {
+   "word": "I'm",
+   "start": 13.76,
+   "end": 14.12
+  },
+  {
+   "word": "sorry.",
+   "start": 14.12,
+   "end": 14.58
+  },
+  {
+   "word": "I'm",
+   "start": 14.58,
+   "end": 15.42
+  },
+  {
+   "word": "sad",
+   "start": 15.42,
+   "end": 15.72
+  },
+  {
+   "word": "about",
+   "start": 15.72,
+   "end": 15.94
+  },
+  {
+   "word": "the",
+   "start": 15.94,
+   "end": 16.08
+  },
+  {
+   "word": "vase.",
+   "start": 16.08,
+   "end": 16.38
+  },
+  {
+   "word": "But",
+   "start": 16.38,
+   "end": 17.22
+  },
+  {
+   "word": "you",
+   "start": 17.22,
+   "end": 17.54
+  },
+  {
+   "word": "matter",
+   "start": 17.54,
+   "end": 17.86
+  },
+  {
+   "word": "more.",
+   "start": 17.86,
+   "end": 18.22
+  },
+  {
+   "word": "Why",
+   "start": 18.44,
+   "end": 18.94
+  },
+  {
+   "word": "is",
+   "start": 18.94,
+   "end": 19.1
+  },
+  {
+   "word": "my",
+   "start": 19.1,
+   "end": 19.24
+  },
+  {
+   "word": "phone",
+   "start": 19.24,
+   "end": 19.52
+  },
+  {
+   "word": "in",
+   "start": 19.52,
+   "end": 19.64
+  },
+  {
+   "word": "the",
+   "start": 19.64,
+   "end": 19.72
+  },
+  {
+   "word": "trash?!",
+   "start": 19.72,
+   "end": 19.98
+  },
+  {
+   "word": "I",
+   "start": 20.64,
+   "end": 20.9
+  },
+  {
+   "word": "didn't",
+   "start": 20.9,
+   "end": 21.32
+  },
+  {
+   "word": "want",
+   "start": 21.32,
+   "end": 21.52
+  },
+  {
+   "word": "you",
+   "start": 21.52,
+   "end": 21.72
+  },
+  {
+   "word": "to",
+   "start": 21.72,
+   "end": 21.88
+  },
+  {
+   "word": "yell.",
+   "start": 21.88,
+   "end": 22.2
+  },
+  {
+   "word": "Mom?",
+   "start": 22.2,
+   "end": 23.2
+  },
+  {
+   "word": "I",
+   "start": 23.2,
+   "end": 23.78
+  },
+  {
+   "word": "cracked",
+   "start": 23.78,
+   "end": 24.28
+  },
+  {
+   "word": "your",
+   "start": 24.28,
+   "end": 24.5
+  },
+  {
+   "word": "phone.",
+   "start": 24.5,
+   "end": 24.92
+  },
+  {
+   "word": "I'm",
+   "start": 25.16,
+   "end": 25.56
+  },
+  {
+   "word": "sorry.",
+   "start": 25.56,
+   "end": 26.08
+  },
+  {
+   "word": "Thank",
+   "start": 26.34,
+   "end": 26.9
+  },
+  {
+   "word": "you",
+   "start": 26.9,
+   "end": 27.02
+  },
+  {
+   "word": "for",
+   "start": 27.02,
+   "end": 27.14
+  },
+  {
+   "word": "telling",
+   "start": 27.14,
+   "end": 27.36
+  },
+  {
+   "word": "me.",
+   "start": 27.36,
+   "end": 27.64
+  },
+  {
+   "word": "Yell,",
+   "start": 27.64,
+   "end": 28.4
+  },
+  {
+   "word": "and",
+   "start": 28.4,
+   "end": 28.64
+  },
+  {
+   "word": "they",
+   "start": 28.64,
+   "end": 28.76
+  },
+  {
+   "word": "learn",
+   "start": 28.76,
+   "end": 29.02
+  },
+  {
+   "word": "to",
+   "start": 29.02,
+   "end": 29.22
+  },
+  {
+   "word": "hide",
+   "start": 29.22,
+   "end": 29.44
+  },
+  {
+   "word": "it.",
+   "start": 29.44,
+   "end": 29.7
+  },
+  {
+   "word": "Stay",
+   "start": 29.7,
+   "end": 30.52
+  },
+  {
+   "word": "calm,",
+   "start": 30.52,
+   "end": 30.94
+  },
+  {
+   "word": "and",
+   "start": 30.94,
+   "end": 31.12
+  },
+  {
+   "word": "they",
+   "start": 31.12,
+   "end": 31.22
+  },
+  {
+   "word": "bring",
+   "start": 31.22,
+   "end": 31.44
+  },
+  {
+   "word": "it",
+   "start": 31.44,
+   "end": 31.56
+  },
+  {
+   "word": "to",
+   "start": 31.56,
+   "end": 31.76
+  },
+  {
+   "word": "you.",
+   "start": 31.76,
+   "end": 32.04
+  },
+  {
+   "word": "Part",
+   "start": 32.04,
+   "end": 32.66
+  },
+  {
+   "word": "two:",
+   "start": 32.66,
+   "end": 32.96
+  },
+  {
+   "word": "the",
+   "start": 32.96,
+   "end": 33.2
+  },
+  {
+   "word": "laptop.",
+   "start": 33.2,
+   "end": 33.64
+  },
+  {
+   "word": "See",
+   "start": 33.64,
+   "end": 34.42
+  },
+  {
+   "word": "what's",
+   "start": 34.42,
+   "end": 34.68
+  },
+  {
+   "word": "inside",
+   "start": 34.68,
+   "end": 35.1
+  },
+  {
+   "word": "through",
+   "start": 35.1,
+   "end": 35.36
+  },
+  {
+   "word": "the",
+   "start": 35.36,
+   "end": 35.48
+  },
+  {
+   "word": "link",
+   "start": 35.48,
+   "end": 35.72
+  },
+  {
+   "word": "in",
+   "start": 35.72,
+   "end": 35.86
+  },
+  {
+   "word": "our",
+   "start": 35.86,
+   "end": 35.98
+  },
+  {
+   "word": "bio.",
+   "start": 35.98,
+   "end": 36.3
+  }
+ ]
+}

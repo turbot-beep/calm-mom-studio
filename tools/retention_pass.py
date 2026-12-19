@@ -90,6 +90,10 @@ for i, s in enumerate(shots):
     for x in s.get("texts", []) + s.get("effects", []): ev.append(x.get("at", 0)); vis.append(x.get("at", 0))
     if s.get("product"):
         ev += product_events(s["product"], d); s["caption_y"] = .84
+    elif s.get("split"):   # split screen: fixed framing; the speaker switch, bubbles and panel effects are the changes
+        for k in ("top", "bottom"):
+            for x in s["split"][k].get("texts", []) + s["split"][k].get("effects", []): ev.append(x.get("at", 0)); vis.append(x.get("at", 0))
+            for it in s["split"][k].get("interactions", []): ev.append(it.get("at", 0) + .6)
     elif a.style == "hard":
         rf = jump_cuts(s, i, d); s.pop("reframes", None)
         if rf: s["reframes"] = rf; c = [r["at"] for r in rf if r["kind"] == "cut"]; cuts += len(c); ev += c
