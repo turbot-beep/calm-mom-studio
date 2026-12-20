@@ -1,76 +1,76 @@
 [
  {
   "id": "x02",
-  "start": 2.54,
+  "start": 2.62,
   "voice": "mother",
   "text": "What did you do?! That was my mother's vase!",
   "delivery": "angry"
  },
  {
   "id": "x03",
-  "start": 5.6,
+  "start": 5.22,
   "voice": "daughter",
   "text": "It wasn't me!"
  },
  {
   "id": "x04",
-  "start": 7.34,
+  "start": 6.96,
   "voice": "mother",
   "text": "Don't you lie to me! Go to your room. Now!",
   "delivery": "angry"
  },
  {
   "id": "x05",
-  "start": 9.92,
+  "start": 9.52,
   "voice": "mother",
   "text": "Stop. Don't move. Are you hurt?"
  },
  {
   "id": "x06",
-  "start": 13.06,
+  "start": 12.68,
   "voice": "daughter",
   "text": "I broke Grandma's vase. I'm sorry."
  },
  {
   "id": "x07",
-  "start": 16.14,
+  "start": 15.74,
   "voice": "mother",
   "text": "I'm sad about the vase. But you matter more."
  },
  {
   "id": "x08",
-  "start": 20.04,
+  "start": 19.66,
   "voice": "mother",
   "text": "Why is my phone in the trash?!",
   "delivery": "annoyed"
  },
  {
   "id": "x09",
-  "start": 22.4,
+  "start": 22.18,
   "voice": "daughter",
   "text": "I didn't want you to yell."
  },
  {
   "id": "x10",
-  "start": 24.02,
+  "start": 23.82,
   "voice": "daughter",
   "text": "Mom? I cracked your phone. I'm sorry."
  },
  {
   "id": "x11",
-  "start": 28.16,
+  "start": 27.68,
   "voice": "mother",
   "text": "Thank you for telling me."
  },
  {
   "id": "x12",
-  "start": 29.46,
+  "start": 29.24,
   "voice": "narrator",
   "text": "Yell, and they learn to hide it. Stay calm, and they bring it to you."
  },
  {
   "id": "x14",
-  "start": 33.84,
+  "start": 33.7,
   "voice": "narrator",
   "text": "Part two: the laptop. See what's inside through the link in our bio."
  }
