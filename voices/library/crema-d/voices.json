@@ -1,0 +1,389 @@
+[
+{
+"id": "1007",
+"age": 38,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 129,
+"angry_hz": 356,
+"angry2_hz": 152
+},
+{
+"id": "1020",
+"age": 61,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 144,
+"angry_hz": 320,
+"angry2_hz": 208
+},
+{
+"id": "1030",
+"age": 42,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 148,
+"angry_hz": 372,
+"angry2_hz": 198
+},
+{
+"id": "1006",
+"age": 58,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 152,
+"angry_hz": 330,
+"angry2_hz": 192
+},
+{
+"id": "1056",
+"age": 52,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 154,
+"angry_hz": 432,
+"angry2_hz": 195
+},
+{
+"id": "1055",
+"age": 57,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 157,
+"angry_hz": 457,
+"angry2_hz": 205
+},
+{
+"id": "1084",
+"age": 46,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 157,
+"angry_hz": 333,
+"angry2_hz": 190
+},
+{
+"id": "1037",
+"age": 45,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 167,
+"angry_hz": 405,
+"angry2_hz": 258
+},
+{
+"id": "1074",
+"age": 31,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 168,
+"angry_hz": 416,
+"angry2_hz": 276
+},
+{
+"id": "1061",
+"age": 51,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 170,
+"angry_hz": 457,
+"angry2_hz": 175
+},
+{
+"id": "1028",
+"age": 57,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 173,
+"angry_hz": 410,
+"angry2_hz": 242
+},
+{
+"id": "1025",
+"age": 48,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 174,
+"angry_hz": 276,
+"angry2_hz": 184
+},
+{
+"id": "1075",
+"age": 40,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 175,
+"angry_hz": 372,
+"angry2_hz": 271
+},
+{
+"id": "1024",
+"age": 59,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 176,
+"angry_hz": 291,
+"angry2_hz": 237
+},
+{
+"id": "1052",
+"age": 33,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 176,
+"angry_hz": 381,
+"angry2_hz": 291
+},
+{
+"id": "1091",
+"age": 29,
+"race": "Asian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 178,
+"angry_hz": 344,
+"angry2_hz": 230
+},
+{
+"id": "1013",
+"age": 22,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 182,
+"angry_hz": 281,
+"angry2_hz": 323
+},
+{
+"id": "1076",
+"age": 25,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 186,
+"angry_hz": 262,
+"angry2_hz": 222
+},
+{
+"id": "1072",
+"age": 33,
+"race": "Asian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 187,
+"angry_hz": 372,
+"angry2_hz": 286
+},
+{
+"id": "1073",
+"age": 24,
+"race": "African American",
+"ethnicity": "Hispanic",
+"neutral_hz": 188,
+"angry_hz": 344,
+"angry2_hz": 286
+},
+{
+"id": "1060",
+"age": 28,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 192,
+"angry_hz": 276,
+"angry2_hz": 262
+},
+{
+"id": "1021",
+"age": 30,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 193,
+"angry_hz": 314,
+"angry2_hz": 211
+},
+{
+"id": "1018",
+"age": 25,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 194,
+"angry_hz": 381,
+"angry2_hz": 281
+},
+{
+"id": "1004",
+"age": 42,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 195,
+"angry_hz": 410,
+"angry2_hz": 352
+},
+{
+"id": "1029",
+"age": 33,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 200,
+"angry_hz": 416,
+"angry2_hz": 320
+},
+{
+"id": "1009",
+"age": 24,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 203,
+"angry_hz": 471,
+"angry2_hz": 356
+},
+{
+"id": "1063",
+"age": 33,
+"race": "African American",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 205,
+"angry_hz": 390,
+"angry2_hz": 262
+},
+{
+"id": "1012",
+"age": 23,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 208,
+"angry_hz": 302,
+"angry2_hz": 241
+},
+{
+"id": "1054",
+"age": 36,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 208,
+"angry_hz": 432,
+"angry2_hz": 291
+},
+{
+"id": "1058",
+"age": 36,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 208,
+"angry_hz": 471,
+"angry2_hz": 239
+},
+{
+"id": "1089",
+"age": 24,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 208,
+"angry_hz": 390,
+"angry2_hz": 320
+},
+{
+"id": "1008",
+"age": 46,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 209,
+"angry_hz": 471,
+"angry2_hz": 267
+},
+{
+"id": "1079",
+"age": 21,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 211,
+"angry_hz": 323,
+"angry2_hz": 248
+},
+{
+"id": "1010",
+"age": 27,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 213,
+"angry_hz": 432,
+"angry2_hz": 225
+},
+{
+"id": "1003",
+"age": 21,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 215,
+"angry_hz": 417,
+"angry2_hz": 348
+},
+{
+"id": "1043",
+"age": 25,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 216,
+"angry_hz": 348,
+"angry2_hz": 250
+},
+{
+"id": "1078",
+"age": 21,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 224,
+"angry_hz": 390,
+"angry2_hz": 269
+},
+{
+"id": "1046",
+"age": 22,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 225,
+"angry_hz": 333,
+"angry2_hz": 250
+},
+{
+"id": "1049",
+"age": 25,
+"race": "Caucasian",
+"ethnicity": "Hispanic",
+"neutral_hz": 225,
+"angry_hz": 337,
+"angry2_hz": 267
+},
+{
+"id": "1047",
+"age": 22,
+"race": "Unknown",
+"ethnicity": "Hispanic",
+"neutral_hz": 226,
+"angry_hz": 340,
+"angry2_hz": 314
+},
+{
+"id": "1053",
+"age": 35,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 229,
+"angry_hz": 360,
+"angry2_hz": 269
+},
+{
+"id": "1082",
+"age": 20,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 229,
+"angry_hz": 410,
+"angry2_hz": 256
+},
+{
+"id": "1002",
+"age": 21,
+"race": "Caucasian",
+"ethnicity": "Not Hispanic",
+"neutral_hz": 239,
+"angry_hz": 232,
+"angry2_hz": 333
+}
+]
