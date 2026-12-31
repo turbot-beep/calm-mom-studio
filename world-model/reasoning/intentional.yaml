@@ -1,0 +1,4 @@
+principle: An action follows from what the character wants and knows right now.
+fields: {goal: "characters.<id>.goal", knows: "initial.characters.<id>.knows", learns: "action.learns", needs: "action.needs"}
+ask:
+  - {id: intent, text: "Given what each character wants and knows here, is each action the sensible next move?"}

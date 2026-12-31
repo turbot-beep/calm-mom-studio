@@ -1,0 +1,5 @@
+principle: Doing something again must do something new.
+rules:
+  T1_repetition: "The same person doing the same thing to the same object again is a question, never an automatic error."
+fresh_after_seconds: 20      # by then the time, the weather or the inbox may have changed
+again: {id: again, text: "{who} does '{what}' again {gap} s after the last time. What new reason or information makes it worth showing?"}

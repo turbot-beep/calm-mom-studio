@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "World state after one beat",
+ "description": "Written by tools/world_model.py next to the production file. 'planned' comes from simulating the story. 'observed' is filled only from real frames and never overwrites the plan.",
+ "type": "object",
+ "required": ["scene_id", "clip", "beat", "time", "planned"],
+ "properties": {
+  "scene_id": {"type": "string"}, "clip": {"type": "string"}, "beat": {"type": "string"}, "time": {"type": "array", "items": {"type": "number"}},
+  "planned": {"$ref": "#/$defs/state"}, "observed": {"$ref": "#/$defs/state"},
+  "completed": {"type": "array", "items": {"type": "string"}}
+ },
+ "$defs": {"state": {"type": "object", "properties": {
+  "characters": {"type": "object", "additionalProperties": {"type": "object", "properties": {"zone": {"type": "string"}, "posture": {"type": "string"}, "goal": {"type": "string"}, "emotion": {"type": "string"}, "intensity": {"type": "number"}, "knows": {"type": "array", "items": {"type": "string"}}, "worn": {"type": "object"}}}},
+  "objects": {"type": "object", "description": "object -> zone:<z>, on:<fixture>, in:<bag>, <who>.hand_L, <who>.shoulder_R or <who>.worn", "additionalProperties": {"type": "string"}},
+  "fixtures": {"type": "object"}}}}
+}

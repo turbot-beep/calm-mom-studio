@@ -17,9 +17,11 @@ Read `PRODUCTION.md` for this series' script structure, library and pipeline. Th
 The checker enforces the first seven in every production. A new brand gets its own folder under `brand-kits/` in the same shape.
 
 ## Video validation (required)
-1. **Before any paid generation:** follow `validation-engine/pre-render-validator.md`. Nothing is submitted while `python3 tools/validate_world.py <world-state.json>` reports FAIL.
+The table above is for writing a scene. For checking one, a single command picks the rules, so do not load rule files yourself: `python3 tools/world_model.py check <world-state.json>`. Stages, questions and footage checks are in `world-model/README.md`; the list of modules is `world-model/INDEX.md`.
+
+1. **Before any paid generation:** follow `validation-engine/pre-render-validator.md`, run `world_model.py check`, settle its open questions, then `python3 tools/gate.py ready <world-state.json> <clip>`. A hook in `.claude/settings.json` refuses paid tools until that passed, a quote exists and the user wrote "Generate for N credits". Never work around it or edit `.world-model/` by hand.
 2. **Before spending credits:** show the storyboard, the validation report and an exact quote, then wait for approval. List what editing can fix for free first, then the fewest paid seconds for the rest. Preview at the lowest resolution. No high-resolution render before the preview is approved.
-3. **After every render:** follow `validation-engine/post-render-validator.md` on the actual frames, and add new kinds of errors to `validation-engine/known-generation-errors.json`.
+3. **After every render:** follow `validation-engine/post-render-validator.md` on the actual frames (`world_model.py inspect` names the moments, `observe` records them and names the cheapest fix), and add new kinds of errors to `validation-engine/known-generation-errors.json`.
 4. **Product artwork, wording, price and links** come from approved files only. If one is missing, stop at that scene and ask for it. Never invent a page or cover. Quote only entries marked `approved`. This repository is public, so paid product files stay in the git-ignored `private/` folder.
 
 Load only what the job needs: the pre-render guide, matching entries in the error log, and the rule file for a rule that failed. Reuse approved characters, locations, props and clips, and regenerate single clips, not whole videos.

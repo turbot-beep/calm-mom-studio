@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "how_to_use": "tools/gate.py checks a clip's params against 'accepts'. 'habits' were seen in our own renders; the ones whose words fit a clip are shown with its result.",
+ "models": {
+  "seedance_2_0": {
+   "accepts": {
+    "duration": [
+     4,
+     15
+    ],
+    "resolution": [
+     "480p",
+     "720p",
+     "1080p",
+     "4k"
+    ],
+    "aspect_ratio": [
+     "auto",
+     "16:9",
+     "9:16",
+     "4:3",
+     "3:4",
+     "1:1",
+     "21:9"
+    ],
+    "roles": [
+     "start_image",
+     "end_image",
+     "image",
+     "image_references",
+     "video_references",
+     "audio_references"
+    ]
+   },
+   "max_pictures": 9,
+   "must_state": [
+    "resolution",
+    "duration",
+    "aspect_ratio"
+   ],
+   "why_state": "the service falls back to 720p when no resolution is given, which costs more than a 480p preview",
+   "preview_resolution": "480p",
+   "source": "provider's live catalog, read 2026-12-31"
+  }
+ },
+ "habits": [
+  {
+   "id": "H-footwear",
+   "model": "seedance_2_0",
+   "when": [
+    "footwear"
+   ],
+   "text": "Skips the moment a shoe goes on when a clip asks for several actions. One boot per clip.",
+   "status": "confirmed",
+   "errors": [
+    "E001",
+    "E018"
+   ]
+  },
+  {
+   "id": "H-choice",
+   "model": "seedance_2_0",
+   "when": [
+    "choice"
+   ],
+   "text": "Points at whichever object is nearest. Have the person touch the chosen one, and move the other away.",
+   "status": "confirmed",
+   "errors": [
+    "E019"
+   ]
+  },
+  {
+   "id": "H-leftovers",
+   "model": "seedance_2_0",
+   "when": [
+    "references"
+   ],
+   "text": "Copies stray objects and logos from reference pictures. Clean the picture first.",
+   "status": "confirmed",
+   "errors": [
+    "E011"
+   ]
+  },
+  {
+   "id": "H-whisper",
+   "model": "seedance_2_0",
+   "when": [
+    "dialogue"
+   ],
+   "text": "Lines written as breathless or under the breath can come out whispered and about 20 dB too quiet. Ask for a full, spoken voice.",
+   "status": "confirmed",
+   "errors": [
+    "E023"
+   ]
+  }
+ ]
+}

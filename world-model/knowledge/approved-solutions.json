@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "how_to_use": "Reuse these before making anything new. Add an entry only for work the owner approved or that was confirmed on footage. Private storyboards, footage and paid pages stay out of this public repository.",
+ "solutions": [
+  {"id": "first-person-still-then-video", "for": ["first_person"], "do": "Make one photorealistic eye-level still from approved pictures, get it approved, then use it as the start frame of one continuous clip. No 3D scene and no measured camera track needed.", "asset": "cinematography/reference-frames/first-person-hands-keys.md", "evidence": "owner approved the still; the finished clip stayed in first person in every frame checked"},
+  {"id": "touch-not-point", "for": ["choice"], "do": "The person lays a hand on the chosen object while saying its name.", "asset": "validation-engine/gesture-object-alignment.yaml", "evidence": "E019, confirmed on footage"},
+  {"id": "one-boot-per-clip", "for": ["footwear"], "do": "Give each shoe its own clip, from picking it up to standing in it.", "asset": null, "evidence": "E018, confirmed on footage"},
+  {"id": "composite-real-pages", "for": ["product"], "do": "Film the screen or sheet blank and place the approved artwork in the edit.", "asset": "storytelling-frameworks/product-interaction.md", "evidence": "used on finished footage"},
+  {"id": "trim-before-regenerate", "for": ["people"], "do": "If only the first or last half second is wrong, trim it. It is free.", "asset": "validation-engine/post-render-validator.md", "evidence": "used on finished footage"}
+ ]
+}

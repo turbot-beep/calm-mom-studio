@@ -1,0 +1,19 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "One action inside a beat",
+ "description": "Extends the actions in ../../validation-engine/world-state-schema.json. Only who, do, why and cause are required. The tool marks an action completed by simulating it.",
+ "type": "object",
+ "required": ["who", "do", "why", "cause"],
+ "properties": {
+  "who": {"type": "string"},
+  "do": {"enum": ["move", "pick_up", "put_down", "transfer", "put_on", "take_off", "set_fixture", "posture", "gesture", "reference_product"]},
+  "verb": {"type": "string", "description": "what a gesture means, for example check_watch. Needed to notice repetition"},
+  "object": {"type": "string"},
+  "why": {"type": "string", "description": "motivation"},
+  "cause": {"type": "string", "description": "'initial' or a beat id"},
+  "needs": {"type": "array", "items": {"type": "string"}, "description": "preconditions: 'mother knows running_late', 'child.worn.foot_L == none', 'boots @ zone:mat'"},
+  "learns": {"type": "array", "items": {"type": "string"}, "description": "facts the actor knows from now on"},
+  "new_reason": {"type": "string", "description": "why doing the same thing again is worth showing"},
+  "expects": {"type": "string", "description": "what should follow from it"}
+ }
+}

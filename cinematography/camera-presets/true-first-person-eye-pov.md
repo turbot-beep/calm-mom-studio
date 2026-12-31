@@ -37,6 +37,8 @@ Then describe **what the eyes do**, in order: "looks down at", "raises the left 
 1. Lay the place out in metres from existing footage: walls, furniture, props, people.
 2. Give the character a neck, shoulders and arms. Put the camera at the eyes and move the head from target to target. A plain 3D draft does this for free. Cropped photos cannot, because they were shot from outside.
 3. Copy samples of the eye path into `viewpoint.camera_track` and run the checker.
+
+   **Simpler, and proven:** one approved eye-level still as the start frame. List it in `viewpoint.pictures` as `{"id": ..., "view": "eyes", "use": "start_frame", "status": "approved"}`. Then no 3D draft and no camera track is needed.
 4. For a paid render, use a first frame that passes the quick test. Never give the model an outside picture of the character as the first or last frame.
 
 ## Leaving first person

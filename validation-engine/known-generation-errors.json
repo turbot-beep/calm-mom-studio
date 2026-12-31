@@ -1,6 +1,6 @@
 {
  "version": 1,
- "how_to_use": "Before prompting, read entries whose applies_when fits. After a render, add new kinds of errors. Set correction_confirmed_on_footage only after checking real frames.",
+ "how_to_use": "Before prompting, read entries whose applies_when fits. After a render, add new kinds of errors. Set correction_confirmed_on_footage only after checking real frames. \"scope\" says how widely an entry holds: universal, behavioral, model, project, brand, or hypothesis until there is evidence. Add entries with tools/world_model.py learn, which checks for duplicates.",
  "errors": [
   {
    "id": "E001",
@@ -14,7 +14,11 @@
    "correction": "start with bare or socked feet in a strong color, footwear standing apart on the floor",
    "correction_confirmed_on_footage": true,
    "prevention": "Start-image feet must be unambiguous. State what is on each foot at the start and end of every clip.",
-   "rule": "R3"
+   "rule": "R3",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E002",
@@ -29,7 +33,11 @@
    "correction": "different color and size per bag, fix each bag to one shoulder or hand, remove the transfer",
    "correction_confirmed_on_footage": true,
    "prevention": "No strap or arm transfers unless the story needs one. If it does, give it its own clip.",
-   "rule": "R1"
+   "rule": "R1",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E003",
@@ -42,7 +50,11 @@
    "correction": "remove the prop from the scene",
    "correction_confirmed_on_footage": false,
    "prevention": "Every prop in the start image is either tracked in the prompt or not in the image.",
-   "rule": "R1"
+   "rule": "R1",
+   "category": "physics",
+   "scope": "hypothesis",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E004",
@@ -56,7 +68,11 @@
    "correction": "chain clips: open on the last frame of the previous clip, or on an approved still",
    "correction_confirmed_on_footage": false,
    "prevention": "Same location means a start frame, never only a reference.",
-   "rule": "R4"
+   "rule": "R4",
+   "category": "spatial",
+   "scope": "hypothesis",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E005",
@@ -69,7 +85,11 @@
    "correction": "state the unmet condition in the prompt",
    "correction_confirmed_on_footage": false,
    "prevention": "Every line of dialogue lists the state it requires.",
-   "rule": "R7"
+   "rule": "R7",
+   "category": "semantic",
+   "scope": "universal",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E006",
@@ -82,7 +102,11 @@
    "correction": "give everyone a task in every beat of four seconds or less",
    "correction_confirmed_on_footage": true,
    "prevention": "Never prompt \"stands still\". Prompt a small purposeful action.",
-   "rule": "R6"
+   "rule": "R6",
+   "category": "human-behavior",
+   "scope": "behavioral",
+   "status": "correction confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E007",
@@ -95,7 +119,11 @@
    "correction": "add a recognition beat and leftover tension in the next two beats",
    "correction_confirmed_on_footage": false,
    "prevention": "Intensity drops two points at most per beat.",
-   "rule": "R8"
+   "rule": "R8",
+   "category": "emotional",
+   "scope": "behavioral",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E008",
@@ -108,7 +136,11 @@
    "correction": "a character uses the product, then says its words, then the outcome shows",
    "correction_confirmed_on_footage": false,
    "prevention": "Product reference before application, reveal last, approved artwork only.",
-   "rule": "R10"
+   "rule": "R10",
+   "category": "narrative",
+   "scope": "behavioral",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E009",
@@ -121,7 +153,11 @@
    "correction": "inspect at full zoom, then make a targeted edit of that one area",
    "correction_confirmed_on_footage": true,
    "prevention": "Count left and right separately in every still before it becomes a start frame.",
-   "rule": "R1"
+   "rule": "R1",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E010",
@@ -134,7 +170,11 @@
    "correction": "keep the good still and rewrite the world state and prompts to match it",
    "correction_confirmed_on_footage": false,
    "prevention": "The approved still decides left and right. Prompts follow the image.",
-   "rule": "R4"
+   "rule": "R4",
+   "category": "spatial",
+   "scope": "hypothesis",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E011",
@@ -147,7 +187,11 @@
    "correction": "edit it out of the still before using it as a start frame",
    "correction_confirmed_on_footage": true,
    "prevention": "Clean the reference first. Do not rely on \"no other bags\".",
-   "rule": "R1"
+   "rule": "R1",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E012",
@@ -161,7 +205,11 @@
    "correction": "put the second item down first; the checker now tests this",
    "correction_confirmed_on_footage": false,
    "prevention": "Both hands must be free to put something on.",
-   "rule": "R2"
+   "rule": "R2",
+   "category": "physics",
+   "scope": "hypothesis",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E013",
@@ -175,7 +223,11 @@
    "correction": "shrink and move the panels so faces and feet sit inside it",
    "correction_confirmed_on_footage": false,
    "prevention": "List must-be-visible boxes in the world state. Meta 9:16: 14% top, 35% bottom, 6% sides (checked December 2026).",
-   "rule": "L1"
+   "rule": "L1",
+   "category": "narrative",
+   "scope": "universal",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E014",
@@ -189,7 +241,11 @@
    "correction": "describe the door by position, such as \"the white door at the far end, not the one in the right wall\". If the wrong part comes before the stories split, start that panel after it: this costs nothing",
    "correction_confirmed_on_footage": true,
    "prevention": "Name every door, drawer or window by its position in the frame.",
-   "rule": "R9"
+   "rule": "R9",
+   "category": "social",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E015",
@@ -203,7 +259,11 @@
    "correction": "stage emotional beats nearer the middle of the frame",
    "correction_confirmed_on_footage": true,
    "prevention": "Before prompting, mark where a standing adult's head falls at each place they will stand.",
-   "rule": "L1"
+   "rule": "L1",
+   "category": "narrative",
+   "scope": "universal",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E016",
@@ -216,7 +276,11 @@
    "correction": "ask for a front three-quarter view and describe one refrigerator filling a named part of the frame",
    "correction_confirmed_on_footage": false,
    "prevention": "For a new location, fix the camera side and the number of large objects in the prompt.",
-   "rule": "R4"
+   "rule": "R4",
+   "category": "spatial",
+   "scope": "hypothesis",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E017",
@@ -230,7 +294,11 @@
    "correction": "cut into the clip after the re-entry, where an off-screen scene in between explains the new position",
    "correction_confirmed_on_footage": true,
    "prevention": "When a start frame is used, a reference for one person should show only that person on a plain background, never the full scene.",
-   "rule": "R4"
+   "rule": "R4",
+   "category": "spatial",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E018",
@@ -244,7 +312,11 @@
    "correction": "bridge only the gap: a new clip from the last good frame before it to the first good frame after it, with the skipped action as its main event",
    "correction_confirmed_on_footage": true,
    "prevention": "Putting on one item of clothing needs about 3 seconds of a clip to itself. Plan at most one per clip, with nothing else that must finish.",
-   "rule": "R3"
+   "rule": "R3",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": "validation-engine/tests/run_tests.py"
   },
   {
    "id": "E019",
@@ -259,7 +331,11 @@
    "correction": "lower the other option first, hold the chosen one out toward him, and have him touch it instead of pointing. Confirmed: hand and word both landed on the chosen object, although the other option was not lowered first as asked",
    "correction_confirmed_on_footage": true,
    "prevention": "Record every choice as an interaction and check hands, eyes and words on the frame where the object is named. The first audit counted props and missed this.",
-   "rule": "S1"
+   "rule": "S1",
+   "category": "semantic",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   },
   {
    "id": "E020",
@@ -273,7 +349,11 @@
    "correction": "compare frames on both sides of the cut and enter and leave on the closest match",
    "correction_confirmed_on_footage": true,
    "prevention": "Compare frames at every cut before regenerating anything. Do not assume a clip begins or ends on its given frame.",
-   "rule": "R4"
+   "rule": "R4",
+   "category": "spatial",
+   "scope": "project",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E021",
@@ -288,7 +368,11 @@
    "correction": "crop above the hands when they do not carry the story",
    "correction_confirmed_on_footage": true,
    "prevention": "State where both hands are, or frame the shot without hands.",
-   "rule": "R2"
+   "rule": "R2",
+   "category": "physics",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
   },
   {
    "id": "E022",
@@ -303,7 +387,45 @@
    "correction": "rebuild the draft with the camera at the character's eyes and the arms attached at their shoulders",
    "correction_confirmed_on_footage": false,
    "prevention": "Every picture made for a first-person shot passes the eye test, drafts included. Declare them in viewpoint.pictures.",
-   "rule": "V2"
+   "rule": "V2",
+   "category": "sensory",
+   "scope": "universal",
+   "status": "seen once, correction not confirmed on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
+  },
+  {
+   "id": "E023",
+   "type": "voice far too quiet",
+   "seen": "A line meant to be breathless came back as a whisper, well below the rest of the film.",
+   "applies_when": [
+    "dialogue"
+   ],
+   "likely_cause": "The prompt asked for a voice \"under her breath\".",
+   "correction": "Raised the voice and lowered the breaths and keys in the mix, at no cost.",
+   "correction_confirmed_on_footage": true,
+   "prevention": "Ask for a full spoken voice. Measure the loudness of each line after the render.",
+   "rule": "H1",
+   "category": "sensory",
+   "scope": "model",
+   "status": "correction confirmed on footage",
+   "regression_test": null
+  },
+  {
+   "id": "E024",
+   "type": "a reference changes the medium",
+   "seen": "Not seen in our footage. The owner asked for this check, because models copy the whole look of a file they are given.",
+   "applies_when": [
+    "references"
+   ],
+   "likely_cause": "A cartoon or drawing is sent as a reference when only its camera or timing was wanted.",
+   "correction": "Describe the camera in words and send only photorealistic files.",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Every reference lists its medium and what it gives. See world-model/references.yaml.",
+   "rule": "F1",
+   "category": "semantic",
+   "scope": "hypothesis",
+   "status": "not seen on footage",
+   "regression_test": "world-model/regression-tests/run_tests.py"
   }
  ]
 }

@@ -285,6 +285,7 @@ def true_first_person(w, r, cid, c, mine):
     h, home = w.get('handoff') or {}, [n for n, sc in w['scenarios'].items() if any(b['clip'] == cid for b in sc['beats'])]
     r.ok('V2', bool(home) and h.get('from') == home[0], cid, 'no declared handoff marks where first person ends')
     if home: r.ok('V2', all(b['clip'] == cid or b.get('view') == 'eyes' for b in w['scenarios'][home[0]]['beats']), home[0], 'an outside angle appears before the handoff')
+    if not tr and any(p.get('status') == 'approved' and p.get('use') == 'start_frame' and p.get('view') == 'eyes' for p in v.get('pictures', [])): return   # approved still, then video: the frames are checked after the render
     if not r.ok('V2', len(tr) > 1 and mine and tr[0]['t'] <= mine[0]['t'][0] + .05 and tr[-1]['t'] >= mine[-1]['t'][1] - L['max_sample_gap_s'], cid, 'camera_track does not cover the shot'): return
     lo, hi = (x * v['standing_eye_height'] for x in L['eye_height_ratio']); half = [math.radians(x / 2) for x in v['view_deg']]
     for s in tr:
@@ -351,11 +352,16 @@ def layout(w, r):
     for a, b in zip(say, say[1:]): r.ok('L1', b[0] >= a[1] - 1e-6 or a[2] == b[2], f'{a[1]}s', f'voices overlap: "{a[3]}" ({a[2]}) and "{b[3]}" ({b[2]})')
 
 
-def main():
-    w = json.loads(Path(sys.argv[1]).read_text()); r = Report()
-    looks(w, r)
+def validate(w):
+    """Run every rule on a loaded world state and return the report. Used by the command line and by tools/world_model.py."""
+    r = Report(); looks(w, r)
     for n, sc in w['scenarios'].items(): scenario(w, n, sc, r)
     parallel(w, r); interactions(w, r); arcs(w, r); sequential(w, r); viewpoint(w, r); prompts(w, r); product(w, r); layout(w, r)
+    return r
+
+
+def main():
+    w = json.loads(Path(sys.argv[1]).read_text()); r = validate(w)
     bad = {x: [i for i in r.items if i['rule'] == x] for x in NAMES}
     for x, full in NAMES.items():
         lv = {i['level'] for i in bad[x]}; print(f"{'FAIL' if 'FAIL' in lv else 'BLOCKED' if lv else 'pass' if r.checked[x] else 'n/a':8}{full:30}{r.checked[x]:4} checks")

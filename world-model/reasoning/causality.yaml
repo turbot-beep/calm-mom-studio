@@ -1,0 +1,4 @@
+principle: Every action has a cause, and its preconditions are already true when it starts.
+rules:
+  C1_preconditions: "Each entry in an action's `needs` is true, or known to the character, before the action. Nobody uses a fact they have not learned."
+ask: []

@@ -9,6 +9,7 @@ Production repo for **The Calm Mom Cheat Code** short videos.
 - `cinematography/camera-presets/`: camera setups with their limits, prompt pattern and checks.
 - `cinematography/hooks/`: reusable openings with references, building steps, checks and sound recipes.
 - `validation-engine/`: continuity, behavior and product rules, plus the log of past generation errors. `tools/validate_world.py` runs them. Needs `pip install pyyaml`.
+- `world-model/`: decides which rules a clip needs, remembers states and answers, and compares footage with the plan. `tools/world_model.py` runs it, and `tools/gate.py` stops paid jobs that were not checked and approved.
 - `editing-presets/`, `storytelling-frameworks/`, `brand-kits/`: reusable split-screen edit, product-use story steps, and approved product facts and wording per brand.
 
 ## Per-episode pipeline

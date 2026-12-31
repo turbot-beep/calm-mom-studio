@@ -11,6 +11,7 @@ Run this before submitting any paid video generation, for any brand or category.
    - A shot designated TRUE FIRST-PERSON POV sets `viewpoint.mode: true_first_person` and follows `../cinematography/camera-presets/true-first-person-eye-pov.md`. **Reject every outside angle** before the declared handoff: in the storyboard, the draft, the stills and the prompt.
    - First-person shots follow `camera-viewpoint.yaml` and `../cinematography/hooks/subjective-intensity-pov.md`.
 3. **Run the checker.** `python3 tools/validate_world.py <world-state.json> --json <report.json>`
+   `python3 tools/world_model.py check <world-state.json>` runs the same rules plus the world model, clip by clip. Use it for normal work; use this one for the full rule table.
    - exit 0: ready to quote
    - exit 1: a rule failed. Fix the story, not the rule, and rerun
    - exit 2: only approved product assets are missing. Clips that do not show them may go ahead; anything that shows them waits

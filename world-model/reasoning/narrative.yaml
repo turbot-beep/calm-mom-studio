@@ -1,0 +1,7 @@
+principle: Every beat gives the viewer something new, or it goes.
+rules:
+  N1_adds_something: "A beat with no change in the world, no line, nothing learned and no change of feeling is a question."
+empty: {id: empty, text: "Nothing changes in {beat}. What does the viewer learn or feel here that they did not have before?"}
+ask:
+  - {id: earns_place, text: "Does each beat add story, tension or understanding, with nothing repeated or drawn out?"}
+  - {id: product_helps, only_if: product, text: "Is the product what makes the character act differently, and not just something on screen?"}

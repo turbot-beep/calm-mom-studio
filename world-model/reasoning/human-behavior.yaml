@@ -1,0 +1,4 @@
+principle: People act on what they want next. Nobody waits for a cue.
+defined_in: ../../validation-engine/behavioral-realism.yaml
+ask:
+  - {id: natural, text: "Would a real person in this state move and pause like this, with nobody standing idle, waiting for a cue or making an unmotivated gesture?"}

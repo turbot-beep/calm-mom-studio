@@ -11,3 +11,6 @@ build_render.log
 # paid product files must never reach the public repository
 brand-kits/*/product-knowledge/private/
 brand-kits/**/*.pdf
+
+# world model: states, answers and the credit ledger stay on this machine
+.world-model/

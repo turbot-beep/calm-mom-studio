@@ -108,6 +108,8 @@ def main():
     p, items = run(GOOD); res.append(('good story passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
     p, items = run(pov()); res.append(('good first-person opening passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
     p, items = run(eyes()); res.append(('good true first-person shot passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
+    for status, want in (('approved', 0), ('draft', 1)):    # an approved eye-level still as start frame replaces the camera track, a draft does not
+        w = eyes(); cam(w).pop('camera_track'); cam(w)['pictures'] = [dict(id='start', view='eyes', use='start_frame', status=status)]; p, items = run(w); res.append((f'first person from {status} still: exit {want}', p.returncode == want, f'{items} {p.stderr[-300:]}'))
     p, _ = run(json.loads((T / 'known-bad.json').read_text())); res.append(('rejected video still fails', p.returncode == 1, p.stderr[-300:]))
     with ThreadPoolExecutor(4) as ex: res += ex.map(check, [*CASES.items(), *((n, ('V1', f)) for n, f in POV_CASES.items()), *((n, ('V2', f)) for n, f in EYE_CASES.items())])
     for n, ok, msg in res: print('pass' if ok else 'FAIL', n, '' if ok else '-> ' + msg)

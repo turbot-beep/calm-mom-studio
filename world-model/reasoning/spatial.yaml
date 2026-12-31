@@ -1,0 +1,5 @@
+principle: People walk between places and things wait where they were left, also when nobody is filming them.
+defined_in: ../../validation-engine/physical-continuity.yaml
+rules:
+  K1_real_start: "A clip starts from what the previous clip really shows, not from what was planned. If the footage differs, change the plan or fix the footage first."
+ask: []

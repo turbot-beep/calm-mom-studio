@@ -1,0 +1,57 @@
+{
+ "permissions": {
+  "deny": [
+   "Edit(/.world-model/**)"
+  ]
+ },
+ "hooks": {
+  "PreToolUse": [
+   {
+    "matcher": "^mcp__.*__(generate_video|generate_video_batch|generate_image|generate_image_batch|generate_audio|generate_audio_batch|generate_3d|execute_preset|motion_control|upscale_image|upscale_video|outpaint_image|reframe|remove_background|voice_change|separate_stems|canvas_run|ads_studio_generate|ads_studio_story_stage|ai_influencer_generate|build_ai_influencer|gpu_generate|gpu_job_start|gpu_rent|gpu_rental_generate|scene_builder_3d_generate_angles|scene_builder_3d_generate_video|editing_room_render_timeline|soul_train_wizard|moodboard_train|apps_invoke|animation_actions|virality_predictor|video_analysis_create)$",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/gate.py\" hook || exit 2",
+      "timeout": 20,
+      "onFailure": "block"
+     }
+    ]
+   }
+  ],
+  "PostToolUse": [
+   {
+    "matcher": "^mcp__.*__(estimate_(video|image|audio|3d)_cost|generate_video|generate_video_batch|generate_image|generate_image_batch|generate_audio|generate_audio_batch|generate_3d)$",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/gate.py\" hook",
+      "timeout": 20
+     }
+    ]
+   }
+  ],
+  "PostToolUseFailure": [
+   {
+    "matcher": "^mcp__.*__(generate_video|generate_video_batch|generate_image|generate_image_batch|generate_audio|generate_audio_batch|generate_3d)$",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/gate.py\" hook",
+      "timeout": 20
+     }
+    ]
+   }
+  ],
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/gate.py\" hook",
+      "timeout": 20
+     }
+    ]
+   }
+  ]
+ }
+}

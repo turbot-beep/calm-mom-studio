@@ -1,0 +1,7 @@
+principle: Feelings move for a reason and in steps. Relief leaves something behind.
+defined_in: ../../validation-engine/emotional-progression.yaml
+rules:
+  M1_trigger: "A change of min_change or more needs a trigger: a `because` that names an earlier or present beat, or something another person, a line or the product did in this beat or the one before."
+min_change: 2
+ask:
+  - {id: feeling, text: "Is the change of feeling earned by what just happened, and not switched on or off?"}

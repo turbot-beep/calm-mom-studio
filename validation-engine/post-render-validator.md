@@ -2,6 +2,8 @@
 
 A validated prompt does not guarantee a correct render. Audit the actual footage before anyone calls it done.
 
+`python3 tools/world_model.py inspect W CLIP` lists the moments that matter and a command that extracts them. Start there. Go to 4 frames per second when something looks off, and always for clips where things are put on or handed over.
+
 1. **Extract frames.** At least 4 per second for each raw clip, before captions or grain:
    `ffmpeg -i clip.mp4 -vf "fps=4,scale=480:-2,tile=6x6" sheet_%02d.png`. Zoom into hands, feet and every tracked object.
 2. **Fill the ledger.** For each beat, write what is really visible next to the declared `after` state: every object's count, place and holder, footwear per foot, posture, zone.

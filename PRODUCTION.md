@@ -50,4 +50,4 @@ The modules to read for each kind of scene are listed in `CLAUDE.md`. Product fa
 
 For an emotionally immersive, high-intensity opening, start from `cinematography/hooks/subjective-intensity-pov.md`.
 
-Before step 5 (preview), check the story with `validation-engine/pre-render-validator.md`. After every render, audit the frames with `validation-engine/post-render-validator.md`. Past errors and how to prevent them are in `validation-engine/known-generation-errors.json`.
+Before step 5 (preview), check the story with `validation-engine/pre-render-validator.md`. `python3 tools/world_model.py check` runs it together with the world model (`world-model/README.md`). After every render, audit the frames with `validation-engine/post-render-validator.md`. Past errors and how to prevent them are in `validation-engine/known-generation-errors.json`.

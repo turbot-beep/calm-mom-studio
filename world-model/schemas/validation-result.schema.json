@@ -1,0 +1,17 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Result for one clip",
+ "type": "object",
+ "required": ["scene_id", "status", "critical_errors", "warnings", "modules_loaded", "generation_allowed", "authorization_required"],
+ "additionalProperties": false,
+ "properties": {
+  "scene_id": {"type": "string"},
+  "status": {"enum": ["PASS", "REVIEW", "BLOCKED", "FAIL"], "description": "REVIEW: questions are open. BLOCKED: an approved asset is missing"},
+  "critical_errors": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+  "warnings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+  "open_questions": {"type": "array", "items": {"type": "string"}},
+  "modules_loaded": {"type": "array", "items": {"type": "string"}},
+  "generation_allowed": {"type": "boolean"}, "authorization_required": {"type": "boolean"}, "cached": {"type": "boolean"}, "approved_footage": {"type": "boolean"}
+ },
+ "$defs": {"finding": {"type": "object", "required": ["rule", "where", "what", "why", "fix"], "properties": {"rule": {"type": "string"}, "where": {"type": "string"}, "what": {"type": "string"}, "why": {"type": "string"}, "fix": {"type": "string"}}}}
+}

@@ -1,0 +1,20 @@
+# F1: what may be taken from each reference. Checked before every paid job.
+version: 1
+rules:
+  F1_reference_isolation:
+    text: A reference gives only what it is listed for. A cartoon used for its camera must not bring its look into photorealistic footage.
+    checks:
+      - every picture or clip sent to the model is listed under `references`, with its `medium` and what it `gives`
+      - a file goes to the model only if its medium is the production's medium, because models copy the whole look
+      - a file that gives only camera, timing or mood is described in words and never sent
+      - the prompt names no reference by title, and no medium other than the production's
+sendable: [identity, wardrobe, location, props, start_frame, end_frame, motion]
+describe_in_words: [camera, timing, mood, sound]
+medium_words:
+  photorealistic: []
+  cartoon: [cartoon, animated, animation, pixar, anime, 3d render, cel-shaded, stylized]
+  drawing: [drawing, sketch, illustration, comic, crayon]
+how_to_write_it: |
+  production level:  "medium": "photorealistic"
+                     "references": {"<id>": {"medium": "photorealistic", "gives": ["location", "wardrobe"], "status": "approved", "media_id": "<id at the provider>", "title": "<only for films and other works>"}}
+  clip level:        "references": ["<id>", ...]          and for each file sent, a `medias` entry in the clip's params

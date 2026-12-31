@@ -1,0 +1,12 @@
+principle: Show and sound only what someone standing there would see and hear. Added sound design is marked as such.
+defined_in: ../../validation-engine/camera-viewpoint.yaml
+rules:
+  H1_action_sounds: "An action people expect to hear has a sound: a `sounds` entry, or sound made by the video model, which is then checked after the render."
+  H2_sound_source: "A sound inside the scene names a source that is there, or is marked offscreen. Music, drones and pulses are marked kind: design."
+audible:                      # action, or the class of the object handled -> what people expect to hear
+  put_on: footwear or cloth going on
+  set_fixture: a door, lid or latch
+  keys: metal keys
+  glass: glass on a surface
+max_sync_error_s: 0.15
+ask: []
