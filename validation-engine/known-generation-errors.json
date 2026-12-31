@@ -242,7 +242,7 @@
    ],
    "likely_cause": "too many actions for a 6 second clip (finish one boot, put on the second, stand, fetch a bag, open a door, leave), so the model skipped the slowest one",
    "correction": "bridge only the gap: a new clip from the last good frame before it to the first good frame after it, with the skipped action as its main event",
-   "correction_confirmed_on_footage": false,
+   "correction_confirmed_on_footage": true,
    "prevention": "Putting on one item of clothing needs about 3 seconds of a clip to itself. Plan at most one per clip, with nothing else that must finish.",
    "rule": "R3"
   },
@@ -256,10 +256,39 @@
     "two props held side by side"
    ],
    "likely_cause": "the option that was not chosen was held nearer to him, in the line of his arm, and the prompt said only \"points at the green boots\"",
-   "correction": "lower the other option first, hold the chosen one out toward him, and have him touch it instead of pointing",
-   "correction_confirmed_on_footage": false,
+   "correction": "lower the other option first, hold the chosen one out toward him, and have him touch it instead of pointing. Confirmed: hand and word both landed on the chosen object, although the other option was not lowered first as asked",
+   "correction_confirmed_on_footage": true,
    "prevention": "Record every choice as an interaction and check hands, eyes and words on the frame where the object is named. The first audit counted props and missed this.",
    "rule": "S1"
+  },
+  {
+   "id": "E020",
+   "type": "bridge clip overlaps the footage around it",
+   "seen": "Seedance 2.0 video, 480p: a clip made from a start and an end frame replayed some of the earlier action and ran past the end frame, so both cuts jumped",
+   "applies_when": [
+    "start_image and end_image used together",
+    "joining clips"
+   ],
+   "likely_cause": "the start and end frames guide the clip but are not held exactly",
+   "correction": "compare frames on both sides of the cut and enter and leave on the closest match",
+   "correction_confirmed_on_footage": true,
+   "prevention": "Compare frames at every cut before regenerating anything. Do not assume a clip begins or ends on its given frame.",
+   "rule": "R4"
+  },
+  {
+   "id": "E021",
+   "type": "wrong or missing hand in an over-the-shoulder shot",
+   "seen": "Seedream 5.5 still: the wrist with the watch had no hand, and the other hand was on the trackpad although it was holding a bag",
+   "applies_when": [
+    "over-the-shoulder",
+    "hands on a device",
+    "one hand already full"
+   ],
+   "likely_cause": "two arms were implied but only one was described",
+   "correction": "crop above the hands when they do not carry the story",
+   "correction_confirmed_on_footage": true,
+   "prevention": "State where both hands are, or frame the shot without hands.",
+   "rule": "R2"
   }
  ]
 }
