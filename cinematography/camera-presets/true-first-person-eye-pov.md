@@ -42,6 +42,9 @@ Then describe **what the eyes do**, in order: "looks down at", "raises the left 
 ## Leaving first person
 Only through a declared `handoff`: a hard cut on an action, continued by the same hand on the same object. Everything before that cut stays at the eyes.
 
+## Approved example
+Start here: [`../reference-frames/first-person-hands-keys.md`](../reference-frames/first-person-hands-keys.md) has the approved frame and its prompt.
+
 ## Reference
 [Checkered Ninja 2](https://clip.cafe/checkered-ninja-2-2021/have-seen-lenses-dad-you-dont-wear-contacts), camera position only. Frames were checked at 5 per second:
 - 0.0 to 0.5 s is an outside shot. Do not use it as a guide.
