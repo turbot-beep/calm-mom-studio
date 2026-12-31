@@ -1,0 +1,18 @@
+# G1: a gesture has one readable target. Read by tools/validate_world.py.
+version: 1
+rules:
+  G1_gesture_alignment:
+    text: Anyone watching without sound can tell which object a hand or a look is aimed at.
+    checks:
+      - an interaction with points_at describes its staging
+      - nothing lies between the hand and its target, above all no other option
+      - the options are held or placed clearly apart
+staging:
+  - Hold the options wide apart, at the same height and the same distance from the person choosing. The nearer object always reads as the target.
+  - Prefer touch to pointing. A hand resting on the object cannot be misread, and video models render it more reliably than a pointing finger.
+  - Lower the option that was not chosen before the hand reaches out.
+prompting:
+  - Name the target by color, side and distance, and say what the hand does not go near.
+  - One gesture per clip. Ask for the look first, then the hand, then the word.
+audit:
+  - Freeze on the word that names the object. Follow the arm to the first thing it meets. That is what the audience believes was chosen.

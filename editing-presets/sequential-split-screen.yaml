@@ -1,0 +1,18 @@
+# Q1: two versions on one screen, one at a time. Read by tools/validate_world.py.
+version: 1
+name: sequential-split-screen
+rules:
+  Q1_sequential_playback:
+    text: Only one panel moves and only one panel is heard. The audience follows one story, then the other.
+    checks: [segments follow each other without overlap, each panel plays once, every heard line falls inside its own panel's segment, both panels stay on screen]
+order:
+  - {panel: top, state: playing, other: frozen on its first frame and dimmed}
+  - {panel: top, state: frozen on its last frame and dimmed}
+  - {panel: bottom, state: playing, other: frozen and dimmed}
+  - {panel: both, state: frozen, overlay: the contrast line}
+look:
+  frozen_brightness: 0.45
+  frozen_tag: PAUSED
+  handover_seconds: 0.4        # both frozen and silent, so the eye can move
+  audio_fade_seconds: 0.03
+start_point: The second panel may start where the stories part instead of repeating the shared opening. Set parallel.fork_after to the last shared beat. The checker then compares the two versions from that beat.

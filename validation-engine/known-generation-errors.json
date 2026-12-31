@@ -186,7 +186,7 @@
     "side-by-side versions"
    ],
    "likely_cause": "the start image shows two doors and the prompt named one without saying where it is",
-   "correction": "describe the door by position, such as \"the white door at the far end, not the one in the right wall\"",
+   "correction": "describe the door by position, such as \"the white door at the far end, not the one in the right wall\". If the wrong part comes before the stories split, start that panel after it: this costs nothing",
    "correction_confirmed_on_footage": true,
    "prevention": "Name every door, drawer or window by its position in the frame.",
    "rule": "R9"
@@ -241,10 +241,25 @@
     "several actions in one clip"
    ],
    "likely_cause": "too many actions for a 6 second clip (finish one boot, put on the second, stand, fetch a bag, open a door, leave), so the model skipped the slowest one",
-   "correction": "give the skipped action its own clip, or cut away while it happens",
+   "correction": "bridge only the gap: a new clip from the last good frame before it to the first good frame after it, with the skipped action as its main event",
    "correction_confirmed_on_footage": false,
    "prevention": "Putting on one item of clothing needs about 3 seconds of a clip to itself. Plan at most one per clip, with nothing else that must finish.",
    "rule": "R3"
+  },
+  {
+   "id": "E019",
+   "type": "pointing at the wrong object",
+   "seen": "Seedance 2.0 video, 480p: a child said \"Boots.\" while his hand pointed at the sneakers for a full second",
+   "applies_when": [
+    "a choice between objects",
+    "pointing",
+    "two props held side by side"
+   ],
+   "likely_cause": "the option that was not chosen was held nearer to him, in the line of his arm, and the prompt said only \"points at the green boots\"",
+   "correction": "lower the other option first, hold the chosen one out toward him, and have him touch it instead of pointing",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Record every choice as an interaction and check hands, eyes and words on the frame where the object is named. The first audit counted props and missed this.",
+   "rule": "S1"
   }
  ]
 }

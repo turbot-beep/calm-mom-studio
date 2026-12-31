@@ -1,0 +1,34 @@
+# S1: words, eyes, hands and results must agree. Read by tools/validate_world.py.
+# Applies to every meaningful interaction in every production: a choice, a request, an offer, a hand-over, a reaction to a product.
+version: 1
+rules:
+  S1_semantic_continuity:
+    text: What a character says, looks at, points at, chooses, receives and ends up with must all be the same thing.
+    track: [dialogue, gaze, points_at, referenced, selected, received, intended_action, actual_action, result]
+    checks:
+      - gaze, points_at, referenced, selected and received name the same object, or the same matched pair
+      - the dialogue names that object and no other option on offer
+      - every option in the question is in the picture, in reach of the person choosing
+      - the received object is really with that person when the beat named in by ends
+      - the intended action and the actual action are the same
+      - every result line is true in the simulated world when the beat named in by ends
+      - options that were not chosen stay visible and are not used
+      - every hand-over between two people has an interaction record
+    after_render: Fill observed with what the footage really shows. The checker compares it with the plan, and any difference fails.
+example:
+  id: picks_boots
+  who: child
+  beat: B8
+  dialogue: Boots.
+  options: [boot_left, sneakers]
+  gaze: boot_left
+  points_at: boot_left
+  referenced: boot_left
+  selected: boot_left
+  received: boot_left
+  intended_action: wear boots
+  actual_action: wear boots
+  by: B11
+  result: ["child.worn.foot_L == boot_left", "child.worn.foot_R == boot_right"]
+  staging: {between_hand_and_target: [], options_apart: true}
+  observed: {points_at: sneakers}      # from the footage: this fails

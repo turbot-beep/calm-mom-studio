@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "how_to_use": "Quote only entries with status approved, word for word. product_match says whether the line has been found in the product a buyer receives.",
+ "swaps": [
+  {"id": "hurry-up-choice", "situation": "morning rush", "instead_of": "Hurry up!", "try": "Shoes or boots?", "status": "approved", "source": "owner's brief", "product_match": "not found yet: needs the page it is on"},
+  {"id": "hurry-up-order", "situation": "morning rush", "instead_of": "Hurry up!", "try": "Shoes, then jacket. Which one first?", "why": "A small choice gives them a job instead of a fight.", "status": "published", "source": "sales funnel, morning swaps", "product_match": "funnel copy; PDF page not checked"},
+  {"id": "youre-fine", "situation": "big feelings", "instead_of": "You're fine.", "try": "That felt like a lot. I'm right here.", "status": "published", "source": "sales page samples", "product_match": "PDF page not checked"},
+  {"id": "just-a-cracker", "situation": "big feelings", "instead_of": "It's just a cracker.", "try": "You wanted it whole. That's so disappointing.", "status": "published", "source": "sales page samples", "product_match": "PDF page not checked"},
+  {"id": "stop-crying", "situation": "big feelings", "instead_of": "Stop crying.", "try": "Cry as long as you need. I'll stay close.", "status": "published", "source": "sales page samples", "product_match": "PDF page not checked"}
+ ]
+}

@@ -1,0 +1,22 @@
+# E1: how feeling builds and settles across a scene. R8 covers a single beat; this covers the arc. Read by tools/validate_world.py.
+version: 1
+rules:
+  E1_emotional_arc:
+    text: Frustration builds in steps an audience can see and hear. Relief is earned and never complete.
+    escalate:
+      checks: [intensity never drops before the scene ends, it reaches the peak, every spoken line says how it is delivered]
+      min_peak: 8
+    recover:
+      checks: [the character starts under real strain, some strain remains when the new words are spoken, every spoken line says how it is delivered]
+      min_start: 6
+      min_left_at_application: 3
+ladder:            # add one new channel per step, not just more volume
+  - {intensity: 4-5, body: hurried hands and split attention, voice: clipped and over the shoulder}
+  - {intensity: 6-7, body: heavy steps and leaning in, voice: louder with a sigh before the words}
+  - {intensity: 8, body: hand to the forehead and pacing, voice: strained and running out of breath}
+  - {intensity: 9, body: arms thrown out and then dropping, voice: cracks on the last word}
+believable:
+  - The feeling is aimed at the clock and the door, not at the other person. No looming, no grabbing, no insults.
+  - Exhaustion follows the peak. Shoulders drop, a hand covers the eyes.
+  - Keep her face toward the camera at the peak. An arc nobody can see did not happen.
+  - Children show hesitation and withdrawal only, never crying or fear.

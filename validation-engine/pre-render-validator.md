@@ -4,6 +4,10 @@ Run this before submitting any paid video generation, for any brand or category.
 
 1. **Read the past mistakes.** Search `known-generation-errors.json` for entries whose `applies_when` matches this production, and carry their `prevention` lines into the prompts.
 2. **Write the world state.** One JSON file per production, in the shape of `world-state-schema.json`: zones, characters, objects, and beat by beat the state before, the action, its cause, and the state after. Write each `after` by hand from the storyboard. Never copy it from the checker's output, or the check proves nothing.
+   - Every choice, request or hand-over gets an `interactions` record: dialogue, gaze, pointing target, chosen and received object, action, result (`semantic-continuity.yaml`). Stage the gesture with `gesture-object-alignment.yaml`.
+   - Every spoken line gets a `delivery` note, and each version an arc in `emotional_arcs` (`emotional-progression.yaml`).
+   - Product scenes follow `../storytelling-frameworks/product-interaction.md`. Set `product.brand_kit` so wording is checked against the approved list.
+   - Two versions on one screen use `../editing-presets/sequential-split-screen.yaml` and a `playback` block.
 3. **Run the checker.** `python3 tools/validate_world.py <world-state.json> --json <report.json>`
    - exit 0: ready to quote
    - exit 1: a rule failed. Fix the story, not the rule, and rerun
@@ -17,6 +21,10 @@ Run this before submitting any paid video generation, for any brand or category.
 | R1 to R5 permanence, physics, wardrobe, space, cause | `physical-continuity.yaml` |
 | R6 to R9 motivation, dialogue, emotion, parallel versions | `behavioral-realism.yaml` |
 | R10 to R12 product cause and effect, approved assets, honest claims | `product-causality.yaml` |
+| S1 words, eyes, hands and results agree | `semantic-continuity.yaml` |
+| G1 one readable target per gesture | `gesture-object-alignment.yaml` |
+| E1 how feeling builds and settles | `emotional-progression.yaml` |
+| Q1 one panel plays at a time | `../editing-presets/sequential-split-screen.yaml` |
 | L1 safe zones and overlapping voices, P1 prompt load and coverage | `tools/validate_world.py` |
 
-`tests/known-bad.json` is a rejected video encoded as data. After changing a rule or the checker, run it: it must exit 1.
+`tests/known-bad.json` is a rejected video encoded as data. After changing a rule or the checker, run `python3 validation-engine/tests/run_tests.py`. It checks that a good story passes and that each planted mistake fails its own rule.

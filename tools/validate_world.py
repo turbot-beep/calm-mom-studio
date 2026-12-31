@@ -2,15 +2,18 @@
 """Pre-render continuity check: simulate every action in a world-state file and report rule violations.
 Usage: python3 tools/validate_world.py path/to/world-state.json [--json report.json]
 Exit code: 0 pass, 1 rule failures, 2 only blocked on missing approved assets."""
-import copy, json, sys
+import copy, json, re, sys
 from pathlib import Path
 import yaml
 
-VE = Path(__file__).resolve().parent.parent / 'validation-engine'
+ROOT = Path(__file__).resolve().parent.parent
+VE = ROOT / 'validation-engine'
 PHY, BEH, PRO = (yaml.safe_load((VE / f).read_text()) for f in ('physical-continuity.yaml', 'behavioral-realism.yaml', 'product-causality.yaml'))
+SEM, GES, EMO = (yaml.safe_load((VE / f).read_text()) for f in ('semantic-continuity.yaml', 'gesture-object-alignment.yaml', 'emotional-progression.yaml'))
+SEQ = yaml.safe_load((ROOT / 'editing-presets/sequential-split-screen.yaml').read_text())
 HOP = PHY['rules']['R4_spatial']['min_seconds_per_zone_hop']
 HANDS = ('hand_L', 'hand_R')
-NAMES = {**{k.split('_')[0]: k for y in (PHY, BEH, PRO) for k in y['rules']}, 'L1': 'L1_layout_and_audio', 'P1': 'P1_prompt_load'}
+NAMES = {**{k.split('_')[0]: k for y in (PHY, BEH, PRO, SEM, GES, EMO, SEQ) for k in y['rules']}, 'L1': 'L1_layout_and_audio', 'P1': 'P1_prompt_load'}
 
 
 class Report:
@@ -91,6 +94,8 @@ def scenario(w, name, sc, r):
         at, dur = b['id'], b['t'][1] - b['t'][0]; seen.append(at); b['before'] = copy.deepcopy(st)
         if t_prev is not None: r.ok('R4', abs(b['t'][0] - t_prev) < 1e-6 or b.get('gap'), at, f'time gap: previous beat ended at {t_prev}, this one starts at {b["t"][0]}')
         t_prev = b['t'][1]
+        need = PHY['rules']['R3_wardrobe']['min_seconds_per_put_on'] * sum(a['do'] == 'put_on' for a in b['actions'])
+        if need: r.ok('R3', dur >= need, at, f'{dur:.2f}s is too short to put something on ({need}s needed), so the model will skip it')
         r.ok('R6', dur <= BEH['rules']['R6_motivated_movement']['max_beat_seconds'], at, f'{dur}s in one beat invites idle standing')
         hops, ev = {}, set()
         for a in b['actions']:
@@ -118,6 +123,7 @@ def scenario(w, name, sc, r):
                 same = all(got.get(p) == v for p, v in want.items()) if isinstance(want, dict) else got == want
                 r.ok('R1' if k == 'objects' else 'R4', same, at, f'declared {key} = {want}, simulation gives {got}')
         r.ok('R1', set(b['after'].get('objects', {})) == set(w['objects']), at, 'state after the beat must list every object')
+        b['end'] = copy.deepcopy(st)
     lim = PHY['prompt_limits']
     for clip, n in load.items(): r.ok('P1', n <= lim['max_hand_object_events_per_clip'], clip, f'{n} hand-object events in one clip (limit {lim["max_hand_object_events_per_clip"]}); split or simplify')
     return st
@@ -137,8 +143,14 @@ def parallel(w, r):
     p = w.get('parallel')
     if not p: return
     a, b = (w['scenarios'][s] for s in p['scenarios'])
-    r.ok('R9', a['initial'] == b['initial'], 'initial', 'the two versions do not start from the same state')
-    for x, y in zip(a['beats'], b['beats']):
+    fork, ab = p.get('fork_after'), a['beats']
+    if fork:   # the second version starts where the stories part
+        i = next((n for n, x in enumerate(ab) if x['id'] == fork), None)
+        if not r.ok('R9', i is not None, 'fork_after', f'no beat {fork} to fork from'): return
+        same = lambda s: ({k: (c['zone'], c['posture'], c['worn']) for k, c in s['characters'].items()}, s['objects'], s.get('fixtures', {}))
+        r.ok('R9', same(ab[i]['end']) == same(b['initial']), 'fork_after', f'the second version does not start in the state {fork} ends in'); ab = ab[i + 1:]
+    else: r.ok('R9', a['initial'] == b['initial'], 'initial', 'the two versions do not start from the same state')
+    for x, y in zip(ab, b['beats']):
         k = lambda z: [{q: v for q, v in i.items() if q != 'cause'} for i in z['actions']]
         said = lambda z: [(l['t'], l['text']) for l in z.get('lines', [])]   # muting one side in the mix is not a story difference
         if k(x) != k(y) or said(x) != said(y):
@@ -153,14 +165,16 @@ def prompts(w, r):
     for cid, c in w.get('clips', {}).items():
         mine = [b for b in beats if b['clip'] == cid]; txt = c['prompt'].lower()
         r.ok('P1', bool(mine), cid, 'clip has a prompt but no beats')
-        r.ok('P1', mine and abs(mine[-1]['t'][1] - mine[0]['t'][0] - c['seconds'] + c.get('trim_start', 0)) < 1e-6, cid, 'clip length differs from its beats')
+        used = sum(y - x for x, y in c['uses']) if 'uses' in c else c['seconds'] - c.get('trim_start', 0)   # uses: [[in, out], ...] seconds kept in the edit
+        for x, y in c.get('uses', []): r.ok('P1', 0 <= x < y <= c['seconds'] + .05, cid, f'cut {x}-{y} is outside the clip')
+        r.ok('P1', mine and abs(sum(b['t'][1] - b['t'][0] for b in mine) - used) < .03, cid, 'clip length differs from its beats')
         r.ok('P1', c['seconds'] <= PHY['prompt_limits']['max_seconds_per_clip'], cid, 'clip is longer than the model allows')
         for b in mine:
             for o, loc in b['after']['objects'].items():
                 if 'color_word' not in w['objects'][o]: continue
                 st = {'characters': {k: {**b['before']['characters'][k], **v} for k, v in b['after']['characters'].items()}}
                 if zone_of(loc, st, w.get('fixtures', {})) in c['camera_sees']: r.ok('P1', w['objects'][o]['color_word'] in txt, cid, f"prompt never mentions the {w['objects'][o]['color']} {o}")
-        for ph in ('no text', 'camera never moves'): r.ok('P1', ph in txt, cid, f"prompt is missing '{ph}'")
+        for ph in ('no text', 'camera never moves') if not c.get('existing_footage') else (): r.ok('P1', ph in txt, cid, f"prompt is missing '{ph}'")
 
 
 def product(w, r):
@@ -175,12 +189,83 @@ def product(w, r):
     r.ok('R10', bool(ref) and all(a.get('words') and a['words'] in said for a in ref), app.get('id', '?'), 'spoken words do not match the words referenced in the product')
     for i in w.get('timeline', []):
         if i.get('full_screen_product') and app: r.ok('R10', i['t'][0] >= app['t'][1], i['id'], 'full-screen product appears before it is applied')
+    if p.get('brand_kit'):
+        swaps = json.loads((ROOT / p['brand_kit'] / 'word-swaps.json').read_text())['swaps']
+        for a in ref: r.ok('R11', any(x['status'] == 'approved' and x['try'] == a.get('words') for x in swaps), app.get('id', '?'), f"\"{a.get('words')}\" is not an approved line in {p['brand_kit']}/word-swaps.json")
     for a in PRO['rules']['R11_verified_assets']['required_assets']:
         x = p['assets'].get(a) or {}
         if x.get('status') == 'approved' and x.get('source'): r.ok('R11', True, a, '')
         else: r.block('R11', a, x.get('need', f'approved {a} is missing'))
     txt = ' '.join([l['text'] for b in beats.values() for l in b.get('lines', [])] + [i.get('text', '') for i in w.get('timeline', [])]).lower()
     for ph in PRO['rules']['R12_honest_claims']['banned_phrases']: r.ok('R12', ph not in txt, 'copy', f"banned claim: '{ph}'")
+
+
+def interactions(w, r):
+    """S1 and G1: words, eyes, hands, objects and results name the same thing."""
+    O, order = w['objects'], [b for sc in w['scenarios'].values() for b in sc['beats']]
+    beats, grp = {b['id']: b for b in order}, lambda o: O.get(o, {}).get('pair', o)
+    zone = lambda loc, st: zone_of(loc, st, w.get('fixtures', {}))
+    recs = [(b, i) for b in order for i in b.get('interactions', [])]
+    for b in order:
+        for a in b['actions']:
+            if a['do'] == 'transfer':
+                to = a['to'].split('.')[0]
+                r.ok('S1', any(i['who'] == to and grp(i.get('received')) == grp(a['object']) for _, i in recs), b['id'], f"{to} is handed {a['object']}, but no interaction says they chose it")
+    for b, i in recs:
+        at, who, missing = f"{b['id']} {i['id']}", i['who'], [k for k in SEM['rules']['S1_semantic_continuity']['track'] if k not in i]
+        r.ok('S1', not missing, at, f'not recorded: {missing}')
+        seen = {k: i[k] for k in ('gaze', 'points_at', 'referenced', 'selected', 'received') if i.get(k)}
+        for k, o in seen.items(): r.ok('S1', o in O, at, f"{k}: '{o}' is not a declared object")
+        want = grp(i.get('selected'))
+        for k, o in seen.items(): r.ok('S1', grp(o) == want, at, f"{k} is {o}, but the choice is {i.get('selected')}")
+        words, names = set(re.findall(r"[a-z']+", (i.get('dialogue') or '').lower())), lambda o: {n.lower() for n in O[o].get('names', [])}
+        others = [o for o in i.get('options', []) if o in O and grp(o) != want]
+        if words and i.get('selected') in O: r.ok('S1', words & names(i['selected']), at, f"\"{i['dialogue']}\" does not name {i['selected']} (known as {sorted(names(i['selected']))})")
+        for o in others:
+            r.ok('S1', not words & names(o), at, f"\"{i.get('dialogue')}\" names {o}, which was not chosen")
+        for o in i.get('options', []): r.ok('S1', o in O and zone(b['before']['objects'][o], b['before']) == b['before']['characters'][who]['zone'], at, f'{who} is offered {o}, which is out of reach')
+        r.ok('S1', i.get('intended_action') == i.get('actual_action'), at, f"meant to {i.get('intended_action')}, but does {i.get('actual_action')}")
+        end = beats.get(i.get('by'))
+        if r.ok('S1', end is not None, at, f"'by' names no beat: {i.get('by')}"):
+            if i.get('received'): r.ok('S1', end['end']['objects'][i['received']].startswith(who + '.'), at, f"{who} never really has {i['received']} ({end['end']['objects'][i['received']]})")
+            for c in i.get('result', []): r.ok('S1', truth(c, end['end']), at, f'result is not true at the end of {end["id"]}: {c}')
+            for o in others: r.ok('S1', not end['end']['objects'][o].startswith(who + '.'), at, f'{who} ends up with {o}, which was not chosen')
+        if i.get('points_at'):
+            g = i.get('staging') or {}
+            r.ok('G1', 'between_hand_and_target' in g, at, 'the gesture has no staging note')
+            r.ok('G1', not g.get('between_hand_and_target'), at, f"{g.get('between_hand_and_target')} lies between the hand and {i['points_at']}, so the gesture reads as choosing that")
+            r.ok('G1', len(i.get('options', [])) < 2 or g.get('options_apart'), at, 'the options are not clearly apart')
+        for k, v in i.get('observed', {}).items():
+            same = grp(v) == grp(i.get(k)) if isinstance(v, str) else v == i.get(k)
+            r.ok('S1', same, at, f'the footage shows {k} = {v}, the plan says {i.get(k)}')
+
+
+def arcs(w, r):
+    R = EMO['rules']['E1_emotional_arc']
+    for name, a in w.get('emotional_arcs', {}).items():
+        bs = w['scenarios'][name]['beats']; run = [(b['id'], b['feeling'][a['who']]['intensity']) for b in bs if a['who'] in b.get('feeling', {})]; v = [x for _, x in run]
+        for b in bs:
+            for l in b.get('lines', []): r.ok('E1', len(l.get('delivery', '')) > 5, b['id'], f"\"{l['text']}\" does not say how it is spoken")
+        if a['type'] == 'escalate':
+            for (_, x), (i, y) in zip(run, run[1:]): r.ok('E1', y >= x, i, f'the tension drops from {x} to {y} before the scene ends')
+            r.ok('E1', max(v) >= R['escalate']['min_peak'], name, f'the peak is only {max(v)}')
+        else:
+            r.ok('E1', v[0] >= R['recover']['min_start'], name, f'starts too calm ({v[0]})')
+            left = dict(run).get(w['product']['sequence'].get('application')); r.ok('E1', left is not None and left >= R['recover']['min_left_at_application'], name, f'too calm when the new words are spoken ({left})')
+
+
+def sequential(w, r):
+    p = w.get('playback')
+    if not p: return
+    seg = sorted(p['segments'], key=lambda s: s['t'][0]); names = [s['scenario'] for s in seg]
+    r.ok('Q1', len(names) == len(set(names)), 'playback', 'a panel plays more than once')
+    for a, b in zip(seg, seg[1:]): r.ok('Q1', b['t'][0] >= a['t'][1] - 1e-6, b['scenario'], f"starts at {b['t'][0]} while {a['scenario']} is still playing")
+    for s in seg:
+        t0, t1 = s['t']; bs = w['scenarios'][s['scenario']]['beats']
+        r.ok('Q1', abs(bs[0]['t'][0] - t0) < .03 and abs(bs[-1]['t'][1] - t1) < .03, s['scenario'], f"its beats run {bs[0]['t'][0]}-{bs[-1]['t'][1]}, not {t0}-{t1}")
+        for b in bs:
+            for l in b.get('lines', []): r.ok('Q1', not l.get('audio', True) or t0 <= l['t'][0] and l['t'][1] <= t1 + .03, b['id'], f"\"{l['text']}\" is heard while its panel is frozen")
+    for s in names: r.ok('Q1', s in w['layout'].get('panels', {}), s, 'panel is not on screen')
 
 
 def layout(w, r):
@@ -195,7 +280,7 @@ def main():
     w = json.loads(Path(sys.argv[1]).read_text()); r = Report()
     looks(w, r)
     for n, sc in w['scenarios'].items(): scenario(w, n, sc, r)
-    parallel(w, r); prompts(w, r); product(w, r); layout(w, r)
+    parallel(w, r); interactions(w, r); arcs(w, r); sequential(w, r); prompts(w, r); product(w, r); layout(w, r)
     bad = {x: [i for i in r.items if i['rule'] == x] for x in NAMES}
     for x, full in NAMES.items():
         lv = {i['level'] for i in bad[x]}; print(f"{'FAIL' if 'FAIL' in lv else 'BLOCKED' if lv else 'pass' if r.checked[x] else 'n/a':8}{full:30}{r.checked[x]:4} checks")

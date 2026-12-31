@@ -23,5 +23,5 @@
     "after": {"characters": {}, "objects": {"bag_1": "zone:hall", "bag_2": "parent.shoulder_R", "boot_a": "child.worn", "boot_b": "child.worn", "boot_c": "child.worn"}}}]}},
  "timeline": [{"id": "page", "t": [9, 13], "full_screen_product": true, "text": ""}],
  "layout": {"canvas": [480, 854], "safe_zone_pct": {"top": 0.14, "bottom": 0.35, "side": 0.06}},
- "product": {"name": "example", "sequence": {"tension": "P1", "product_reveal": "page"}, "assets": {}}
+ "product": {"name": "example", "sequence": {"problem": "P1", "offer": "page"}, "assets": {}}
 }

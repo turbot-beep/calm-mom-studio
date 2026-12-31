@@ -1,0 +1,774 @@
+{
+ "production": "Test: a cafe choice, not a real ad",
+ "zones": {
+  "counter": []
+ },
+ "fixtures": {
+  "tablet": {
+   "zone": "counter"
+  }
+ },
+ "characters": {
+  "host": {
+   "look": "x"
+  },
+  "guest": {
+   "look": "y"
+  }
+ },
+ "objects": {
+  "blue_mug": {
+   "class": "mug",
+   "look": "blue mug",
+   "color": "blue",
+   "size": "small",
+   "owner": "host",
+   "names": [
+    "blue"
+   ],
+   "color_word": "blue"
+  },
+  "red_mug": {
+   "class": "mug",
+   "look": "red mug",
+   "color": "red",
+   "size": "large",
+   "owner": "host",
+   "names": [
+    "red"
+   ],
+   "color_word": "red"
+  },
+  "menu": {
+   "class": "screen",
+   "look": "grey screen",
+   "color": "grey",
+   "size": "screen",
+   "owner": "host",
+   "names": [
+    "menu"
+   ],
+   "color_word": "text"
+  }
+ },
+ "scenarios": {
+  "first": {
+   "initial": {
+    "characters": {
+     "host": {
+      "zone": "counter",
+      "posture": "standing",
+      "emotion": "x",
+      "intensity": 6,
+      "worn": {}
+     },
+     "guest": {
+      "zone": "counter",
+      "posture": "standing",
+      "emotion": "x",
+      "intensity": 2,
+      "worn": {}
+     }
+    },
+    "objects": {
+     "blue_mug": "zone:counter",
+     "red_mug": "zone:counter",
+     "menu": "on:tablet"
+    },
+    "fixtures": {}
+   },
+   "beats": [
+    {
+     "id": "B1",
+     "clip": "C1",
+     "t": [
+      0,
+      3
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "gesture",
+       "why": "is in a rush",
+       "cause": "initial"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "cannot decide",
+       "cause": "initial"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 7
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 3
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "zone:counter",
+       "red_mug": "zone:counter",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [
+      {
+       "t": [
+        1,
+        2
+       ],
+       "text": "Just pick one!",
+       "requires": [],
+       "delivery": "tired, low voice",
+       "audio": true
+      }
+     ],
+     "interactions": []
+    },
+    {
+     "id": "B2",
+     "clip": "C2",
+     "t": [
+      3,
+      6
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "gesture",
+       "why": "is out of patience",
+       "cause": "B1"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "steps back from the noise",
+       "cause": "B1"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 9
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 4
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "zone:counter",
+       "red_mug": "zone:counter",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [
+      {
+       "t": [
+        4,
+        5
+       ],
+       "text": "Come on!",
+       "requires": [],
+       "delivery": "tired, low voice",
+       "audio": true
+      }
+     ],
+     "interactions": []
+    }
+   ]
+  },
+  "second": {
+   "initial": {
+    "characters": {
+     "host": {
+      "zone": "counter",
+      "posture": "standing",
+      "emotion": "x",
+      "intensity": 6,
+      "worn": {}
+     },
+     "guest": {
+      "zone": "counter",
+      "posture": "standing",
+      "emotion": "x",
+      "intensity": 2,
+      "worn": {}
+     }
+    },
+    "objects": {
+     "blue_mug": "zone:counter",
+     "red_mug": "zone:counter",
+     "menu": "on:tablet"
+    },
+    "fixtures": {}
+   },
+   "beats": [
+    {
+     "id": "B3",
+     "clip": "C3",
+     "t": [
+      6.5,
+      9
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "gesture",
+       "why": "stops herself and checks the tablet",
+       "cause": "initial"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "watches her",
+       "cause": "B3"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 6
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 3
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "zone:counter",
+       "red_mug": "zone:counter",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [],
+     "interactions": []
+    },
+    {
+     "id": "B4",
+     "clip": "C4",
+     "t": [
+      9,
+      11
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "reference_product",
+       "why": "reads the line she needs",
+       "cause": "B3",
+       "object": "menu",
+       "words": "Red or blue?"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "waits to be asked",
+       "cause": "B3"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 5
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 3
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "zone:counter",
+       "red_mug": "zone:counter",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [],
+     "interactions": []
+    },
+    {
+     "id": "B5",
+     "clip": "C5",
+     "t": [
+      11,
+      12.5
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "gesture",
+       "why": "nods to herself",
+       "cause": "B4"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "looks up",
+       "cause": "B4"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 5
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 3
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "zone:counter",
+       "red_mug": "zone:counter",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [],
+     "interactions": []
+    },
+    {
+     "id": "B6",
+     "clip": "C6",
+     "t": [
+      12.5,
+      15
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "host",
+       "do": "pick_up",
+       "why": "offers both",
+       "cause": "B5",
+       "object": "blue_mug",
+       "hand": "hand_L"
+      },
+      {
+       "who": "host",
+       "do": "pick_up",
+       "why": "offers both",
+       "cause": "B5",
+       "object": "red_mug",
+       "hand": "hand_R"
+      },
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "looks from one to the other",
+       "cause": "B6"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 4
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 2
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "host.hand_L",
+       "red_mug": "host.hand_R",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [
+      {
+       "t": [
+        13,
+        14
+       ],
+       "text": "Red or blue?",
+       "requires": [],
+       "delivery": "tired, low voice",
+       "audio": true
+      }
+     ],
+     "interactions": []
+    },
+    {
+     "id": "B7",
+     "clip": "C7",
+     "t": [
+      15,
+      18
+     ],
+     "purpose": "test",
+     "actions": [
+      {
+       "who": "guest",
+       "do": "gesture",
+       "why": "touches the blue one",
+       "cause": "B6"
+      },
+      {
+       "who": "host",
+       "do": "transfer",
+       "why": "hands it over",
+       "cause": "B7",
+       "object": "blue_mug",
+       "to": "guest.hand_R"
+      }
+     ],
+     "cues": {
+      "host": [
+       "leans in",
+       "brow tight"
+      ],
+      "guest": [
+       "shifts weight",
+       "looks down"
+      ]
+     },
+     "feeling": {
+      "host": {
+       "emotion": "x",
+       "intensity": 3
+      },
+      "guest": {
+       "emotion": "x",
+       "intensity": 1
+      }
+     },
+     "after": {
+      "characters": {
+       "host": {
+        "zone": "counter"
+       },
+       "guest": {
+        "zone": "counter"
+       }
+      },
+      "objects": {
+       "blue_mug": "guest.hand_R",
+       "red_mug": "host.hand_R",
+       "menu": "on:tablet"
+      },
+      "fixtures": {}
+     },
+     "lines": [
+      {
+       "t": [
+        15.5,
+        16
+       ],
+       "text": "Blue.",
+       "requires": [],
+       "delivery": "tired, low voice",
+       "audio": true
+      }
+     ],
+     "interactions": [
+      {
+       "id": "picks_blue",
+       "who": "guest",
+       "dialogue": "Blue.",
+       "options": [
+        "blue_mug",
+        "red_mug"
+       ],
+       "gaze": "blue_mug",
+       "points_at": "blue_mug",
+       "referenced": "blue_mug",
+       "selected": "blue_mug",
+       "received": "blue_mug",
+       "intended_action": "take the blue mug",
+       "actual_action": "take the blue mug",
+       "by": "B7",
+       "result": [
+        "blue_mug @ guest.hand_R"
+       ],
+       "staging": {
+        "options_apart": true,
+        "between_hand_and_target": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "parallel": {
+  "scenarios": [
+   "first",
+   "second"
+  ],
+  "variable": "host"
+ },
+ "playback": {
+  "segments": [
+   {
+    "scenario": "first",
+    "t": [
+     0,
+     6
+    ]
+   },
+   {
+    "scenario": "second",
+    "t": [
+     6.5,
+     18
+    ]
+   }
+  ]
+ },
+ "emotional_arcs": {
+  "first": {
+   "who": "host",
+   "type": "escalate"
+  },
+  "second": {
+   "who": "host",
+   "type": "recover"
+  }
+ },
+ "clips": {
+  "C1": {
+   "seconds": 3,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C2": {
+   "seconds": 3,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C3": {
+   "seconds": 2.5,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C4": {
+   "seconds": 2,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C5": {
+   "seconds": 1.5,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C6": {
+   "seconds": 2.5,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  },
+  "C7": {
+   "seconds": 3,
+   "prompt": "A blue mug and a red mug. The camera never moves. No text.",
+   "camera_sees": [
+    "counter"
+   ]
+  }
+ },
+ "timeline": [
+  {
+   "id": "offer",
+   "t": [
+    18,
+    22
+   ],
+   "full_screen_product": true,
+   "text": "A menu for hard choices."
+  }
+ ],
+ "layout": {
+  "canvas": [
+   480,
+   854
+  ],
+  "safe_zone_pct": {
+   "top": 0.14,
+   "bottom": 0.35,
+   "side": 0.06
+  },
+  "panels": {
+   "first": [
+    29,
+    107,
+    451,
+    344
+   ],
+   "second": [
+    29,
+    348,
+    451,
+    585
+   ]
+  }
+ },
+ "product": {
+  "name": "test",
+  "sequence": {
+   "problem": "B1",
+   "product_access": "B3",
+   "information_discovery": "B4",
+   "recognition": "B5",
+   "application": "B6",
+   "visible_outcome": "B7",
+   "offer": "offer"
+  },
+  "assets": {
+   "cover": {
+    "status": "approved",
+    "source": "test"
+   },
+   "referenced_page": {
+    "status": "approved",
+    "source": "test"
+   },
+   "offer": {
+    "status": "approved",
+    "source": "test"
+   },
+   "destination_url": {
+    "status": "approved",
+    "source": "test"
+   }
+  }
+ }
+}

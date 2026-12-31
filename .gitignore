@@ -7,3 +7,7 @@ voiceover/*/placeholder.wav
 voices/*.log
 voiceover/*/*.log
 build_render.log
+
+# paid product files must never reach the public repository
+brand-kits/*/product-knowledge/private/
+brand-kits/**/*.pdf

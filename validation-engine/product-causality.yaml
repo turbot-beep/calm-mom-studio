@@ -3,8 +3,8 @@ version: 1
 rules:
   R10_product_causality:
     text: The product visibly changes what a character does before the outcome is shown.
-    required_order: [tension, recognition, product_reference, application, response, difference_seen, product_reveal]
-    checks: [the order above holds, the words spoken match the words referenced, nothing full-screen about the product appears before the application]
+    required_order: [problem, product_access, information_discovery, recognition, application, visible_outcome, offer]   # see storytelling-frameworks/product-interaction.md
+    checks: [the order above holds, the words spoken match the words referenced, the words are approved in the brand kit, nothing full-screen about the product appears before the application]
   R11_verified_assets:
     text: Only approved artwork, wording, price and link appear. Never invent pages, covers, features, reviews or results.
     required_assets: [cover, referenced_page, offer, destination_url]

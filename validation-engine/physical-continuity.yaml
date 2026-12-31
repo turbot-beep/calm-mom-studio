@@ -11,7 +11,8 @@ rules:
     checks: [a hand holds one item or one matched pair, picking up needs a free hand and the same zone, putting on clothing or footwear needs both hands, operating a door needs one free hand]
   R3_wardrobe:
     text: Clothing and footwear change only through a visible action.
-    checks: [putting on needs an empty slot and the item in hand, items already worn cannot be offered or put on]
+    checks: [putting on needs an empty slot and the item in hand, items already worn cannot be offered or put on, the beat is long enough to show it going on]
+    min_seconds_per_put_on: 2.5
   R4_spatial:
     text: Things stay where they were left. People walk between places.
     checks: [moves go only between adjacent zones, chained clips start in the exact end state of the previous clip]

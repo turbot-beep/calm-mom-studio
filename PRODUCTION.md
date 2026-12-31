@@ -46,4 +46,6 @@ Engine expressions added for parenting stories: `exhausted, overwhelmed, frustra
 6. Production after approval: `node render.mjs --project projects/<ep>` → `audio/mix.py --project projects/<ep>`.
 
 ## 5. Validation (every video)
+The modules to read for each kind of scene are listed in `CLAUDE.md`. Product facts and wording come from `brand-kits/parents-are-pals/`.
+
 Before step 5 (preview), check the story with `validation-engine/pre-render-validator.md`. After every render, audit the frames with `validation-engine/post-render-validator.md`. Past errors and how to prevent them are in `validation-engine/known-generation-errors.json`.
