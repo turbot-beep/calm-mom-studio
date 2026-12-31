@@ -153,7 +153,7 @@ def prompts(w, r):
     for cid, c in w.get('clips', {}).items():
         mine = [b for b in beats if b['clip'] == cid]; txt = c['prompt'].lower()
         r.ok('P1', bool(mine), cid, 'clip has a prompt but no beats')
-        r.ok('P1', mine and abs(mine[-1]['t'][1] - mine[0]['t'][0] - c['seconds']) < 1e-6, cid, 'clip length differs from its beats')
+        r.ok('P1', mine and abs(mine[-1]['t'][1] - mine[0]['t'][0] - c['seconds'] + c.get('trim_start', 0)) < 1e-6, cid, 'clip length differs from its beats')
         r.ok('P1', c['seconds'] <= PHY['prompt_limits']['max_seconds_per_clip'], cid, 'clip is longer than the model allows')
         for b in mine:
             for o, loc in b['after']['objects'].items():
