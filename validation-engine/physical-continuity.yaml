@@ -1,0 +1,25 @@
+# Rules 1-5: what bodies and objects may do. Read by tools/validate_world.py and by whoever writes prompts.
+version: 1
+applies_to: any brand, any category, any live-action or generated-footage production
+rules:
+  R1_object_permanence:
+    text: Objects never disappear, duplicate, merge or change identity without a visible, justified event.
+    checks: [every object has a unique id and a visually distinct look, the declared state after each beat equals the simulated state]
+    distinct_props: "Objects of the same class (two bags, two pairs of shoes) must differ in color AND size or shape."
+  R2_physical_plausibility:
+    text: Characters and objects obey gravity, body mechanics and reach.
+    checks: [a hand holds one item or one matched pair, picking up needs a free hand and the same zone, putting on clothing or footwear needs both hands, operating a door needs one free hand]
+  R3_wardrobe:
+    text: Clothing and footwear change only through a visible action.
+    checks: [putting on needs an empty slot and the item in hand, items already worn cannot be offered or put on]
+  R4_spatial:
+    text: Things stay where they were left. People walk between places.
+    checks: [moves go only between adjacent zones, chained clips start in the exact end state of the previous clip]
+    min_seconds_per_zone_hop: 0.6
+  R5_temporal_causal:
+    text: Every action has an earlier cause and its prerequisites are met.
+    checks: [each action names a cause that is the initial situation or an earlier or same beat]
+hands_per_character: 2
+prompt_limits:
+  max_hand_object_events_per_clip: 4   # pick up, put down, hand over, put on; more than this is where models start inventing props
+  max_seconds_per_clip: 15

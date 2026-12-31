@@ -1,0 +1,16 @@
+# Rule 10 and the offer. Read by tools/validate_world.py.
+version: 1
+rules:
+  R10_product_causality:
+    text: The product visibly changes what a character does before the outcome is shown.
+    required_order: [tension, recognition, product_reference, application, response, difference_seen, product_reveal]
+    checks: [the order above holds, the words spoken match the words referenced, nothing full-screen about the product appears before the application]
+  R11_verified_assets:
+    text: Only approved artwork, wording, price and link appear. Never invent pages, covers, features, reviews or results.
+    required_assets: [cover, referenced_page, offer, destination_url]
+    if_missing: "BLOCKED. Scenes that do not show the asset may proceed; scenes that do may not."
+  R12_honest_claims:
+    text: Show one believable outcome. Never promise that it works for everyone.
+    banned_phrases: [guaranteed, always works, works every time, every child will, instantly fixes, never again]
+generated_footage:
+  - Generate the prop blank (a plain sheet on the fridge), then composite the approved artwork in the edit. Video models misspell and redesign real pages.

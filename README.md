@@ -6,6 +6,7 @@ Production repo for **The Calm Mom Cheat Code** short videos.
 - `voiceover/<episode>/`: each episode's `lines.json`, its generated clips and the assembled `voiceover.wav`.
 - `library/`: shared, reusable scenes and presets (cast looks, colour psychology, sets, stress props, acting, product, text). Read `PRODUCTION.md`.
 - `projects/<episode>/`: the 2D animation project (story, shot list, scenes) built with the aiTrends 2D Studio (`render.mjs`, `engine/`, `tools/`, `audio/`).
+- `validation-engine/`: continuity, behavior and product rules, plus the log of past generation errors. `tools/validate_world.py` runs them. Needs `pip install pyyaml`.
 
 ## Per-episode pipeline
 1. Voices: write `voiceover/<ep>/lines.json`, run `voices/speak.py`, then `voices/assemble.py` (see `voices/README.md`).

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "World state for one production",
+  "description": "One file per production. tools/validate_world.py simulates the actions and compares the result with each beat's declared 'after'.",
+  "type": "object",
+  "required": ["production", "zones", "characters", "objects", "scenarios", "layout", "product"],
+  "properties": {
+    "production": {"type": "string"},
+    "zones": {"type": "object", "description": "zone -> list of adjacent zones", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "characters": {"type": "object", "additionalProperties": {"type": "object", "required": ["look"], "properties": {"look": {"type": "string"}, "reference": {"type": "string"}}}},
+    "objects": {"type": "object", "additionalProperties": {"type": "object", "required": ["class", "look", "color", "size", "owner"], "properties": {"class": {"type": "string"}, "look": {"type": "string"}, "color": {"type": "string"}, "size": {"type": "string"}, "owner": {"type": "string"}, "count": {"type": "integer"}, "slot": {"type": "string", "description": "body slot it occupies when worn"}}}},
+    "scenarios": {"type": "object", "additionalProperties": {"$ref": "#/$defs/scenario"}},
+    "parallel": {"type": "object", "properties": {"scenarios": {"type": "array", "items": {"type": "string"}}, "variable": {"type": "string", "description": "character whose behavior is allowed to differ"}}},
+    "timeline": {"type": "array", "description": "edit items after the scenes: captions, freezes, cards", "items": {"type": "object"}},
+    "layout": {"type": "object"},
+    "product": {"type": "object"}
+  },
+  "$defs": {
+    "state": {"type": "object", "description": "characters: {zone, posture, emotion, intensity, worn:{slot:object}}; objects: {object: location}. A location is 'zone:<zone>', 'on:<fixture>', '<character>.<hand_L|hand_R|shoulder_L|shoulder_R>', or '<character>.worn'. fixtures: {name: state}."},
+    "action": {"type": "object", "required": ["who", "do", "why", "cause"], "properties": {"who": {"type": "string"}, "do": {"enum": ["move", "pick_up", "put_down", "transfer", "put_on", "take_off", "set_fixture", "posture", "gesture", "reference_product"]}, "object": {"type": "string"}, "to": {"type": "string"}, "hand": {"type": "string"}, "path": {"type": "array", "items": {"type": "string"}}, "why": {"type": "string"}, "cause": {"type": "string", "description": "'initial' or a beat id"}, "note": {"type": "string"}}},
+    "beat": {"type": "object", "required": ["id", "clip", "t", "purpose", "actions", "cues", "after"], "properties": {"id": {"type": "string"}, "clip": {"type": "string"}, "t": {"type": "array", "minItems": 2, "maxItems": 2}, "purpose": {"type": "string"}, "offscreen": {"type": "array"}, "actions": {"type": "array", "items": {"$ref": "#/$defs/action"}}, "cues": {"type": "object"}, "feeling": {"type": "object"}, "lines": {"type": "array"}, "after": {"$ref": "#/$defs/state"}}},
+    "scenario": {"type": "object", "required": ["initial", "beats"], "properties": {"initial": {"$ref": "#/$defs/state"}, "beats": {"type": "array", "items": {"$ref": "#/$defs/beat"}}}}
+  }
+}

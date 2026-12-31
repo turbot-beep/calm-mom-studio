@@ -1,0 +1,27 @@
+{
+ "production": "Regression test: a rejected security-camera preview, encoded as it was actually rendered",
+ "zones": {"hall": ["door"], "door": ["hall"]},
+ "characters": {"parent": {"look": "adult"}, "child": {"look": "child"}},
+ "objects": {
+  "bag_1": {"class": "bag", "look": "handbag", "color": "black", "size": "medium", "owner": "parent"},
+  "bag_2": {"class": "bag", "look": "handbag", "color": "black", "size": "medium", "owner": "parent"},
+  "boot_a": {"class": "footwear", "look": "boot", "color": "black", "size": "tall", "owner": "child", "slot": "foot_L", "pair": "boots"},
+  "boot_b": {"class": "footwear", "look": "boot", "color": "black", "size": "tall", "owner": "child", "slot": "foot_R", "pair": "boots"},
+  "boot_c": {"class": "footwear", "look": "boot", "color": "black", "size": "tall", "owner": "child", "slot": "foot_R"}
+ },
+ "scenarios": {"main": {
+  "initial": {
+   "characters": {"parent": {"zone": "hall", "posture": "standing", "emotion": "rushed", "intensity": 7, "worn": {}}, "child": {"zone": "hall", "posture": "standing", "emotion": "neutral", "intensity": 1, "worn": {"foot_L": "boot_a", "foot_R": "boot_b"}}},
+   "objects": {"bag_1": "parent.shoulder_L", "bag_2": "parent.shoulder_R", "boot_a": "child.worn", "boot_b": "child.worn", "boot_c": "child.hand_R"}},
+  "beats": [
+   {"id": "P1", "clip": "1", "t": [0, 5], "purpose": "hurry up", "actions": [{"who": "parent", "do": "gesture", "why": "checks the time", "cause": "initial"}],
+    "cues": {"parent": ["looks at watch", "head back"], "child": []}, "feeling": {"parent": {"emotion": "exasperated", "intensity": 8}},
+    "lines": [{"t": [0.6, 1.4], "text": "Hurry up!", "requires": ["child.worn.foot_L == none"]}],
+    "after": {"characters": {}, "objects": {"bag_1": "parent.shoulder_L", "boot_a": "child.worn", "boot_b": "child.worn", "boot_c": "child.hand_R"}}},
+   {"id": "P2", "clip": "2", "t": [5, 9], "purpose": "helps", "actions": [{"who": "child", "do": "put_on", "object": "boot_c", "why": "getting ready", "cause": "P1"}, {"who": "parent", "do": "posture", "to": "crouching", "why": "to help him", "cause": "P1"}],
+    "cues": {"parent": ["crouches", "smiles"], "child": ["steps", "leans"]}, "feeling": {"parent": {"emotion": "calm", "intensity": 1}},
+    "after": {"characters": {}, "objects": {"bag_1": "zone:hall", "bag_2": "parent.shoulder_R", "boot_a": "child.worn", "boot_b": "child.worn", "boot_c": "child.worn"}}}]}},
+ "timeline": [{"id": "page", "t": [9, 13], "full_screen_product": true, "text": ""}],
+ "layout": {"canvas": [480, 854], "safe_zone_pct": {"top": 0.14, "bottom": 0.35, "side": 0.06}},
+ "product": {"name": "example", "sequence": {"tension": "P1", "product_reveal": "page"}, "assets": {}}
+}

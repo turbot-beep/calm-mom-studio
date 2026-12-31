@@ -1,0 +1,26 @@
+# Rules 6-8: why people move and how feeling shows. Read by tools/validate_world.py.
+version: 1
+rules:
+  R6_motivated_movement:
+    text: Every significant movement serves a purpose the viewer can recognize. Nobody waits for their next cue.
+    checks: [every on-screen character has a purposeful action in every beat]
+    max_beat_seconds: 4.0
+  R7_dialogue_matches_picture:
+    text: A line can only be spoken if the picture already supports it.
+    checks: [each line lists the state it requires and that state is true when it is spoken]
+  R8_emotional_authenticity:
+    text: Emotion shows in face, posture, breath, pace and touch before it shows in words.
+    checks: [at least two physical cues per character per beat, intensity 0-10 moves gradually and never resets to calm]
+    min_physical_cues: 2
+    max_intensity_drop_per_beat: 2
+    max_intensity_rise_per_beat: 3
+  R9_parallel_scenarios:
+    text: Side-by-side versions start from the same state. Only the variable being tested may differ.
+    checks: [identical initial state, the first difference between versions is made by the character under test]
+prompting:
+  - Describe the task the person is doing (grabbing the bag, checking the time), not the emotion alone.
+  - Give every on-screen person something to do for the whole clip. Models fill silence with idle standing.
+  - Carry leftover tension into the next beat (a clipped voice, a glance at the door) instead of switching it off.
+children:
+  - Never depict real or realistic distress as entertainment. Show hesitation and withdrawal (stepping back, looking down), not crying or fear.
+  - Keep the emotional weight on the adult. Label generated or staged security-camera footage as a dramatization.

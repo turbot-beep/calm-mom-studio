@@ -1,0 +1,22 @@
+# Pre-render validator
+
+Run this before submitting any paid video generation, for any brand or category. No generation is submitted while a check says FAIL.
+
+1. **Read the past mistakes.** Search `known-generation-errors.json` for entries whose `applies_when` matches this production, and carry their `prevention` lines into the prompts.
+2. **Write the world state.** One JSON file per production, in the shape of `world-state-schema.json`: zones, characters, objects, and beat by beat the state before, the action, its cause, and the state after. Write each `after` by hand from the storyboard. Never copy it from the checker's output, or the check proves nothing.
+3. **Run the checker.** `python3 tools/validate_world.py <world-state.json> --json <report.json>`
+   - exit 0: ready to quote
+   - exit 1: a rule failed. Fix the story, not the rule, and rerun
+   - exit 2: only approved product assets are missing. Clips that do not show them may go ahead; anything that shows them waits
+4. **Inspect every start image at full zoom.** Count each tracked object (left and right shoes separately), check hands, and look for leftover props. The world state must match the image, not the prompt that made it.
+5. **Read each prompt against its beats.** Same hand, same side, same order. The checker confirms that props are named; it cannot read meaning.
+6. **Quote, then stop.** Present the storyboard, this report and the exact credit quote. Wait for approval. Start at the lowest resolution; higher resolution only after the preview is approved.
+
+| Rule | Where it is defined |
+|---|---|
+| R1 to R5 permanence, physics, wardrobe, space, cause | `physical-continuity.yaml` |
+| R6 to R9 motivation, dialogue, emotion, parallel versions | `behavioral-realism.yaml` |
+| R10 to R12 product cause and effect, approved assets, honest claims | `product-causality.yaml` |
+| L1 safe zones and overlapping voices, P1 prompt load and coverage | `tools/validate_world.py` |
+
+`tests/known-bad.json` is a rejected video encoded as data. After changing a rule or the checker, run it: it must exit 1.

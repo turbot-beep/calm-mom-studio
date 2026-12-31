@@ -44,3 +44,6 @@ Engine expressions added for parenting stories: `exhausted, overwhelmed, frustra
 4. Cut shots 0.1–0.2 s before phrases (from `timeline/words.json`); check `--sheet`, then `--stills` at key moments.
 5. Preview: `node render.mjs --project projects/<ep> --scale 0.6667 --workers 3 --out projects/<ep>/build/preview_480p_silent.mp4` (~1m45s per minute of video on 4 CPUs) → `audio/mix.py --video …`.
 6. Production after approval: `node render.mjs --project projects/<ep>` → `audio/mix.py --project projects/<ep>`.
+
+## 5. Validation (every video)
+Before step 5 (preview), check the story with `validation-engine/pre-render-validator.md`. After every render, audit the frames with `validation-engine/post-render-validator.md`. Past errors and how to prevent them are in `validation-engine/known-generation-errors.json`.

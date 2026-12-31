@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "how_to_use": "Before prompting, read entries whose applies_when fits. After a render, add new kinds of errors. Set correction_confirmed_on_footage only after checking real frames.",
+ "errors": [
+  {
+   "id": "E001",
+   "type": "extra footwear",
+   "seen": "Seedance 2.0 video, 480p: child already wore two boots while holding a third",
+   "applies_when": [
+    "footwear",
+    "putting something on"
+   ],
+   "likely_cause": "the start image showed an ambiguous foot and the prompt said \"one boot on\", so the model kept two worn and one held",
+   "correction": "start with bare or socked feet in a strong color, footwear standing apart on the floor",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Start-image feet must be unambiguous. State what is on each foot at the start and end of every clip.",
+   "rule": "R3"
+  },
+  {
+   "id": "E002",
+   "type": "duplicate then merged bag",
+   "seen": "Seedance 2.0 video, 480p: a second dark bag swung out from behind the body and melted into the first, in two separate clips",
+   "applies_when": [
+    "bags",
+    "moving a prop between arms",
+    "dark props"
+   ],
+   "likely_cause": "the prompt asked for a strap slip and re-hitch on a dark bag partly hidden by the body",
+   "correction": "different color and size per bag, fix each bag to one shoulder or hand, remove the transfer",
+   "correction_confirmed_on_footage": false,
+   "prevention": "No strap or arm transfers unless the story needs one. If it does, give it its own clip.",
+   "rule": "R1"
+  },
+  {
+   "id": "E003",
+   "type": "vanishing keys",
+   "seen": "Seedance 2.0 video, 480p: keys held at the start were gone three seconds later",
+   "applies_when": [
+    "small handheld props"
+   ],
+   "likely_cause": "a tiny dark prop the prompt never mentioned again",
+   "correction": "remove the prop from the scene",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Every prop in the start image is either tracked in the prompt or not in the image.",
+   "rule": "R1"
+  },
+  {
+   "id": "E004",
+   "type": "furniture and shoes appear between clips",
+   "seen": "Seedance 2.0 video, 480p: a wooden bench appeared and floor shoes moved or vanished in a same-camera follow-up",
+   "applies_when": [
+    "same location again",
+    "image used as loose reference"
+   ],
+   "likely_cause": "the location was passed as a style reference, not as the opening frame",
+   "correction": "chain clips: open on the last frame of the previous clip, or on an approved still",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Same location means a start frame, never only a reference.",
+   "rule": "R4"
+  },
+  {
+   "id": "E005",
+   "type": "action already completed",
+   "seen": "Seedance 2.0 video, 480p: child wore boots while being offered boots",
+   "applies_when": [
+    "choice or before-and-after beats"
+   ],
+   "likely_cause": "nothing in the prompt said the feet were bare",
+   "correction": "state the unmet condition in the prompt",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Every line of dialogue lists the state it requires.",
+   "rule": "R7"
+  },
+  {
+   "id": "E006",
+   "type": "idle characters",
+   "seen": "Seedance 2.0 video, 480p: child motionless for a whole clip, adult standing for seconds between actions",
+   "applies_when": [
+    "two or more people"
+   ],
+   "likely_cause": "only one person had actions; the other was told to stand still",
+   "correction": "give everyone a task in every beat of four seconds or less",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Never prompt \"stands still\". Prompt a small purposeful action.",
+   "rule": "R6"
+  },
+  {
+   "id": "E007",
+   "type": "instant calm",
+   "seen": "adult went from shouting to a smile in one step",
+   "applies_when": [
+    "emotional turn"
+   ],
+   "likely_cause": "the script switched emotion with no reason or carry-over",
+   "correction": "add a recognition beat and leftover tension in the next two beats",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Intensity drops two points at most per beat.",
+   "rule": "R8"
+  },
+  {
+   "id": "E008",
+   "type": "product as interruption",
+   "seen": "a full-screen page cut in after the change had already happened, using invented placeholder artwork",
+   "applies_when": [
+    "any product ad"
+   ],
+   "likely_cause": "the product was placed by edit order, not by story cause",
+   "correction": "a character uses the product, then says its words, then the outcome shows",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Product reference before application, reveal last, approved artwork only.",
+   "rule": "R10"
+  },
+  {
+   "id": "E009",
+   "type": "wrong pair count in stills",
+   "seen": "Seedream 5.5 still: one image had a single boot, its sibling had three",
+   "applies_when": [
+    "shoes, gloves, earrings, any pair"
+   ],
+   "likely_cause": "image models do not count pairs reliably, even when the prompt says \"one pair\"",
+   "correction": "inspect at full zoom, then make a targeted edit of that one area",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Count left and right separately in every still before it becomes a start frame.",
+   "rule": "R1"
+  },
+  {
+   "id": "E010",
+   "type": "left and right swapped",
+   "seen": "Seedream 5.5 still: bag asked for on the right shoulder came out on the left",
+   "applies_when": [
+    "bags, watches, held props"
+   ],
+   "likely_cause": "models read left and right loosely",
+   "correction": "keep the good still and rewrite the world state and prompts to match it",
+   "correction_confirmed_on_footage": false,
+   "prevention": "The approved still decides left and right. Prompts follow the image.",
+   "rule": "R4"
+  },
+  {
+   "id": "E011",
+   "type": "reference leftovers",
+   "seen": "Seedream 5.5 still: a backpack from the reference image came back although the prompt excluded it",
+   "applies_when": [
+    "reference images"
+   ],
+   "likely_cause": "reference images override negative instructions",
+   "correction": "edit it out of the still before using it as a start frame",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Clean the reference first. Do not rely on \"no other bags\".",
+   "rule": "R1"
+  },
+  {
+   "id": "E012",
+   "type": "busy hands",
+   "seen": "a prompt had a child pull on one boot with both hands while holding the other",
+   "applies_when": [
+    "putting something on",
+    "holding a pair"
+   ],
+   "likely_cause": "written by hand and not simulated",
+   "correction": "put the second item down first; the checker now tests this",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Both hands must be free to put something on.",
+   "rule": "R2"
+  },
+  {
+   "id": "E013",
+   "type": "key action under app buttons",
+   "seen": "feet and faces sat outside the ad safe zone in a stacked 9:16 layout",
+   "applies_when": [
+    "9:16 ads",
+    "split screen"
+   ],
+   "likely_cause": "panels were sized to the canvas, not to the safe area",
+   "correction": "shrink and move the panels so faces and feet sit inside it",
+   "correction_confirmed_on_footage": false,
+   "prevention": "List must-be-visible boxes in the world state. Meta 9:16: 14% top, 35% bottom, 6% sides (checked December 2026).",
+   "rule": "L1"
+  }
+ ]
+}
