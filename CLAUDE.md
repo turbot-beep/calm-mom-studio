@@ -11,9 +11,10 @@ Read `PRODUCTION.md` for this series' script structure, library and pipeline. Th
 | two versions on one screen | `editing-presets/sequential-split-screen.yaml` |
 | a character using the product | `storytelling-frameworks/product-interaction.md` |
 | an opening that must feel urgent, tense or overwhelming, or any first-person shot | `cinematography/hooks/subjective-intensity-pov.md` and `validation-engine/camera-viewpoint.yaml` |
+| any shot called TRUE FIRST-PERSON POV, or "through their eyes" | `cinematography/camera-presets/true-first-person-eye-pov.md`. Set `viewpoint.mode: true_first_person`. **No outside angle, not even in a draft or still, before the marked cut** |
 | any product name, wording, price, claim or artwork | `brand-kits/<brand>/product-knowledge/manifest.json` and `brand-kits/<brand>/word-swaps.json`, **before** writing dialogue |
 
-The checker enforces the first six in every production. A new brand gets its own folder under `brand-kits/` in the same shape.
+The checker enforces the first seven in every production. A new brand gets its own folder under `brand-kits/` in the same shape.
 
 ## Video validation (required)
 1. **Before any paid generation:** follow `validation-engine/pre-render-validator.md`. Nothing is submitted while `python3 tools/validate_world.py <world-state.json>` reports FAIL.

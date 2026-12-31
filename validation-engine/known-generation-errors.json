@@ -289,6 +289,21 @@
    "correction_confirmed_on_footage": true,
    "prevention": "State where both hands are, or frame the shot without hands.",
    "rule": "R2"
+  },
+  {
+   "id": "E022",
+   "type": "outside view in a first-person shot",
+   "seen": "Timing draft for a first-person opening was made from cropped outside footage: the character's torso, wrist and bag were seen as another person would see them",
+   "applies_when": [
+    "first-person",
+    "timing draft",
+    "stand-in pictures"
+   ],
+   "likely_cause": "existing third-person pictures were reused, and the checks looked at the prompt but not at the draft",
+   "correction": "rebuild the draft with the camera at the character's eyes and the arms attached at their shoulders",
+   "correction_confirmed_on_footage": false,
+   "prevention": "Every picture made for a first-person shot passes the eye test, drafts included. Declare them in viewpoint.pictures.",
+   "rule": "V2"
   }
  ]
 }

@@ -2,7 +2,7 @@
 """Pre-render continuity check: simulate every action in a world-state file and report rule violations.
 Usage: python3 tools/validate_world.py path/to/world-state.json [--json report.json]
 Exit code: 0 pass, 1 rule failures, 2 only blocked on missing approved assets."""
-import copy, json, re, sys
+import copy, json, math, re, sys
 from pathlib import Path
 import yaml
 
@@ -270,6 +270,44 @@ def sequential(w, r):
     for s in names: r.ok('Q1', s in w['layout'].get('panels', {}), s, 'panel is not on screen')
 
 
+def true_first_person(w, r, cid, c, mine):
+    """V2: the camera is the character's eyes, measured, until the declared cut."""
+    R2 = VIEW['rules']['V2_true_first_person']; L, v = R2['limits'], c['viewpoint']; tr = v.get('camera_track', [])
+    asks = ' '.join(s for s in re.split(r'(?<=[.!?;])\s+', c['prompt'].lower()) if not re.match(r'(no|never|nothing)\b', s))   # "No over-the-shoulder view." is a ban, not a request
+    for ph in R2['prompt_must_say']: r.ok('V2', ph in c['prompt'].lower(), cid, f"prompt is missing '{ph}'")
+    for ph in R2['prompt_must_not_ask_for']: r.ok('V2', not re.search(r'\b' + re.escape(ph) + r'\b', asks), cid, f"prompt asks for an outside angle: '{ph}'")
+    r.ok('V2', len(c.get('uses', [0])) == 1, cid, 'must be one continuous take, without cuts')
+    r.ok('V2', bool(v.get('pictures')), cid, 'list every draft, still and frame made for this shot, with its view')
+    for p in v.get('pictures', []): r.ok('V2', p.get('view') == 'eyes', cid, f"{p['id']} is not seen from the character's eyes")
+    for b in mine:
+        r.ok('V2', b.get('view') == 'eyes', b['id'], f"camera view is '{b.get('view')}', not the character's eyes")
+        bad = set(b.get('body_seen', ['nothing listed'])) - set(R2['may_show']); r.ok('V2', not bad, b['id'], f'cannot be seen from the eyes: {sorted(bad)}')
+    h, home = w.get('handoff') or {}, [n for n, sc in w['scenarios'].items() if any(b['clip'] == cid for b in sc['beats'])]
+    r.ok('V2', bool(home) and h.get('from') == home[0], cid, 'no declared handoff marks where first person ends')
+    if home: r.ok('V2', all(b['clip'] == cid or b.get('view') == 'eyes' for b in w['scenarios'][home[0]]['beats']), home[0], 'an outside angle appears before the handoff')
+    if not r.ok('V2', len(tr) > 1 and mine and tr[0]['t'] <= mine[0]['t'][0] + .05 and tr[-1]['t'] >= mine[-1]['t'][1] - L['max_sample_gap_s'], cid, 'camera_track does not cover the shot'): return
+    lo, hi = (x * v['standing_eye_height'] for x in L['eye_height_ratio']); half = [math.radians(x / 2) for x in v['view_deg']]
+    for s in tr:
+        at = f"{cid} {s['t']}s"; d = math.dist(s['eye'], s['neck'])
+        r.ok('V2', L['eye_to_neck_m'][0] <= d <= L['eye_to_neck_m'][1] and s['eye'][1] > s['neck'][1], at, f'camera is {d:.2f} m from the neck, so it is not at the eyes')
+        r.ok('V2', lo <= s['eye'][1] <= hi, at, f"camera height {s['eye'][1]:.2f} m is not this person's eye height ({lo:.2f} to {hi:.2f})")
+        for k, p in s.get('wrists', {}).items(): r.ok('V2', math.dist(p, s['shoulders'][k]) <= L['max_reach_m'], at, f'hand {k} is out of reach of its shoulder')
+    for a, b in zip(tr, tr[1:]):
+        dt, at = b['t'] - a['t'], f"{cid} {b['t']}s"; dot = sum(x * y for x, y in zip(a['dir'], b['dir'])) / (math.hypot(*a['dir']) * math.hypot(*b['dir']))
+        if not r.ok('V2', 0 < dt <= L['max_sample_gap_s'] + 1e-6, at, 'camera_track has a gap'): continue
+        r.ok('V2', math.dist(a['eye'], b['eye']) / dt <= L['max_move_m_per_s'], at, 'the camera jumps faster than a person moves')
+        r.ok('V2', math.degrees(math.acos(max(-1, min(1, dot)))) / dt <= L['max_turn_deg_per_s'], at, 'the view turns faster than a head can')
+    def seen(s, p):
+        f = [x / math.hypot(*s['dir']) for x in s['dir']]; q = [x - y for x, y in zip(p, s['eye'])]; side = [f[2], 0, -f[0]]; n = math.hypot(*side) or 1; side = [x / n for x in side]
+        up = [f[1] * side[2] - f[2] * side[1], f[2] * side[0] - f[0] * side[2], f[0] * side[1] - f[1] * side[0]]; z, x, y = (sum(i * j for i, j in zip(q, k)) for k in (f, side, up))
+        return z > 0 and abs(math.atan2(x, z)) <= half[0] and abs(math.atan2(y, z)) <= half[1]
+    for b in mine:
+        ss = [s for s in tr if b['t'][0] <= s['t'] < b['t'][1]]
+        for f in b.get('focus', []):
+            n = f.split(':')[-1]; k = [seen(s, s['targets'][n]) for s in ss if n in s.get('targets', {})]
+            r.ok('V2', bool(k) and sum(k) / len(ss) >= L['min_target_in_view_share'], b['id'], f'{n} is not in view from the eyes while it is being looked at')
+
+
 def viewpoint(w, r):
     """V1: first-person clips, and the cut from one scene into the next."""
     beats = [b for sc in w['scenarios'].values() for b in sc['beats']]
@@ -279,7 +317,7 @@ def viewpoint(w, r):
         who, txt, mine = v['of'], c['prompt'].lower(), [b for b in beats if b['clip'] == cid]
         for ph in VIEW['rules']['V1_viewpoint']['prompt_must_say'] + v.get('wardrobe_words', []): r.ok('V1', ph.lower() in txt, cid, f"prompt is missing '{ph}'")
         r.ok('V1', bool(v.get('wardrobe_words')), cid, 'no wardrobe_words: sleeves and bags in view are not described')
-        for a, b in zip(mine, mine[1:]): r.ok('V1', b['t'][1] - b['t'][0] <= a['t'][1] - a['t'][0] + .03, b['id'], 'this shot is longer than the one before, so the pressure sags')
+        for a, b in zip(mine, mine[1:]) if v.get('mode') != 'true_first_person' else (): r.ok('V1', b['t'][1] - b['t'][0] <= a['t'][1] - a['t'][0] + .03, b['id'], 'this shot is longer than the one before, so the pressure sags')
         for b in mine:
             real = held(b['end'], who)
             r.ok('V1', set(b.get('hands', {})) == set(HANDS), b['id'], 'say what each hand holds')
@@ -289,6 +327,8 @@ def viewpoint(w, r):
                 if f.startswith('own:'): r.ok('V1', f[4:] in txt, b['id'], f'prompt never mentions the {f[4:]}'); continue
                 loc = b['end']['objects'].get(f); z = b['end']['characters'][f]['zone'] if f in w['characters'] else zone_of(loc, b['end'], w.get('fixtures', {})) if loc else None
                 r.ok('V1', f != who and z in c['camera_sees'] and not (loc or '').startswith('in:'), b['id'], f'{who} cannot see {f} ({loc or z}) from here')
+    for cid, c in w.get('clips', {}).items():
+        if (c.get('viewpoint') or {}).get('mode') == 'true_first_person': true_first_person(w, r, cid, c, [b for b in beats if b['clip'] == cid])
     h = w.get('handoff')
     if h:
         a, b, m = w['scenarios'][h['from']]['beats'][-1], w['scenarios'][h['to']], h['match']

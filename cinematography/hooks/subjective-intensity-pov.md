@@ -13,10 +13,12 @@ Study how they work, then make something new. Never copy a scene, shot order, li
 
 Basis: the article was read in full. For the two scenes, only the page text and transcript were read, and the techniques follow the production brief. Watch them before citing anything more specific.
 
+The camera follows `../camera-presets/true-first-person-eye-pov.md`. That preset wins wherever the two differ.
+
 ## Build it
 1. **One need, one obstacle.** Finish this sentence before writing shots: "I have to ___, but ___."
 2. **Three or four looks, each with a reason.** Hands, then the clock, then the person or thing that is not ready, then the grab. Each look answers the one before.
-3. **Shots shorten.** Start near 1.5 s and end near 0.9 s. Never let a later shot run longer.
+3. **Prefer one continuous take.** Head turns replace cuts, and each look is held about a second or less. If a production does use cuts, shots shorten: start near 1.5 s and end near 0.9 s.
 4. **Close things stay large.** Keep an object or hand in the near foreground, with the problem behind it. Let focus jump between them once, not constantly.
 5. **Movement comes from the body.** Steps bounce the frame, head turns blur it, looks overshoot slightly and settle. No random shake.
 6. **Frustration, not anger.** It lives in breath, speed and fumbling. No shouting, throwing, grabbing a person or looming over a child. A child in view is calm and is never the source of fear.
@@ -42,9 +44,9 @@ Made in code with `audio/sfx.py`, so nothing is borrowed.
 | Clock | `tick`, four a second, quiet, rising slightly. |
 | Tension | A low pulse whose gaps shrink from about 0.55 to 0.2 s over a soft drone. Add overtones at 90 to 180 Hz so phones can play it. |
 
-Everything stops on the cut frame. The sudden quiet of the next scene makes the transition sharp. Keep the last second within about 5 dB of the opening second, so it grows without startling.
+Everything stops on the cut frame. The sudden quiet of the next scene makes the transition sharp. Mix from inside the head: a watch gets louder as it nears the face, and the room can go dull for half a second when the problem is noticed. Keep the last second within about 5 dB of the opening second, so it grows without startling.
 
 ## Spend as little as possible
-1. Build a timing draft from existing pictures, with the real sound and the real cut. This is free.
+1. Build a timing draft with the camera at the character's eyes, with the real sound and the real cut. A plain 3D draft is free. Do not crop outside footage for this.
 2. Make a still for the first frame and one for the last. Check hands and wardrobe there, where a retake is cheapest.
-3. Film one continuous take, a little longer than needed, and make the quick cuts in the edit. One take keeps hands, clothes and light consistent.
+3. Film one continuous take. It keeps hands, clothes and light consistent.

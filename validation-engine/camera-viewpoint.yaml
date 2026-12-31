@@ -1,5 +1,6 @@
 # V1: a first-person shot shows only what that person could see, with the hands they really have free.
-version: 1
+# V2: a shot designated TRUE FIRST-PERSON POV never leaves the character's eyes before the marked cut.
+version: 2
 applies_to: any clip seen through a character's eyes, and any cut from one viewpoint to another
 rules:
   V1_viewpoint:
@@ -9,12 +10,45 @@ rules:
       - every beat lists what each hand holds, and it equals the simulated state
       - every beat names what the eyes are on, and it is in a place visible from there
       - sleeves, jewelry and bags the character wears are named in the prompt
-      - shots do not get longer as the pressure rises
+      - in a hook made of several cuts, shots do not get longer as the pressure rises
       - at the cut, places, postures, clothes, objects and doors equal the next scene's first state
       - the last hand movement and the next scene's first action are the same hand on the same object
     prompt_must_say: [first-person, eye level, face is never visible]
+  V2_true_first_person:
+    text: The camera stays at the character's eyes, anatomically, until the declared cut to third person. Any outside angle is rejected, in drafts and stills too.
+    preset: ../cinematography/camera-presets/true-first-person-eye-pov.md
+    applies_when: "clips.<id>.viewpoint.mode is true_first_person"
+    checks:
+      - the camera sits where the eyes are, a fixed distance from the neck, in every sample of the camera track
+      - eye height is right for this person, standing or bending
+      - the view moves no faster than a body walks and a head turns
+      - what the character looks at is inside the view at that moment
+      - hands in view are within arm's reach of the character's own shoulders
+      - every beat is shot from the eyes and shows no face, hair, shoulder or torso
+      - every draft, still, first frame and last frame is an eye view
+      - one continuous take
+      - the prompt describes the eyes and asks for no outside angle
+      - third person begins only at the declared handoff
+    limits:
+      eye_to_neck_m: [0.12, 0.26]
+      eye_height_ratio: [0.70, 1.04]     # of the character's standing eye height
+      max_move_m_per_s: 2.5
+      max_turn_deg_per_s: 520
+      max_reach_m: 0.75
+      max_sample_gap_s: 0.25
+      min_target_in_view_share: 0.3      # of each beat's samples
+    may_show: [hand_L, hand_R, wrist_L, wrist_R, forearm_L, forearm_R, sleeve_L, sleeve_R, worn_bag]
+    prompt_must_say: [own eyes, continuous take, from below]
+    prompt_must_not_ask_for: [over-the-shoulder, over the shoulder, third-person, third person, close-up of her, close-up of his, close-up of their, close up of, we see her, we see him, we see them, her torso, his torso, their torso, her back, his back, side view, wide shot, camera pushes, camera orbits, dolly, crane, zoom, cut to]
 how_to_write_it: |
   clips.<id>.viewpoint: {of: <character>, wardrobe_words: [grey cardigan, ...]}
+  True first person adds to viewpoint:
+    mode: true_first_person
+    standing_eye_height: 1.62
+    view_deg: [side to side, top to bottom]
+    camera_track: [{t: <seconds in the story>, eye: [x,y,z], neck: [x,y,z], dir: [x,y,z], shoulders: {L,R}, wrists: {L,R}, targets: {<focus name>: [x,y,z]}}, ...]   metres, y is up
+    pictures: [{id: <draft, still or frame>, view: eyes}, ...]
+  and to each of its beats: view: eyes, body_seen: [hand_R, forearm_R, ...]
   beat.hands: {hand_L: <object or null>, hand_R: <object or null>}
   beat.focus: [<object>, <character>, or "own:watch" for something worn]
   handoff: {from: <scenario>, to: <scenario>, match: {who: ..., hand: ..., object: ...}}

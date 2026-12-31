@@ -139,7 +139,7 @@
   },
   "clips": {
    "type": "object",
-   "description": "clip -> {seconds, prompt, camera_sees, uses:[[in,out]], existing_footage, viewpoint:{of, wardrobe_words}}"
+   "description": "clip -> {seconds, prompt, camera_sees, uses:[[in,out]], existing_footage, viewpoint:{of, wardrobe_words, mode, standing_eye_height, view_deg, camera_track, pictures}, see camera-viewpoint.yaml}"
   },
   "handoff": {
    "type": "object",
@@ -254,6 +254,14 @@
     "hands": {
      "type": "object",
      "description": "first-person clips: {hand_L, hand_R} -> object or null, at the end of the beat"
+    },
+    "view": {
+     "type": "string",
+     "description": "true first-person clips: always 'eyes'"
+    },
+    "body_seen": {
+     "type": "array",
+     "description": "true first-person clips: parts of the character in view, see may_show in camera-viewpoint.yaml"
     },
     "focus": {
      "type": "array",

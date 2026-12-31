@@ -33,6 +33,30 @@ def pov():
     return w
 
 
+def eyes():
+    """The same opening as a TRUE FIRST-PERSON POV shot with a measured camera track."""
+    w = pov(); c = w['clips']['P']; c['prompt'] = 'First-person view through their own eyes at eye level, one continuous take. Their face is never visible. Hands enter from below. Grey sleeve, tan bag, a card, a blue mug and a red mug. No over-the-shoulder view. No text.'
+    track = [dict(t=round(-3 + i * .2, 2), eye=[0, 1.6, .1], neck=[0, 1.44, 0], dir=[0, -.6, 1], shoulders=dict(L=[.18, 1.38, 0], R=[-.18, 1.38, 0]), wrists=dict(L=[.15, 1.1, .3], R=[-.1, 1.1, .4]), targets=dict(bag=[.1, 1.0, .6], blue_mug=[0, 1.0, 1.0])) for i in range(16)]
+    c['viewpoint'].update(mode='true_first_person', standing_eye_height=1.62, view_deg=[50, 80], camera_track=track, pictures=[dict(id='draft', view='eyes')])
+    for b in w['scenarios']['opening']['beats']: b.update(view='eyes', body_seen=['hand_R', 'forearm_R', 'worn_bag'])
+    return w
+
+
+cam = lambda w: w['clips']['P']['viewpoint']
+EYE_CASES = {   # every one must fail V2
+    'draft made of outside close-ups': lambda w: cam(w)['pictures'].append(dict(id='timing draft', view='outside')),
+    'over-the-shoulder beat': lambda w: opening(w)[0].update(view='over the shoulder'),
+    'own torso in view': lambda w: opening(w)[1]['body_seen'].append('torso'),
+    'camera beside the head': lambda w: [s.update(eye=[.6, 1.6, .1]) for s in cam(w)['camera_track']],
+    'camera at waist height': lambda w: [s.update(eye=[0, 1.0, .1], neck=[0, .84, 0]) for s in cam(w)['camera_track']],
+    'camera jumps to a new place': lambda w: [s.update(eye=[2, 1.6, .1], neck=[2, 1.44, 0]) for s in cam(w)['camera_track'][8:]],
+    'looks away from what matters': lambda w: [s.update(dir=[0, 0, -1]) for s in cam(w)['camera_track']],
+    'arm longer than an arm': lambda w: cam(w)['camera_track'][3]['wrists'].update(R=[-.1, .9, 1.4]),
+    'prompt asks for a close-up of her': lambda w: w['clips']['P'].update(prompt=w['clips']['P']['prompt'] + ' A close-up of her wrist.'),
+    'cuts inside the take': lambda w: w['clips']['P'].update(uses=[[0, 1.5], [1.5, 3]]),
+    'no marked end of first person': lambda w: w.pop('handoff'),
+    'no camera track': lambda w: cam(w).pop('camera_track'),
+}
 opening = lambda w: w['scenarios']['opening']['beats']
 POV_CASES = {   # every one must fail V1
     'prompt forgets the viewpoint': lambda w: w['clips']['P'].update(prompt=w['clips']['P']['prompt'].replace('First-person', 'Wide')),
@@ -75,7 +99,7 @@ def run(w):
 
 def check(item):
     name, (rule, brk) = item
-    w = pov() if rule == 'V1' else copy.deepcopy(GOOD); brk(w); p, items = run(w)
+    w = eyes() if rule == 'V2' else pov() if rule == 'V1' else copy.deepcopy(GOOD); brk(w); p, items = run(w)
     return name, any(i['rule'] == rule and i['level'] == 'FAIL' for i in items), f'{rule} did not fail. {p.stderr[-300:]}'
 
 
@@ -83,8 +107,9 @@ def main():
     res = []
     p, items = run(GOOD); res.append(('good story passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
     p, items = run(pov()); res.append(('good first-person opening passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
+    p, items = run(eyes()); res.append(('good true first-person shot passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
     p, _ = run(json.loads((T / 'known-bad.json').read_text())); res.append(('rejected video still fails', p.returncode == 1, p.stderr[-300:]))
-    with ThreadPoolExecutor(4) as ex: res += ex.map(check, [*CASES.items(), *((n, ('V1', f)) for n, f in POV_CASES.items())])
+    with ThreadPoolExecutor(4) as ex: res += ex.map(check, [*CASES.items(), *((n, ('V1', f)) for n, f in POV_CASES.items()), *((n, ('V2', f)) for n, f in EYE_CASES.items())])
     for n, ok, msg in res: print('pass' if ok else 'FAIL', n, '' if ok else '-> ' + msg)
     print(f'{sum(r[1] for r in res)}/{len(res)} passed'); sys.exit(not all(r[1] for r in res))
 

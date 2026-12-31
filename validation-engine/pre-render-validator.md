@@ -8,6 +8,7 @@ Run this before submitting any paid video generation, for any brand or category.
    - Every spoken line gets a `delivery` note, and each version an arc in `emotional_arcs` (`emotional-progression.yaml`).
    - Product scenes follow `../storytelling-frameworks/product-interaction.md`. Set `product.brand_kit` so wording is checked against the approved list.
    - Two versions on one screen use `../editing-presets/sequential-split-screen.yaml` and a `playback` block.
+   - A shot designated TRUE FIRST-PERSON POV sets `viewpoint.mode: true_first_person` and follows `../cinematography/camera-presets/true-first-person-eye-pov.md`. **Reject every outside angle** before the declared handoff: in the storyboard, the draft, the stills and the prompt.
    - First-person shots follow `camera-viewpoint.yaml` and `../cinematography/hooks/subjective-intensity-pov.md`.
 3. **Run the checker.** `python3 tools/validate_world.py <world-state.json> --json <report.json>`
    - exit 0: ready to quote
@@ -27,6 +28,7 @@ Run this before submitting any paid video generation, for any brand or category.
 | E1 how feeling builds and settles | `emotional-progression.yaml` |
 | Q1 one panel plays at a time | `../editing-presets/sequential-split-screen.yaml` |
 | V1 first-person shots and the cut into the next scene | `camera-viewpoint.yaml` |
+| V2 true first-person: the camera never leaves the eyes | `camera-viewpoint.yaml` |
 | L1 safe zones and overlapping voices, P1 prompt load and coverage | `tools/validate_world.py` |
 
 `tests/known-bad.json` is a rejected video encoded as data. After changing a rule or the checker, run `python3 validation-engine/tests/run_tests.py`. It checks that a good story passes and that each planted mistake fails its own rule.

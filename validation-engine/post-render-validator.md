@@ -8,6 +8,7 @@ A validated prompt does not guarantee a correct render. Audit the actual footage
 3. **Check the seams.** Compare the last frame of each clip with the first frame of the next. If a clip is only wrong at its start or end, trimming it (`trim_start` in the world state) is free; rerun the checker with the trim before building on it.
 4. **Check the meaning.** For each interaction, freeze on the frame where the object is named. Write what the eyes, hand and words really show into its `observed` field, then rerun the checker. Correct props with a wrong gesture still fail.
 5. **Check the motion.** Walking in place, sliding feet, hands passing through props, anyone idle for more than a second, faces or ages drifting.
+   For a true first-person shot, look at every frame: only hands, forearms, sleeves and worn bags of the character may appear, entering from below. One frame with a face, hair, shoulder or outside view of the body fails the clip.
 6. **Check the sound.** Transcribe every line and compare it with the script. Say so if nobody has listened to it.
 7. **Check the product.** Approved artwork only, legible, correct price and link.
 8. **Decide per clip, not per video.** PASS keeps it. FAIL replaces only the broken seconds, after the cause is understood: try a trim first, then a short bridge clip between two good frames, then the whole clip.
