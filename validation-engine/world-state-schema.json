@@ -139,13 +139,17 @@
   },
   "clips": {
    "type": "object",
-   "description": "clip -> {seconds, prompt, camera_sees, uses:[[in,out]], existing_footage}"
+   "description": "clip -> {seconds, prompt, camera_sees, uses:[[in,out]], existing_footage, viewpoint:{of, wardrobe_words}}"
+  },
+  "handoff": {
+   "type": "object",
+   "description": "cut from one scenario into another: {from, to, match:{who, hand, object}}, see camera-viewpoint.yaml"
   }
  },
  "$defs": {
   "state": {
    "type": "object",
-   "description": "characters: {zone, posture, emotion, intensity, worn:{slot:object}}; objects: {object: location}. A location is 'zone:<zone>', 'on:<fixture>', '<character>.<hand_L|hand_R|shoulder_L|shoulder_R>', or '<character>.worn'. fixtures: {name: state}."
+   "description": "characters: {zone, posture, emotion, intensity, worn:{slot:object}}; objects: {object: location}. A location is 'zone:<zone>', 'on:<fixture>', 'in:<bag>', '<character>.<hand_L|hand_R|shoulder_L|shoulder_R>', or '<character>.worn'. fixtures: {name: state}."
   },
   "action": {
    "type": "object",
@@ -246,6 +250,14 @@
     },
     "after": {
      "$ref": "#/$defs/state"
+    },
+    "hands": {
+     "type": "object",
+     "description": "first-person clips: {hand_L, hand_R} -> object or null, at the end of the beat"
+    },
+    "focus": {
+     "type": "array",
+     "description": "first-person clips: what the eyes are on"
     },
     "interactions": {
      "type": "array",

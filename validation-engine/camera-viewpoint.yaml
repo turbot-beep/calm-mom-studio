@@ -1,0 +1,21 @@
+# V1: a first-person shot shows only what that person could see, with the hands they really have free.
+version: 1
+applies_to: any clip seen through a character's eyes, and any cut from one viewpoint to another
+rules:
+  V1_viewpoint:
+    text: The camera is the character's eyes. Their face is never seen, both hands are accounted for, and the next shot starts in the state this one ends in.
+    checks:
+      - the prompt says first-person and eye level, and that her or his face is not visible
+      - every beat lists what each hand holds, and it equals the simulated state
+      - every beat names what the eyes are on, and it is in a place visible from there
+      - sleeves, jewelry and bags the character wears are named in the prompt
+      - shots do not get longer as the pressure rises
+      - at the cut, places, postures, clothes, objects and doors equal the next scene's first state
+      - the last hand movement and the next scene's first action are the same hand on the same object
+    prompt_must_say: [first-person, eye level, face is never visible]
+how_to_write_it: |
+  clips.<id>.viewpoint: {of: <character>, wardrobe_words: [grey cardigan, ...]}
+  beat.hands: {hand_L: <object or null>, hand_R: <object or null>}
+  beat.focus: [<object>, <character>, or "own:watch" for something worn]
+  handoff: {from: <scenario>, to: <scenario>, match: {who: ..., hand: ..., object: ...}}
+  An object put inside a bag is at "in:<bag>". It stays tracked, but is no longer visible.

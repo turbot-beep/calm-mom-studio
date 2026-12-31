@@ -287,6 +287,23 @@ def buzz(dur=1.5, seed=35, **_):
     return normalize(np.stack([x * l, x * r], 1).astype(np.float32), -6)
 
 
+@sfx("small ring of keys clinking (one shake)", 0.35)
+def keys(dur=0.35, seed=36, pitch=1.0, **_):
+    n = secs(dur); r = rng(seed); x = np.zeros(n, np.float32)
+    for _ in range(3):   # several blades striking a few milliseconds apart
+        o = int(r.uniform(0, 0.03) * SR); f0 = r.uniform(2600, 4200) * pitch
+        for m, a in ((1, 1), (1.47, 0.7), (2.09, 0.5), (2.76, 0.35), (3.4, 0.2)): x[o:] += sine(f0 * m, n - o) * expdec(n - o, r.uniform(0.025, 0.09)) * a * r.uniform(0.4, 1)
+        x[o:o + 90] += noise(90, seed + 7) * 0.6
+    return normalize(fade(stereo(hp(x, 1800), 0.2, 0.2)), -6)
+
+
+@sfx("one close breath (inhale=False for the exhale)", 0.45)
+def breath(dur=0.45, seed=37, inhale=True, **_):
+    n = secs(dur); lo, hi = (900, 3200) if inhale else (350, 1700)
+    y = bp(noise(n, seed), lo, hi) + 0.5 * bp(noise(n, seed + 1), lo * 0.6, lo * 1.3)
+    return normalize(stereo(y * np.sin(np.pi * np.linspace(0, 1, n) ** (0.6 if inhale else 0.4)).clip(0) ** 1.5, 0, 0.25), -6)
+
+
 def make(name, **kw):
     if name not in LIB: raise KeyError(f"unknown sfx '{name}'. Available: {', '.join(LIB)}")
     k = {"dur": LIB[name]["dur"], **{a: b for a, b in kw.items() if b is not None}}

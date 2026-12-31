@@ -8,6 +8,41 @@ T = Path(__file__).resolve().parent; TOOL = T.parent.parent / 'tools/validate_wo
 GOOD = json.loads((T / 'good-choice.json').read_text())
 one, two = (lambda w: w['scenarios']['first']['beats']), (lambda w: w['scenarios']['second']['beats'])
 pick = lambda w: two(w)[4]['interactions'][0]
+
+
+def pov():
+    """The good story with a first-person opening: the host puts the menu away, reaches for the blue mug, then the first scene begins."""
+    w = copy.deepcopy(GOOD); first = w['scenarios']['first']
+    w['objects']['bag'] = dict(look='tan bag', color='tan', size='large', owner='host', color_word='tan', **{'class': 'bag'})
+    for sc in w['scenarios'].values():
+        for objs in [sc['initial']['objects']] + [b['after']['objects'] for b in sc['beats']]: objs['bag'] = 'host.shoulder_L'
+    for c in w['clips'].values(): c['prompt'] += ' A tan bag.'
+    start = copy.deepcopy(first['initial']); start['characters']['host']['intensity'] = 5
+    w['objects']['card'] = dict(look='white card', color='white', size='palm', owner='host', color_word='card', **{'class': 'card'})
+    for sc in w['scenarios'].values():
+        for objs in [sc['initial']['objects']] + [b['after']['objects'] for b in sc['beats']]: objs['card'] = 'in:bag'
+    start['objects']['card'] = 'host.hand_R'
+    beat = lambda id, t, act, card, hand, focus: dict(id=id, clip='P', t=t, purpose='test', offscreen=['guest'], actions=[act], cues={'host': ['quick breath', 'fast look']}, feeling={'host': dict(emotion='x', intensity=6)},
+        after=dict(characters={'host': {'zone': 'counter'}}, objects={**start['objects'], 'card': card}, fixtures={}), hands=dict(hand_L=None, hand_R=hand), focus=focus)
+    w['scenarios']['opening'] = dict(initial=start, beats=[
+        beat('P1', [-3, -1.5], dict(who='host', do='put_down', object='card', to='in:bag', why='needs a free hand', cause='initial'), 'in:bag', None, ['bag']),
+        beat('P2', [-1.5, 0], dict(who='host', do='gesture', hand='hand_R', object='blue_mug', why='reaches for the mug', cause='P1'), 'in:bag', None, ['blue_mug'])])
+    w['clips']['P'] = dict(seconds=3, camera_sees=['counter'], viewpoint=dict(of='host', wardrobe_words=['grey sleeve']), prompt='First-person view at eye level. Their face is never visible. Grey sleeve, tan bag, a card, a blue mug and a red mug. No text.')
+    first['beats'][0]['actions'][0].update(hand='hand_R', object='blue_mug')
+    w['handoff'] = {'from': 'opening', 'to': 'first', 'match': dict(who='host', hand='hand_R', object='blue_mug')}
+    return w
+
+
+opening = lambda w: w['scenarios']['opening']['beats']
+POV_CASES = {   # every one must fail V1
+    'prompt forgets the viewpoint': lambda w: w['clips']['P'].update(prompt=w['clips']['P']['prompt'].replace('First-person', 'Wide')),
+    'sleeve missing from the prompt': lambda w: w['clips']['P'].update(prompt=w['clips']['P']['prompt'].replace('Grey sleeve', 'Arm')),
+    'hand said to be full is empty': lambda w: opening(w)[0]['hands'].update(hand_R='card'),
+    'looks at something inside a bag': lambda w: opening(w)[1].update(focus=['card']),
+    'shots get longer': lambda w: (opening(w)[0].update(t=[-3, -2]), opening(w)[1].update(t=[-2, 0])),
+    'object jumps at the cut': lambda w: w['scenarios']['first']['initial']['objects'].update(card='host.hand_L'),
+    'next scene uses the other hand': lambda w: w['scenarios']['first']['beats'][0]['actions'][0].update(hand='hand_L'),
+}
 CASES = {   # name: (rule that must fail, how to break the good story)
     'points at the other option': ('S1', lambda w: pick(w).update(points_at='red_mug')),
     'footage shows the hand on the other option': ('S1', lambda w: pick(w).update(observed={'points_at': 'red_mug'})),
@@ -40,15 +75,16 @@ def run(w):
 
 def check(item):
     name, (rule, brk) = item
-    w = copy.deepcopy(GOOD); brk(w); p, items = run(w)
+    w = pov() if rule == 'V1' else copy.deepcopy(GOOD); brk(w); p, items = run(w)
     return name, any(i['rule'] == rule and i['level'] == 'FAIL' for i in items), f'{rule} did not fail. {p.stderr[-300:]}'
 
 
 def main():
     res = []
     p, items = run(GOOD); res.append(('good story passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
+    p, items = run(pov()); res.append(('good first-person opening passes', p.returncode == 0, f'{items} {p.stderr[-300:]}'))
     p, _ = run(json.loads((T / 'known-bad.json').read_text())); res.append(('rejected video still fails', p.returncode == 1, p.stderr[-300:]))
-    with ThreadPoolExecutor(4) as ex: res += ex.map(check, CASES.items())
+    with ThreadPoolExecutor(4) as ex: res += ex.map(check, [*CASES.items(), *((n, ('V1', f)) for n, f in POV_CASES.items())])
     for n, ok, msg in res: print('pass' if ok else 'FAIL', n, '' if ok else '-> ' + msg)
     print(f'{sum(r[1] for r in res)}/{len(res)} passed'); sys.exit(not all(r[1] for r in res))
 

@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parent.parent
 VE = ROOT / 'validation-engine'
 PHY, BEH, PRO = (yaml.safe_load((VE / f).read_text()) for f in ('physical-continuity.yaml', 'behavioral-realism.yaml', 'product-causality.yaml'))
 SEM, GES, EMO = (yaml.safe_load((VE / f).read_text()) for f in ('semantic-continuity.yaml', 'gesture-object-alignment.yaml', 'emotional-progression.yaml'))
+VIEW = yaml.safe_load((VE / 'camera-viewpoint.yaml').read_text())
 SEQ = yaml.safe_load((ROOT / 'editing-presets/sequential-split-screen.yaml').read_text())
 HOP = PHY['rules']['R4_spatial']['min_seconds_per_zone_hop']
 HANDS = ('hand_L', 'hand_R')
-NAMES = {**{k.split('_')[0]: k for y in (PHY, BEH, PRO, SEM, GES, EMO, SEQ) for k in y['rules']}, 'L1': 'L1_layout_and_audio', 'P1': 'P1_prompt_load'}
+NAMES = {**{k.split('_')[0]: k for y in (PHY, BEH, PRO, SEM, GES, EMO, SEQ, VIEW) for k in y['rules']}, 'L1': 'L1_layout_and_audio', 'P1': 'P1_prompt_load'}
 
 
 class Report:
@@ -28,6 +29,7 @@ class Report:
 def zone_of(loc, st, fixtures):
     """Zone an object location belongs to."""
     if loc.startswith('zone:'): return loc[5:]
+    if loc.startswith('in:'): return zone_of(st['objects'][loc[3:]], st, fixtures)   # inside a bag: wherever the bag is
     if loc.startswith('on:'): return fixtures[loc[3:]]['zone']
     return st['characters'][loc.split('.')[0]]['zone']
 
@@ -46,7 +48,7 @@ def act(w, st, a, b, r):
         c['zone'] = cur
     elif do == 'pick_up':
         loc = st['objects'][o]
-        r.ok('R2', loc.startswith(('zone:', 'on:')), at, f"{who} picks up {o}, but it is at {loc}")
+        r.ok('R2', loc.startswith(('zone:', 'on:', 'in:')), at, f"{who} picks up {o}, but it is at {loc}")
         r.ok('R2', loc.endswith('.worn') or zone_of(loc, st, fx) == c['zone'], at, f'{who} is in {c["zone"]}, out of reach of {o} at {loc}')
         pair, inh = w['objects'][o].get('pair'), [k for k, l in st['objects'].items() if l == f"{who}.{a['hand']}"]
         r.ok('R2', not inh or (pair and all(w['objects'][k].get('pair') == pair for k in inh)), at, f"{who}'s {a['hand']} already holds {held(st, who).get(a['hand'])}")
@@ -171,10 +173,10 @@ def prompts(w, r):
         r.ok('P1', c['seconds'] <= PHY['prompt_limits']['max_seconds_per_clip'], cid, 'clip is longer than the model allows')
         for b in mine:
             for o, loc in b['after']['objects'].items():
-                if 'color_word' not in w['objects'][o]: continue
+                if 'color_word' not in w['objects'][o] or loc.startswith('in:'): continue
                 st = {'characters': {k: {**b['before']['characters'][k], **v} for k, v in b['after']['characters'].items()}}
                 if zone_of(loc, st, w.get('fixtures', {})) in c['camera_sees']: r.ok('P1', w['objects'][o]['color_word'] in txt, cid, f"prompt never mentions the {w['objects'][o]['color']} {o}")
-        for ph in ('no text', 'camera never moves') if not c.get('existing_footage') else (): r.ok('P1', ph in txt, cid, f"prompt is missing '{ph}'")
+        for ph in () if c.get('existing_footage') else ('no text',) if c.get('viewpoint') else ('no text', 'camera never moves'): r.ok('P1', ph in txt, cid, f"prompt is missing '{ph}'")
 
 
 def product(w, r):
@@ -268,6 +270,39 @@ def sequential(w, r):
     for s in names: r.ok('Q1', s in w['layout'].get('panels', {}), s, 'panel is not on screen')
 
 
+def viewpoint(w, r):
+    """V1: first-person clips, and the cut from one scene into the next."""
+    beats = [b for sc in w['scenarios'].values() for b in sc['beats']]
+    for cid, c in w.get('clips', {}).items():
+        v = c.get('viewpoint')
+        if not v: continue
+        who, txt, mine = v['of'], c['prompt'].lower(), [b for b in beats if b['clip'] == cid]
+        for ph in VIEW['rules']['V1_viewpoint']['prompt_must_say'] + v.get('wardrobe_words', []): r.ok('V1', ph.lower() in txt, cid, f"prompt is missing '{ph}'")
+        r.ok('V1', bool(v.get('wardrobe_words')), cid, 'no wardrobe_words: sleeves and bags in view are not described')
+        for a, b in zip(mine, mine[1:]): r.ok('V1', b['t'][1] - b['t'][0] <= a['t'][1] - a['t'][0] + .03, b['id'], 'this shot is longer than the one before, so the pressure sags')
+        for b in mine:
+            real = held(b['end'], who)
+            r.ok('V1', set(b.get('hands', {})) == set(HANDS), b['id'], 'say what each hand holds')
+            for h, o in b.get('hands', {}).items(): r.ok('V1', real.get(h) == o, b['id'], f'{h} is said to hold {o}, simulation gives {real.get(h)}')
+            r.ok('V1', bool(b.get('focus')), b['id'], 'nothing says what the eyes are on')
+            for f in b.get('focus', []):
+                if f.startswith('own:'): r.ok('V1', f[4:] in txt, b['id'], f'prompt never mentions the {f[4:]}'); continue
+                loc = b['end']['objects'].get(f); z = b['end']['characters'][f]['zone'] if f in w['characters'] else zone_of(loc, b['end'], w.get('fixtures', {})) if loc else None
+                r.ok('V1', f != who and z in c['camera_sees'] and not (loc or '').startswith('in:'), b['id'], f'{who} cannot see {f} ({loc or z}) from here')
+    h = w.get('handoff')
+    if h:
+        a, b, m = w['scenarios'][h['from']]['beats'][-1], w['scenarios'][h['to']], h['match']
+        for k in ('objects', 'fixtures'):
+            x, y = a['end'].get(k, {}), b['initial'].get(k, {})
+            for o in sorted(set(x) | set(y)): r.ok('V1', x.get(o) == y.get(o), 'handoff', f'{o} is {x.get(o)} before the cut and {y.get(o)} after it')
+        for n, c in b['initial']['characters'].items():
+            for k in ('zone', 'posture', 'worn', 'intensity'): r.ok('V1', a['end']['characters'][n].get(k) == c.get(k), 'handoff', f"{n}'s {k} is {a['end']['characters'][n].get(k)} before the cut and {c.get(k)} after it")
+        same = lambda x: all(x.get(k) == v for k, v in m.items())
+        r.ok('V1', any(same(x) for x in a['actions']), 'handoff', f'the last shot does not end on {m}')
+        r.ok('V1', same(b['beats'][0]['actions'][0]), 'handoff', f'the next scene does not open on {m}')
+        r.ok('V1', abs(a['t'][1] - b['beats'][0]['t'][0]) < 1e-6, 'handoff', 'there is a time gap at the cut')
+
+
 def layout(w, r):
     L = w['layout']; W, H = L['canvas']; s = L['safe_zone_pct']; top, bot, l, rt = H * s['top'], H * (1 - s['bottom']), W * s['side'], W * (1 - s['side'])
     for k in L.get('must_be_visible', []):
@@ -280,7 +315,7 @@ def main():
     w = json.loads(Path(sys.argv[1]).read_text()); r = Report()
     looks(w, r)
     for n, sc in w['scenarios'].items(): scenario(w, n, sc, r)
-    parallel(w, r); interactions(w, r); arcs(w, r); sequential(w, r); prompts(w, r); product(w, r); layout(w, r)
+    parallel(w, r); interactions(w, r); arcs(w, r); sequential(w, r); viewpoint(w, r); prompts(w, r); product(w, r); layout(w, r)
     bad = {x: [i for i in r.items if i['rule'] == x] for x in NAMES}
     for x, full in NAMES.items():
         lv = {i['level'] for i in bad[x]}; print(f"{'FAIL' if 'FAIL' in lv else 'BLOCKED' if lv else 'pass' if r.checked[x] else 'n/a':8}{full:30}{r.checked[x]:4} checks")
