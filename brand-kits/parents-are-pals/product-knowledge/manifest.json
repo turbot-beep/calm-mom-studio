@@ -1,21 +1,80 @@
 {
  "version": 1,
  "brand": "Parents Are Pals",
- "product_name": {"value": "The Calm Mom Cheat Code", "status": "published", "source": "sales page", "conflict": "Recent briefs say The Calm Home. The owner must confirm which name ads use."},
+ "product_name": {
+  "value": "The Calm Mom Cheat Code",
+  "status": "approved",
+  "source": "owner's decision and sales page",
+  "never_use": [
+   "The Calm Home"
+  ]
+ },
  "assets": {
-  "cover": {"status": "found", "source": "sales page, public/book/cover.png (1000x1294)", "need": "owner confirms it is the current cover"},
-  "guide_pdf": {"status": "missing", "need": "the PDF, 32 pages, US Letter"},
-  "referenced_page": {"status": "missing", "need": "the page with Hurry up! and Shoes or boots?"},
-  "sample_pages": {"status": "found", "source": "sales page: contents, top 10 cheat sheet, chapter opener, swaps page, repair guide, fridge cards"}
+  "cover": {
+   "status": "approved",
+   "source": "sales page, public/book/cover.png (1000x1294)"
+  },
+  "guide_pdf": {
+   "status": "missing",
+   "need": "the PDF, 32 pages, US Letter"
+  },
+  "referenced_page": {
+   "status": "missing",
+   "need": "the page with Hurry up! and Shoes or boots?"
+  },
+  "sample_pages": {
+   "status": "found",
+   "source": "sales page: contents, top 10 cheat sheet, chapter opener, swaps page, repair guide, fridge cards"
+  }
  },
- "offer": {"status": "approved", "price": "$27", "format": "instant download", "guarantee_days": 30, "source": "owner's brief and sales page"},
- "destination_url": {"status": "missing", "need": "the address the ad opens"},
+ "offer": {
+  "status": "approved",
+  "price": "$27",
+  "format": "instant download",
+  "guarantee_days": 30,
+  "source": "owner's brief and sales page"
+ },
+ "destination_url": {
+  "status": "missing",
+  "need": "the address the ad opens"
+ },
  "handle": "@parentsarepals",
- "facts": ["73 word for word swaps", "11 hard moments", "a one page top 10 cheat sheet", "a 30 second repair guide", "18 cut out fridge cards", "for kids about 2 to 8", "printable PDF"],
- "situations": ["big feelings and meltdowns", "saying no and holding limits", "hurtful words and back talk", "mornings", "leaving and switching gears", "after school and homework", "screens", "sibling fights", "public meltdowns", "bedtime", "when you already yelled"],
+ "facts": [
+  "73 word for word swaps",
+  "11 hard moments",
+  "a one page top 10 cheat sheet",
+  "a 30 second repair guide",
+  "18 cut out fridge cards",
+  "for kids about 2 to 8",
+  "printable PDF"
+ ],
+ "situations": [
+  "big feelings and meltdowns",
+  "saying no and holding limits",
+  "hurtful words and back talk",
+  "mornings",
+  "leaving and switching gears",
+  "after school and homework",
+  "screens",
+  "sibling fights",
+  "public meltdowns",
+  "bedtime",
+  "when you already yelled"
+ ],
  "claims": {
-  "approved": ["When you don't know what to say in the moment, it gives you practical alternatives to reach for.", "Every kid is different."],
-  "never": ["it works for every child", "it stops meltdowns", "it is therapy or medical advice"]
+  "approved": [
+   "When you don't know what to say in the moment, it gives you practical alternatives to reach for.",
+   "Every kid is different."
+  ],
+  "never": [
+   "it works for every child",
+   "it stops meltdowns",
+   "it is therapy or medical advice"
+  ]
  },
- "brand_assets": {"look": "crayon drawings on cream paper: sun, rainbow, hearts, stars, small orange house", "status": "described only", "need": "logo and font files"}
+ "brand_assets": {
+  "look": "crayon drawings on cream paper: sun, rainbow, hearts, stars, small orange house",
+  "status": "described only",
+  "need": "logo and font files"
+ }
 }
